@@ -54,14 +54,14 @@ details.more summary::-webkit-details-marker{display:none}details.more[open] sum
 </style>
 <header class="top"><div class="wrap">
   <div class="logo">고루<span>정보를 골고루</span></div>
-  <nav class="tabs" aria-label="주요 메뉴"><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#interview">면접 준비</a><a href="#csat">수능 대비</a></nav>
+  <nav class="tabs" aria-label="주요 메뉴"><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#interview">면접 준비</a></nav>
   <span class="curtab" id="curtab"></span>
   <button type="button" class="burger" id="burger" aria-label="전체 메뉴" aria-expanded="false"><span></span><span></span><span></span></button>
   <div class="who" id="who"><button type="button" class="login">로그인</button><div id="loginnote" hidden>Claude 안에서 고루를 열면 Claude 계정으로 자동 로그인돼서 대화가 내 계정에 저장돼요. 이 주소(GitHub)의 자체 로그인은 준비 중이라, 지금은 대화가 이 기기에만 저장돼요.</div></div>
 </div>
 <nav class="drawer" id="drawer" aria-label="전체 메뉴" hidden>
   <p class="dh">메뉴</p>
-  <a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#interview">면접 준비</a><a href="#csat">수능 대비</a>
+  <a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#interview">면접 준비</a>
   <hr><a href="#browse">정보 목록</a><a href="#myinfo">내 학년·과목 설정</a><a href="#how">업데이트 구조·신고</a><a href="#submit">정보 등록</a>
 </nav></header>
 
@@ -330,40 +330,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 .subjg input{width:auto!important;min-height:auto!important}
 @media(max-width:800px){.grid2{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band panel" id="tab-csat"><div class="wrap">
-  <h2>수능 대비</h2>
-  <p class="lead2">바뀐 수능 정보, 인강·기출 자료, 내가 모아둔 정보를 한곳에서 봐요.</p>
-  <div class="grid2">
-    <div style="display:grid;gap:16px">
-      <div class="news">
-        <h3>2028학년도 수능, 이렇게 바뀌어요</h3>
-        <ul>
-          <li>2025년에 고1이 된 학생(2026년 고2)이 2027년에 치르는 시험이에요.</li>
-          <li>국어·수학·탐구에서 <b>선택과목이 없어지고</b> 모두 같은 문제를 풀어요.</li>
-          <li>수학은 <b>대수, 미적분Ⅰ, 확률과 통계</b>에서 나와요. 미적분Ⅱ·기하(심화수학)는 수능에 나오지 않아요.</li>
-          <li>사회·과학탐구는 모두 <b>통합사회와 통합과학</b>을 봐요. 과목마다 25문항, 40분이에요.</li>
-        </ul>
-        <p class="src">출처: 교육부 2028 대입제도 개편 확정안(2023.12), 교육부·평가원 2028 수능 체제 발표(2025.1). 세부 사항은 <a href="https://www.suneung.re.kr" target="_blank" rel="noopener">한국교육과정평가원</a>에서 꼭 확인하세요.</p>
-      </div>
-      <div>
-        <h3 style="font-size:19px;margin-bottom:10px">인강·기출 자료</h3>
-        <div class="lec" id="lec"></div>
-      </div>
-    </div>
-    <div class="news">
-      <h3>내 수능 정보 모아두기</h3>
-      <p class="note" style="margin:0 0 10px">보다가 저장하고 싶은 강의, 기출, 입시 기사를 모아두세요. 이 기기(Claude 안에서는 내 계정)에 저장돼요.</p>
-      <form class="form" id="svf" style="padding:14px">
-        <label>제목<input id="svt" placeholder="예: 6월 모의평가 수학 해설 강의" required></label>
-        <label>링크 (선택)<input id="svu" type="url" placeholder="https://"></label>
-        <label>과목·메모 (선택)<input id="svm" placeholder="예: 수학, 22번 다시 보기"></label>
-        <button class="go" type="submit">저장하기</button>
-        <p class="fixmsg" id="svmsg" aria-live="polite"></p>
-      </form>
-      <div class="saved" id="saved"></div>
-    </div>
-  </div>
-</div></section>
+
 
 <section class="band panel" id="tab-myinfo"><div class="wrap">
   <h2>내 학년·과목 설정</h2>
@@ -488,7 +455,7 @@ footer{padding:24px max(5vw,16px);font-size:13px;color:var(--mute)}
 <script>
 {
 /* ---------- 탭 ---------- */
-const TABS=['recommend','topics','interview','csat','browse','myinfo','how','submit'];
+const TABS=['recommend','topics','interview','browse','myinfo','how','submit'];
 const TABNAME={recommend:'도구 추천',topics:'주제 추천',interview:'면접 준비',csat:'수능 대비',browse:'정보 목록',myinfo:'내 학년·과목',how:'업데이트 구조',submit:'정보 등록'};
 function showTab(){const h=(location.hash||'').slice(1);const id=TABS.includes(h)?h:'recommend';
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='tab-'+id));
@@ -1210,6 +1177,7 @@ $('#pff').addEventListener('submit',e=>{e.preventDefault();
 });
 drawProfile();
 
+if(document.getElementById('tab-csat')){
 /* ---------- 수능 대비 ---------- */
 const LEC=[
  {n:'EBSi',d:'무료 수능 강의와 교재, 기출 해설. 수능 대비의 기본이에요.',u:'https://www.ebsi.co.kr',ok:true},
@@ -1234,6 +1202,7 @@ $('#svf').addEventListener('submit',e=>{e.preventDefault();const t=$('#svt').val
 $('#lec').addEventListener('click',e=>{const b=e.target.closest('.svadd');if(b){addSaved(b.dataset.n,b.dataset.u,'');b.textContent='저장했어요'}});
 $('#saved').addEventListener('click',e=>{const b=e.target.closest('.svdel');if(!b)return;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='삭제?';return}SAVED.splice(+b.dataset.i,1);persistSaved();drawSaved()});
 drawSaved();
+}
 
 /* ---------- 신고 ---------- */
 $('#rpnames').innerHTML=D.map(x=>`<option value="${esc(x.n)}">`).join('');
