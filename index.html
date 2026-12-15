@@ -37,11 +37,11 @@ details.more summary::-webkit-details-marker{display:none}details.more[open] sum
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
 .top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
-.logo{font-weight:800;font-size:22px;letter-spacing:-.5px}.logo span{color:var(--bg);opacity:.6;font-weight:400;font-size:14px;margin-left:8px}
+.logo{color:inherit;text-decoration:none;flex:none;font-weight:800;font-size:22px;letter-spacing:-.5px}.logo span{color:var(--bg);opacity:.6;font-weight:400;font-size:14px;margin-left:8px}
 .burger{flex:none;width:44px;height:44px;border:0;background:transparent;border-radius:8px;cursor:pointer;display:grid;place-content:center;gap:5px;margin-left:4px}
 .burger span{display:block;width:22px;height:2px;background:var(--bg);border-radius:2px}
 .burger:hover{background:color-mix(in srgb,var(--bg) 15%,transparent)}
-.drawer{display:flex;flex-direction:column;position:absolute;right:max(5vw,16px);top:60px;width:260px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:2px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:20}
+.drawer{display:flex;flex-direction:column;position:fixed;right:max(5vw,16px);top:60px;width:260px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:2px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:20}
 .drawer[hidden]{display:none!important}.drawer .dh{margin:4px 10px;font-size:12px;color:var(--mute)}
 .drawer a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
 .drawer a:hover,.drawer a[aria-current=page]{background:var(--tealbg);color:var(--teal);font-weight:700}
@@ -53,7 +53,7 @@ details.more summary::-webkit-details-marker{display:none}details.more[open] sum
 .top nav.tabs a:hover{background:color-mix(in srgb,var(--bg) 15%,transparent)}
 </style>
 <header class="top"><div class="wrap">
-  <div class="logo">고루<span>정보를 골고루</span></div>
+  <a class="logo" href="#recommend" id="logo" aria-label="고루 홈으로">고루<span>정보를 골고루</span></a>
   <nav class="tabs" aria-label="주요 메뉴"><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로 가이드</a><a href="#interview">면접 준비</a><a href="#box">내 보관함</a></nav>
   <span class="curtab" id="curtab"></span>
   <button type="button" class="burger" id="burger" aria-label="전체 메뉴" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -562,7 +562,11 @@ function showTab(){const h=(location.hash||'').slice(1).split('?')[0];const id=T
   const ct=document.getElementById('curtab');if(ct)ct.textContent=TABNAME[id];const dr=document.getElementById('drawer');if(dr){dr.hidden=true;document.getElementById('burger').setAttribute('aria-expanded','false')}
   try{window.scrollTo(0,0);setTimeout(()=>window.scrollTo(0,0),0)}catch(_){}}
 window.addEventListener('hashchange',showTab);showTab();
-document.getElementById('burger').addEventListener('click',e=>{const d=document.getElementById('drawer');d.hidden=!d.hidden;e.currentTarget.setAttribute('aria-expanded',!d.hidden)});
+function placeDrawer(){const d=document.getElementById('drawer'),r=document.getElementById('burger').getBoundingClientRect(),w=Math.min(260,innerWidth-16);let left=r.right-w;if(left<8)left=8;if(left+w>innerWidth-8)left=innerWidth-8-w;d.style.position='fixed';d.style.width=w+'px';d.style.left=left+'px';d.style.right='auto';d.style.top=(r.bottom+6)+'px'}
+document.getElementById('burger').addEventListener('click',e=>{const d=document.getElementById('drawer');d.hidden=!d.hidden;if(!d.hidden)placeDrawer();e.currentTarget.setAttribute('aria-expanded',!d.hidden)});
+window.addEventListener('resize',()=>{const d=document.getElementById('drawer');if(!d.hidden)placeDrawer()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const d=document.getElementById('drawer');if(!d.hidden){d.hidden=true;document.getElementById('burger').setAttribute('aria-expanded','false');document.getElementById('burger').focus()}}});
+document.getElementById('logo').addEventListener('click',e=>{e.preventDefault();if(location.hash!=='#recommend')location.hash='#recommend';else showTab();try{document.querySelector('.mode[data-m=pick]').click()}catch(_){}});
 document.addEventListener('click',e=>{const d=document.getElementById('drawer');if(!d.hidden&&!e.target.closest('#drawer')&&!e.target.closest('#burger')){d.hidden=true;document.getElementById('burger').setAttribute('aria-expanded','false')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const d=document.getElementById('drawer');if(!d.hidden){d.hidden=true;document.getElementById('burger').focus()}}});
 
@@ -851,11 +855,12 @@ function msgEl(m){
   d.className='msg b';d.innerHTML=fmt(m.text||'');
   const wrap=document.createDocumentFragment();wrap.appendChild(d);
   if(m.topics){const t=document.createElement('div');t.className='msg wide';t.innerHTML=topicHTML(m.topics);wrap.appendChild(t)}
-  if(m.quick){const q=document.createElement('div');q.className='quick';q.innerHTML=m.quick.map(x=>`<button type="button" class="sug qk">${esc(x)}</button>`).join('');wrap.appendChild(q)}
   if(m.combos){const t=document.createElement('div');t.className='msg wide';const c=m.combos;t.innerHTML=combosHTML(c.B,c.P,c.R,c.T);wrap.appendChild(t)}
+  if(m.links&&m.links.length){const q=document.createElement('div');q.className='quick';q.innerHTML=m.links.map(x=>x.u&&safeUrl(x.u)?`<a class="sug lk2" href="${esc(safeUrl(x.u))}" target="_blank" rel="noopener">${esc(x.t)}</a>`:(x.h&&/^#[a-z]+(\?[^"<>]*)?$/.test(x.h)?`<a class="sug lk2 in" href="${esc(x.h)}">${esc(x.t)} →</a>`:'')).join('');wrap.appendChild(q)}
+  if(m.quick){const q=document.createElement('div');q.className='quick';q.innerHTML=m.quick.map(x=>`<button type="button" class="sug qk">${esc(x)}</button>`).join('');wrap.appendChild(q)}
   return wrap;
 }
-function renderLog(){log.innerHTML='';for(const m of cur.msgs)log.appendChild(msgEl(m));log.scrollTop=log.scrollHeight}
+function renderLog(){log.innerHTML='';const last=cur.msgs.length-1;cur.msgs.forEach((m,i)=>{const mm=(m.quick&&i<last)?{...m,quick:null}:m;log.appendChild(msgEl(mm))});log.scrollTop=log.scrollHeight}
 function renderSide(){
   const list=[...convs].sort((a,b)=>b.updated-a.updated);
   $('#clist').innerHTML=list.map(c=>`<div class="citem${c===cur?' on':''}"><button type="button" class="copen" data-id="${c.id}">${esc(c.title)}</button><button type="button" class="cdel" data-id="${c.id}" aria-label="대화 삭제">×</button></div>`).join('');
@@ -878,12 +883,91 @@ function pickTopics(f,s,m,interest,n){
   for(const t of tags){const pool=list.filter(c=>c.tag===t&&!out.some(o=>o.k===c.k)).sort((a,b)=>((a.ki-off+k)%k)-((b.ki-off+k)%k));if(pool[0])out.push(pool[0])}
   return out.map(c=>({q:c.qText,tag:c.tag,k:c.k,bridge:c.bridge,steps:WAY[m].steps(s),tools:WAY[m].tools}));
 }
+/* 챗봇이 알아듣는 일들 (도움말·가격·비교·저장·대체·D-day·일정 추가·로드맵·면접) */
+const gf=t=>Object.keys(FIELDS).find(f=>t.includes(f))||guessField(t);
+const TALIAS={'퍼플렉시티':'Perplexity','노트북lm':'NotebookLM','노트북 lm':'NotebookLM','노트북엘엠':'NotebookLM','챗gpt':'ChatGPT','챗지피티':'ChatGPT','지피티':'ChatGPT','gpt':'ChatGPT','클로드':'Claude','라이너 프로':'라이너 Pro','liner pro':'라이너 Pro','라이너':'라이너 (Liner)','liner':'라이너 (Liner)','감마':'Gamma','캔바':'Canva','미캔':'미리캔버스','미리캔버스 프로':'미리캔버스 Pro','구글 시트':'Google 스프레드시트','구글 스프레드시트':'Google 스프레드시트','스프레드시트':'Google 스프레드시트','파파고':'Papago','딥엘':'DeepL','맞춤법 검사기':'네이버 맞춤법 검사기','맞춤법':'네이버 맞춤법 검사기','phet':'PhET 시뮬레이션','펫 시뮬레이션':'PhET 시뮬레이션','지오지브라':'GeoGebra','데스모스':'Desmos','안키':'Anki','칸 아카데미':'칸아카데미','케이무크':'K-MOOC','kmooc':'K-MOOC','구글 스칼라':'Google Scholar','사이언스온':'ScienceON','리스':'RISS','ebs':'EBSi'};
+function findTools(t){
+  let rest=' '+t.toLowerCase().replace(/\s+/g,' ')+' ';const hits=[];
+  const cand=[...D.filter(x=>x.real).map(x=>[x.n.toLowerCase().replace(/\s*\(.*\)$/,''),x.n]),...Object.entries(TALIAS)].sort((a,b)=>b[0].length-a[0].length);
+  for(const [k,n] of cand){if(k.length<2)continue;const i=rest.indexOf(k);if(i<0)continue;
+    if(k.length<=2&&/[a-z가-힣]/.test(rest[i+k.length]||'')&&!/[이가은는을를랑과와도로의야]/.test(rest[i+k.length]||''))continue;
+    if(!hits.some(h=>h.n===n))hits.push({n,i});rest=rest.slice(0,i)+' '.repeat(k.length)+rest.slice(i+k.length)}
+  return hits.sort((a,b)=>a.i-b.i).map(h=>D.find(x=>x.n===h.n)).filter(Boolean);
+}
+const plain=x=>strip(price(x));
+const toolCard=x=>`**${x.n}** · ${CATS[x.cat]}\n- 무료로 되는 것: ${x.c===0?x.d:'무료 플랜 없음'}\n- 가격: ${plain(x)}${x.paid?' (유료: '+x.paid+')':''}\n- ${x.chk===false?'⚠ 최근에 공식 페이지 확인이 안 됐어요. 쓰기 전에 꼭 확인하세요.':(x.ck?x.ck+'일 전에 공식 페이지에서 확인했어요.':'오늘 공식 페이지에서 확인했어요.')}`;
+const openLink=x=>safeUrl(x.url)?[{t:x.n+' 열기 ↗',u:safeUrl(x.url)}]:[];
+const parseDate=t=>{let m=/(\d{1,2})\s*월\s*(\d{1,2})\s*일/.exec(t)||/(?:^|\s)(\d{1,2})[./](\d{1,2})(?:\s|$|일|까지|에)/.exec(t);
+  if(!m){const r=/(오늘|내일|모레)/.exec(t);if(!r)return null;const d=new Date();d.setDate(d.getDate()+({오늘:0,내일:1,모레:2})[r[1]]);return {d:ymd(d),raw:r[0]}}
+  const mo=+m[1],da=+m[2];if(mo<1||mo>12||da<1||da>31)return null;const now=new Date();let y=now.getFullYear();
+  const d=new Date(y,mo-1,da);if(d<new Date(now.getFullYear(),now.getMonth(),now.getDate()))y++;return {d:`${y}-${String(mo).padStart(2,'0')}-${String(da).padStart(2,'0')}`,raw:m[0]}};
+function intents(c,t){
+  const S=c.S,T=t.replace(/\s+/g,' ').trim();
+  const g=/고\s*([123])|([123])\s*학년/.exec(T);if(g)S.G=g[1]||g[2];
+  if(/^(도움말|도움|help|기능)\s*[?!.]*$/i.test(T)||/(뭘|뭐|무엇을)\s*할\s*수\s*있|어떤\s*기능|뭐\s*물어/.test(T))
+    return [{role:'assistant',text:'이런 걸 할 수 있어요.\n- 예산·목적·지역에 맞는 **도구·지원 조합** 추천\n- 진로 분야별 **탐구 주제** 추천\n- 도구의 **가격과 무료 범위** (예: "퍼플렉시티 무료야?")\n- 두 도구 **비교** (예: "캔바랑 미리캔버스 차이")\n- 비슷한 **무료 대체 도구** (예: "라이너 Pro 대신 무료로 쓸 거")\n- **보관함에 저장** (예: "NotebookLM 저장해줘")\n- **수능 D-day**와 **마감 일정 추가** (예: "12월 20일 보고서 제출 추가해줘")\n- **진로 로드맵**과 **면접 질문**',quick:['퍼플렉시티 무료야?','캔바랑 미리캔버스 차이','수능 며칠 남았어?','의대 가려면 뭐부터 탐구해?']}];
+  const tools=findTools(T),wantHow=/이용\s*방법|사용\s*법|사용\s*방법|어떻게\s*(써|쓰|사용)|쓰는\s*법/.test(T);
+  /* 일정 추가 */
+  const pd=parseDate(T);
+  if(pd&&/(추가|등록|넣어|저장|기록|알림)/.test(T)&&!tools.length){
+    let n=T.replace(pd.raw,'').replace(/(까지|에|이|가|은|는)?\s*(일정|디데이|d-day)?\s*(으로|로)?\s*(추가|등록|넣어|저장|기록|알림)[가-힣\s]*$/i,'').replace(/^(내|나|저)\s*/, '').trim().slice(0,60)||'내 일정';
+    DDAY.push({id:'d'+Date.now().toString(36),n,date:pd.d});persistDday();drawDday();try{drawBox()}catch(_){}
+    return [{role:'assistant',text:`**${n}** 일정을 **${pd.d}**에 넣었어요. 지금 기준 **${dlabel(dleft(pd.d))}**예요. 7일 안으로 다가오면 메뉴에 빨간 점이 떠요.`,links:[{t:'D-day·마감 알림 보기',h:'#dday'}]}];
+  }
+  /* D-day 묻기 */
+  if(/(수능|디데이|d-day|며칠\s*남|마감\s*(언제|일정|뭐))/i.test(T)&&!tools.length){
+    const my=S.G?(()=>{const n=new Date(),sy=n.getMonth()>=2?n.getFullYear():n.getFullYear()-1;return sy+4-(+S.G)})():myExamYear();
+    const ex=EXAMS.filter(e=>dleft(e.date)>=0).map(e=>`- ${e.n} (${e.date}): **${dlabel(dleft(e.date))}**${e.y===my?' ← 내 수능':''}`).join('\n');
+    const up=[...DDAY].filter(x=>dleft(x.date)>=0).sort((a,b)=>a.date<b.date?-1:1).slice(0,3).map(x=>`- ${x.n}: **${dlabel(dleft(x.date))}** (${x.date})`).join('\n');
+    return [{role:'assistant',text:`${ex}\n\n${up?'**다가오는 내 일정**\n'+up:'아직 넣은 일정이 없어요. "12월 20일 보고서 제출 추가해줘"처럼 말하면 넣어 드려요.'}\n\n수능 날짜는 교육부 발표 기준이에요.`,links:[{t:'D-day·마감 알림 보기',h:'#dday'}]}];
+  }
+  /* 보관함 저장 */
+  if(tools.length&&/(저장|담아|보관|찜|북마크)/.test(T)){
+    const added=[];for(const x of tools.slice(0,3))if(!STOOLS.includes(x.n)){toggleTool(x.n);added.push(x.n)}
+    return [{role:'assistant',text:added.length?`**${added.join(', ')}**${joH(added[added.length-1],'을','를').slice(added[added.length-1].length)} 보관함에 저장했어요.`:'이미 보관함에 있어요.',links:[{t:'내 보관함 보기',h:'#box'}]}];
+  }
+  /* 비교 */
+  if(tools.length>=2&&/(차이|비교|뭐가|뭐\s*써|어느|어떤\s*게|vs|중에|나아|좋아\?)/i.test(T)){
+    const [a,b]=tools;const cheaper=a.c===b.c?null:(a.c<b.c?a:b);
+    return [{role:'assistant',text:`${toolCard(a)}\n\n${toolCard(b)}\n\n**정리**: ${cheaper?`돈을 안 쓰려면 **${cheaper.n}**${joH(cheaper.n,'이','가').slice(cheaper.n.length)} 유리해요. `:''}${a.cat===b.cat?'같은 종류의 도구라서 둘 다 무료로 먼저 써 보고 손에 맞는 걸 고르는 게 제일 좋아요.':`**${a.n}**${joH(a.n,'은','는').slice(a.n.length)} ${CATS[a.cat]}, **${b.n}**${joH(b.n,'은','는').slice(b.n.length)} ${CATS[b.cat]}라서 하는 일이 달라요. 같이 쓰는 것도 방법이에요.`}`,links:[...openLink(a),...openLink(b)],quick:[a.n+' 사용법',b.n+' 사용법']}];
+  }
+  /* 무료 대체 */
+  if(tools.length===1&&/(대신|말고|비슷한|대체|대안)/.test(T)){
+    const x=tools[0];
+    const alt=D.filter(y=>y.real&&y.n!==x.n&&y.cat===x.cat&&y.c===0&&y.p.some(p=>x.p.includes(p))&&live(y)).slice(0,3);
+    if(!alt.length)return [{role:'assistant',text:`고루 데이터에는 **${x.n}**${joH(x.n,'과','와').slice(x.n.length)} 비슷한 무료 도구가 아직 없어요. 다른 도구를 알면 '정보 등록'으로 알려 주세요.`}];
+    return [{role:'assistant',text:`**${x.n}** 대신 쓸 수 있는 무료 도구예요.\n\n`+alt.map(toolCard).join('\n\n'),links:alt.flatMap(openLink)}];
+  }
+  /* 가격·무료 범위 */
+  if(tools.length&&!wantHow&&/(얼마|가격|요금|무료|유료|공짜|돈|할인|혜택|뭐야|어때|알려|정보)/.test(T)){
+    return [{role:'assistant',text:tools.slice(0,3).map(toolCard).join('\n\n'),links:tools.slice(0,3).flatMap(openLink),quick:[tools[0].n+' 사용법',tools[0].n+' 저장해줘',tools[0].n+' 대신 무료로 쓸 거']}];
+  }
+  /* 로드맵 */
+  if(/(로드맵|뭐부터|무엇부터|어떻게\s*준비|어디서부터|진로\s*가이드|로드맵으로)/.test(T)){
+    const F=gf(T)||S.F;
+    if(!F)return [{role:'assistant',text:'어떤 진로 쪽이에요? 고르면 고1~고3 탐구 흐름을 짜 드릴게요.',quick:Object.keys(FIELDS).slice(0,5).map(f=>f+' 로드맵')}];
+    S.F=F;const G=S.G||(PROFILE&&PROFILE.grade)||'2',tp=pickTopics(F,FIELDS[F].subj[0],'실험',null,S.n||0);
+    const by=tag=>(tp.find(x=>x.tag===tag)||tp[0]).q;
+    return [{role:'assistant',text:`**${F}** 로드맵 요약이에요.\n- **고1 · 넓게 시작하기**: ${by('나만의 질문')}\n- **고2 · 깊이 파기**: ${by('깊이 파기')}\n- **고3 · 넓히고 정리하기**: ${by('다른 분야로 넓히기')}\n\n과목 연결, 탐구 순서, 면접 질문까지 담긴 전체 로드맵은 아래 버튼으로 볼 수 있어요.`,links:[{t:'전체 로드맵 보기',h:'#roadmap?'+qs({f:F,g:G})}]}];
+  }
+  /* 면접 */
+  if(/면접/.test(T)){
+    if(!PICKS.length)return [{role:'assistant',text:'면접 질문은 내가 고른 탐구 주제로 만들어요. 먼저 주제를 하나 골라 볼까요?',quick:['탐구 주제 추천해줘'],links:[{t:'면접 준비 탭 열기',h:'#interview'}]}];
+    const iv=ruleInterview('',PICKS.slice(0,2),'');
+    return [{role:'assistant',text:`고른 주제 **${PICKS[0].q}**${PICKS[1]?' 등':''}로 나올 만한 질문이에요.\n`+iv.slice(0,4).map((x,i)=>`${i+1}. ${x.q}`).join('\n')+'\n\n답변 뼈대와 꼬리 질문은 면접 준비 탭에서 볼 수 있어요.',links:[{t:'면접 준비 탭 열기',h:'#interview'}]}];
+  }
+  /* 분야 없이 주제만 */
+  if(/주제|탐구/.test(T)&&!gf(T)&&!S.F&&S.P!=='수행평가'&&!guess(T))
+    return [{role:'assistant',text:'어떤 진로 쪽 탐구 주제가 필요해요?',quick:Object.keys(FIELDS).map(f=>f+' 탐구 주제')}];
+  return null;
+}
 function ruleAnswer(c,t){
   const S=c.S,out=[];
   if(/처음부터|다시\s*시작|초기화/.test(t)){c.S={};return [{role:'assistant',text:'좋아요, 처음부터 할게요. '+HELLO}]}
   if(/대회/.test(t)&&/(빼|제외|안\s*나가|싫|말고|없이)/.test(t)){setContest(false);out.push({role:'assistant',text:'알겠어요. 앞으로 **대회 정보는 빼고** 추천할게요.'})}
   else if(/대회/.test(t)&&/(추천|포함|좋|나가|넣어|도)/.test(t)){setContest(true);out.push({role:'assistant',text:'좋아요. **대회 정보도 같이** 추천할게요.'})}
-  const g=guess(t),b=pMoney(t),ty=pType(t),r=pRegion(t),f=guessField(t);
+  const itn=intents(c,t);if(itn){out.push(...itn);return out}
+  const g=guess(t),b=pMoney(t),ty=pType(t),r=pRegion(t),f=gf(t);
   if(g)S.P=g;if(b!==null)S.B=b;if(ty)S.T=ty;if(r)S.R=r;if(f)S.F=f;
   const wantHow=/이용\s*방법|사용\s*법|사용\s*방법|어떻게\s*(써|쓰|사용)|쓰는\s*법/.test(t);
   if(wantHow)S.how=true;
@@ -893,16 +977,16 @@ function ruleAnswer(c,t){
   if(/주제|탐구/.test(t)&&(S.F||S.P==='수행평가')){
     const F=S.F||'자연과학',sub=FIELDS[F].subj[0],m=/설문|조사|논문/.test(t)?'문헌':/데이터|통계/.test(t)?'데이터':'실험';
     S.n=(S.n||0)+1;
-    out.push({role:'assistant',text:`**${F}** 쪽 탐구 주제 세 개예요. 연계 과목은 **${sub}**${jo(sub,'으로','로').slice(sub.length)} 잡았어요. 이전에 한 탐구가 있으면 그걸 한 단계 더 깊게 파거나, 다른 분야로 넓히는 주제가 좋아요.`,topics:pickTopics(F,sub,m,null,S.n)});
+    out.push({role:'assistant',text:`**${F}** 쪽 탐구 주제 세 개예요. 연계 과목은 **${sub}**${jo(sub,'으로','로').slice(sub.length)} 잡았어요. 이전에 한 탐구가 있으면 그걸 한 단계 더 깊게 파거나, 다른 분야로 넓히는 주제가 좋아요.`,topics:pickTopics(F,sub,m,null,S.n),quick:['다른 주제 더 보여줘','데이터 분석 주제로 바꿔줘','로드맵으로 보기']});
     if(!S.P)S.P='수행평가';
   }
-  if(!S.P){out.push({role:'assistant',text:'무엇을 하려는지 알려 주세요. 예: "기말고사 준비", "수행평가 보고서", "가게 인스타 홍보"'});return out}
+  if(!S.P){out.push({role:'assistant',text:out.some(m=>m.topics)?'도구도 필요하면 무엇을 하려는지 알려 주세요.':'무엇을 하려는지 알려 주세요. 예: "기말고사 준비", "수행평가 보고서", "가게 인스타 홍보"',quick:out.some(m=>m.topics)?null:['기말고사 공부 도구 추천해줘','수행평가 탐구 주제 추천해줘','뭘 할 수 있어?']});return out}
   if(S.B===undefined){out.push({role:'assistant',text:`쓸 도구도 골라드릴게요. **예산**은 얼마예요? 무료만 원하면 "무료"라고 해 주세요.`});return out}
   if(!S.R){out.push({role:'assistant',text:'어느 **지역**에 살아요? 그 지역에서만 받을 수 있는 지원도 같이 찾아볼게요.'});return out}
   let pre='';
   if(!S.T){S.T='m';if(S.B>0)pre='매달 쓸 돈으로 이해했어요. 한 번만 쓸 돈이면 "한 번에"라고 말해 주세요.\n'}
   if(S.B>1000000){S.B=1000000;pre+='예산은 최대 100만 원까지 볼 수 있어서 100만 원으로 맞췄어요.\n'}
-  const res={role:'assistant',text:S.B===0?`${pre}**${S.R}**에서 **${PL[S.P]}**, 전부 **무료**로만 골랐어요. 하는 일별로 나눴으니 필요한 쪽을 쓰면 돼요. 이름을 누르면 바로 열려요.`:`${pre}**${S.R}**에서 **${PL[S.P]}**, ${S.T==='o'?'한 번에':'한 달에'} **${money(S.B)}** 기준으로 골랐어요.`,combos:{B:S.B,P:S.P,R:S.R,T:S.T}};out.push(res);
+  const res={role:'assistant',text:S.B===0?`${pre}**${S.R}**에서 **${PL[S.P]}**, 전부 **무료**로만 골랐어요. 하는 일별로 나눴으니 필요한 쪽을 쓰면 돼요. 이름을 누르면 바로 열려요.`:`${pre}**${S.R}**에서 **${PL[S.P]}**, ${S.T==='o'?'한 번에':'한 달에'} **${money(S.B)}** 기준으로 골랐어요.`,combos:{B:S.B,P:S.P,R:S.R,T:S.T},quick:[S.B===0?'예산 5만 원으로 다시 골라줘':'무료로만 다시 골라줘',S.T==='o'?'매달 쓸 돈으로 바꿔줘':'한 번에 쓸 돈으로 바꿔줘','이 도구들 사용법 알려줘','탐구 주제도 추천해줘']};out.push(res);
   const picks=build(S.B,S.P,S.R,S.T).filter(x=>x.it.length).map(x=>x.it.find(i=>HOW[i.n])).filter(Boolean);
   if((wantHow||S.how)&&picks.length){S.how=false;out.push({role:'assistant',text:'**이용 방법**\n\n'+[...new Set(picks.map(p=>p.n))].slice(0,3).map(k=>`**${k}**\n`+HOW[k].map((x,i)=>`${i+1}. ${x}`).join('\n')).join('\n\n')})}
   else if(picks.length)out.push({role:'assistant',text:'도구 쓰는 법이 궁금하면 "NotebookLM 사용법"처럼 물어봐 주세요.'});
@@ -939,7 +1023,7 @@ async function send(t){
   const bubble=document.createElement('div');bubble.className='msg b typing';bubble.textContent=AI.mode==='basic'?'찾는 중…':'내 AI가 생각하는 중…';log.appendChild(bubble);log.scrollTop=log.scrollHeight;
   const rule=ruleAnswer(c,t);let res=rule;
   if(AI.mode!=='basic'){
-    try{const text=await llmAnswer(c,rule,bubble);if(text&&text.trim())res=[{role:'assistant',text,combos:(rule.find(m=>m.combos)||{}).combos||null,topics:(rule.find(m=>m.topics)||{}).topics||null}]}
+    try{const text=await llmAnswer(c,rule,bubble);if(text&&text.trim())res=[{role:'assistant',text,combos:(rule.find(m=>m.combos)||{}).combos||null,topics:(rule.find(m=>m.topics)||{}).topics||null,quick:(rule.find(m=>m.quick)||{}).quick||null,links:(rule.find(m=>m.links)||{}).links||null}]}
     catch(e){res=rule.map((m,i)=>i?m:{...m,text:`(${aiName()} 연결에 실패해서 기본 챗봇이 답했어요: ${e&&e.message||'오류'})\n`+m.text})}
   }else await new Promise(r=>setTimeout(r,250));
   c.msgs.push(...res);persist(c);if(c===cur)renderLog();renderSide();
