@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-16",
  "note": "고루 실제 도구 데이터. 검수 에이전트가 공식 페이지로 확인해 고친다. c=한 달 가격(원), 0이면 무료.",
  "tools": [
   {
@@ -15,7 +15,7 @@
    "url": "https://www.perplexity.ai",
    "app": "Perplexity",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "NotebookLM",
@@ -26,10 +26,10 @@
     "수행평가",
     "시험공부"
    ],
-   "d": "내 자료를 넣으면 요약하고 질문에 답해줌. 노트북 100개, 하루 채팅 50회 무료",
+   "d": "내 자료를 넣으면 요약하고 질문에 답해줌. 무료로 노트북 100개, 노트북당 자료 50개. 채팅은 사용량 한도 안에서 무료(5시간마다 다시 채워짐)",
    "url": "https://notebooklm.google.com",
    "app": "NotebookLM",
-   "checked": "2026-12-11",
+   "checked": "2026-12-16",
    "chk": true
   },
   {
@@ -47,7 +47,7 @@
    "paid": "Plus 월 약 $20",
    "url": "https://chatgpt.com",
    "app": "ChatGPT",
-   "checked": "2026-12-11",
+   "checked": "2026-12-16",
    "chk": true
   },
   {
@@ -65,7 +65,7 @@
    "paid": "Pro 월 $20",
    "url": "https://claude.ai",
    "app": "Claude",
-   "checked": "2026-12-11",
+   "checked": "2026-12-16",
    "chk": true
   },
   {
@@ -81,7 +81,7 @@
    "url": "https://liner.com/ko",
    "app": "Liner",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "라이너 Pro",
@@ -94,7 +94,7 @@
    "d": "AI 모델 300개 넘게 사용, 파일 업로드 하루 20회. 연간 결제 기준 월 가격 (월간 결제는 23,900원)",
    "url": "https://liner.com/ko/pricing",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "Gamma",
@@ -109,7 +109,7 @@
    "paid": "Pro 월 $25 (연간 결제 시 월 $18)",
    "url": "https://gamma.app/ko",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "Canva",
@@ -124,7 +124,7 @@
    "d": "디자인·발표 자료 만들기. 초중고 학생은 선생님 초대로 교육용 Canva 무료",
    "url": "https://www.canva.com/ko_kr/education/students/",
    "app": "Canva",
-   "checked": "2026-12-11",
+   "checked": "2026-12-16",
    "chk": true
   },
   {
@@ -140,7 +140,7 @@
    "paid": "Pro 월 14,900원",
    "url": "https://www.miricanvas.com",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "미리캔버스 Pro",
@@ -154,7 +154,7 @@
    "d": "유료 템플릿·기능 전체 사용",
    "url": "https://www.miricanvas.com",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "Google 스프레드시트",
@@ -168,8 +168,8 @@
    "d": "실험 데이터 표와 그래프 만들기",
    "url": "https://sheets.google.com",
    "app": "Google Sheets",
-   "chk": false,
-   "checked": "2026-12-11"
+   "chk": true,
+   "checked": "2026-12-16"
   },
   {
    "n": "Papago",
@@ -197,7 +197,7 @@
    "paid": "Individual 월 €7.49 (연간 결제)",
    "url": "https://www.deepl.com/translator",
    "app": "DeepL",
-   "checked": "2026-12-11",
+   "checked": "2026-12-16",
    "chk": true
   },
   {
@@ -224,7 +224,7 @@
    ],
    "d": "물리·화학·생명 실험을 시뮬레이션으로 무료 체험",
    "url": "https://phet.colorado.edu/ko/",
-   "checked": "2026-12-11",
+   "checked": "2026-12-16",
    "chk": true
   },
   {
@@ -240,7 +240,7 @@
    "d": "기하·그래프 도구, 비영리 사용 무료",
    "url": "https://www.geogebra.org",
    "app": "GeoGebra",
-   "checked": "2026-12-11",
+   "checked": "2026-12-16",
    "chk": true
   },
   {
@@ -255,7 +255,7 @@
    "d": "무료 그래프 계산기",
    "url": "https://www.desmos.com/calculator?lang=ko",
    "app": "Desmos",
-   "checked": "2026-12-11",
+   "checked": "2026-12-16",
    "chk": true
   },
   {
@@ -270,7 +270,7 @@
    "paid": "프리미엄 월 18,500원",
    "url": "https://qanda.ai",
    "app": "콴다",
-   "checked": "2026-12-11",
+   "checked": "2026-12-16",
    "chk": true
   },
   {
@@ -284,7 +284,7 @@
    "d": "유료 풀이·기능 전체 사용",
    "url": "https://qanda.ai",
    "app": "콴다",
-   "checked": "2026-12-11",
+   "checked": "2026-12-16",
    "chk": true
   },
   {
@@ -298,7 +298,7 @@
    "d": "암기 카드. PC·안드로이드 무료 (iOS 앱은 유료)",
    "url": "https://apps.ankiweb.net",
    "app": "AnkiDroid",
-   "checked": "2026-12-11",
+   "checked": "2026-12-16",
    "chk": true
   },
   {
@@ -327,7 +327,7 @@
    "d": "국내 학위논문 원문 무료, 학술지 논문은 유료·무료 섞임",
    "url": "https://www.riss.kr",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "ScienceON",
@@ -340,7 +340,7 @@
    "d": "과학기술 논문·보고서 2억여 건 검색",
    "url": "https://scienceon.kisti.re.kr",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "Google Scholar",
@@ -353,7 +353,7 @@
    "d": "전 세계 논문 검색",
    "url": "https://scholar.google.com",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "EBSi",
@@ -367,7 +367,7 @@
    "url": "https://www.ebsi.co.kr",
    "app": "EBSi",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "칸아카데미",
@@ -381,7 +381,7 @@
    "d": "840개 넘는 강좌 전부 무료 (비영리)",
    "url": "https://ko.khanacademy.org",
    "app": "Khan Academy",
-   "checked": "2026-12-11",
+   "checked": "2026-12-16",
    "chk": true
   },
   {
@@ -395,7 +395,7 @@
    "d": "칼럼·도서·논문으로 탐구 주제를 찾는 무료 교육 사이트. 학과·교과별 탐구 질문 예시와 활동지 예시가 있어요",
    "url": "https://jinrosillok.kr/",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "K-MOOC",
@@ -415,17 +415,18 @@
    "n": "한국인공지능올림피아드 (KOAI) 고등부",
    "contest": true,
    "o": "한국정보기술진흥원",
-   "c": 0,
-   "pnote": "참가비 공지 확인",
+   "c": 90000,
    "cat": 0,
    "p": [
     "코딩"
    ],
    "due": "2027-01-08",
    "checked": "2026-12-16",
-   "d": "AI 분야 올림피아드. 2027 고등부는 2026년 12월 14일~2027년 1월 8일 접수, 1월 30일 2단계 필기·코딩테스트. 국제인공지능올림피아드(IOAI) 국가대표 선발로 이어져요",
-   "url": "https://linkareer.com/activity/369701",
-   "chk": true
+   "d": "AI 분야 올림피아드. 2027 고등부는 2026년 12월 14일~2027년 1월 8일 온라인 접수(1단계 서류심사), 1월 30일 2단계 대면 필기·코딩테스트. 국제인공지능올림피아드(IOAI)·아시아태평양 대회(APOAI) 국가대표 선발로 이어져요",
+   "url": "https://kitpa.org/en/koai/2027",
+   "chk": true,
+   "u": "o",
+   "paid": "1단계 서류심사료 9만 원(선발되지 않으면 6만 원 환불), 국가대표 선발 면접·코딩테스트는 단계별 8만 원 별도"
   },
   {
    "n": "한국정보올림피아드 (KOI)",
@@ -456,7 +457,7 @@
    "checked": "2026-12-16",
    "d": "1949년에 시작한 가장 오래된 과학탐구대회. 일상에서 찾은 질문을 관찰·실험·분석한 작품을 내고, 시도 지역대회를 거쳐 전국대회에 나가요",
    "url": "https://www.science.go.kr",
-   "chk": true
+   "chk": false
   },
   {
    "n": "전국학생과학발명품경진대회",
@@ -472,7 +473,7 @@
    "checked": "2026-12-16",
    "d": "1979년부터 열린 학생 발명대회. 지역대회를 통과하면 전국대회(2026년 기준 7월 접수, 8월 심사)에 나가요",
    "url": "https://www.science.go.kr",
-   "chk": true
+   "chk": false
   },
   {
    "n": "꿈길 진로체험",
@@ -485,7 +486,7 @@
    "checked": "2026-12-16",
    "d": "교육부 인증 기관의 무료 진로체험 프로그램을 찾는 곳. 신청은 주로 학교를 통해 하니 담임·진로 선생님께 말씀드리세요",
    "url": "https://www.ggoomgil.go.kr",
-   "chk": true
+   "chk": false
   },
   {
    "n": "e청소년 (청소년활동 검색)",
@@ -498,7 +499,7 @@
    "checked": "2026-12-16",
    "d": "청소년수련관 같은 공공기관의 체험·활동 프로그램을 키워드나 동네로 검색. 관심 기관을 찜하면 새 프로그램 알림을 받아요",
    "url": "https://www.youth.go.kr",
-   "chk": true
+   "chk": false
   },
   {
    "n": "국제청소년성취포상제",
@@ -513,7 +514,7 @@
    "d": "만 14~24세가 봉사·자기개발·신체단련·탐험 목표를 스스로 세우고 이루면 포상하는 프로그램. e청소년에서 가까운 운영기관을 찾아 신청해요",
    "paid": "입회비 2만 원 + 단계별 참가비 1~3만 원 (2026년 1월 기준)",
    "url": "https://www.youth.go.kr",
-   "chk": true
+   "chk": false
   },
   {
    "n": "메이크올 (메이커 스페이스 찾기)",
