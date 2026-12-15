@@ -2005,9 +2005,11 @@ document.getElementById('imp').addEventListener('toggle',()=>{$('#impai').hidden
 
 /* ---------- 데이터 백업·복원·지우기 ---------- */
 const bkKeys=()=>Object.keys(localStorage).filter(k=>k.startsWith('goru-')&&k!=='goru-ai-v1');
-$('#bkexport').addEventListener('click',()=>{const data={};for(const k of bkKeys())data[k]=localStorage.getItem(k);
+$('#bkexport').addEventListener('click',async()=>{const data={};for(const k of bkKeys())data[k]=localStorage.getItem(k);
   const json=JSON.stringify({app:'goru',v:1,exported:new Date().toISOString(),data},null,1);
-  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=`goru-backup-${todayS()}.json`;document.body.appendChild(a);a.click();a.remove();$('#bkmsg').textContent=`백업 파일을 저장했어요 (${Object.keys(data).length}개 항목). 파일이 안 받아졌으면 이 화면에서 다운로드가 막힌 거예요.`}
+  const fn=`goru-backup-${todayS()}.json`;
+  if(IN_CLAUDE()){try{const dl=await claude.use('downloads');if(!dl)throw 0;await dl.save({filename:fn,data:json});$('#bkmsg').textContent=`백업 파일을 저장했어요 (${Object.keys(data).length}개 항목).`}catch(_){$('#bkmsg').textContent='파일 저장이 취소됐거나 이 화면에서 쓸 수 없어요.'}return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=fn;document.body.appendChild(a);a.click();a.remove();$('#bkmsg').textContent=`백업 파일을 저장했어요 (${Object.keys(data).length}개 항목). 파일이 안 받아졌으면 이 화면에서 다운로드가 막힌 거예요.`}
   catch(_){$('#bkmsg').textContent='이 화면에서는 파일을 저장할 수 없어요.'}});
 $('#bkimport').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const j=JSON.parse(await f.text());if(!j||j.app!=='goru'||typeof j.data!=='object')throw 0;
