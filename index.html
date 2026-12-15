@@ -63,7 +63,7 @@ details.more summary::-webkit-details-marker{display:none}details.more[open] sum
 <nav class="drawer" id="drawer" aria-label="전체 메뉴" hidden>
   <p class="dh">메뉴</p>
   <a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로별 시작 가이드</a><a href="#interview">면접 준비</a><a href="#record">세특 초안 도우미</a>
-  <hr><a href="#box">내 보관함</a><a href="#timeline">내 활동 기록</a><a href="#dday">D-day·마감 알림</a><a href="#browse">정보 목록</a><a href="#myinfo">내 학년·과목 설정</a><a href="#how">업데이트 구조·신고</a><a href="#submit">정보 등록</a>
+  <hr><a href="#box">내 보관함</a><a href="#timeline">내 활동 기록</a><a href="#dday">D-day·마감 알림</a><a href="#browse">정보 목록</a><a href="#myinfo">내 학년·과목 설정</a><a href="#how">업데이트 구조·신고</a><a href="#pricing">요금제·내 데이터</a><a href="#submit">정보 등록</a>
 <hr><a href="#" id="installApp">홈 화면에 추가 (앱처럼 쓰기)</a></nav></header>
 
 <style>
@@ -169,9 +169,9 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
         <input type="range" id="budget" min="0" max="1000000" step="10000" value="100000" aria-label="예산"></label>
       <label>어디에 쓸 건가요?
         <select id="purpose">
-          <option value="홍보">가게·브랜드 홍보</option><option value="온라인판매">온라인 판매 시작</option>
           <option value="시험공부">시험·내신 공부</option><option value="수행평가">수행평가·탐구 보고서</option>
           <option value="코딩">코딩·AI 배우기</option><option value="영상">영상 만들기</option><option value="창업">창업 준비</option>
+          <option value="홍보">가게·브랜드 홍보</option><option value="온라인판매">온라인 판매 시작</option>
         </select></label>
       <label class="sw"><input type="checkbox" id="fcontest" checked><span>대회 정보도 추천하기</span></label>
       <label>사는 지역
@@ -410,6 +410,23 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 .sbars{display:grid;gap:8px;margin-top:8px}.sbar{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px}
 .sbar i{display:block;height:8px;background:var(--teal);border-radius:4px;margin-top:4px}.sbar span:last-child{text-align:right;font-weight:700}
 .empty2{color:var(--mute);font-size:14px;margin:0}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:20px}
+.plan{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:10px;align-content:start}
+.plan.pro{border:2px solid var(--teal)}.plan h3{font-size:20px}.plan .price{font-size:28px;font-weight:800}.plan .price small{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-top:4px}
+.plan ul{margin:0;padding-left:20px;font-size:15px;display:grid;gap:4px}.plan a{color:var(--teal)}.plan .plango{justify-self:start;text-decoration:none;color:#fff;padding:10px 18px}.plan .sbtn.plango{color:var(--teal)}
+.soon{position:absolute;top:14px;right:14px;background:var(--teal);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px}
+.faq dt{font-weight:700;margin-top:12px}.faq dd{margin:4px 0 0;color:var(--mute)}.privacy{padding-left:20px;display:grid;gap:6px;font-size:15px}
+.wsform{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}
+.wsform label{display:grid;gap:4px;font-size:14px;font-weight:700}.wsform select,.wsform input,.wsform textarea{min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%;min-width:0}
+.wsform .wide{grid-column:1/-1}.seg{display:flex;flex-wrap:wrap;gap:6px}.seg label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:400;cursor:pointer}.seg input{min-height:0;width:auto}
+.ws{background:#fff;color:#111;border:1px solid #ccc;border-radius:8px;padding:28px;margin-top:16px;font-size:15px;line-height:1.75}
+.ws h3{text-align:center;font-size:20px;margin:0}.ws .wsmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:2px solid #111;padding:8px 0;margin-bottom:14px;font-size:14px}
+.ws ol.qs{padding-left:0;list-style:none;display:grid;gap:22px;margin:0}.ws .qn{font-weight:800;margin-right:6px}.ws .q{white-space:pre-wrap}
+.ws .ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:4px 16px;margin-top:6px}
+.ws .ans{border-top:2px dashed #999;margin-top:26px;padding-top:14px}.ws .ans li{margin-bottom:10px;white-space:pre-wrap}
+.bank{display:grid;gap:8px;margin-top:10px}
+@media print{body *{visibility:hidden}#wsout,#wsout *{visibility:visible}#wsout{position:absolute;left:0;top:0;width:100%}.ws{border:0}.noprint{display:none!important}}
+
 .imp{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-top:16px}
 .imp summary{cursor:pointer;padding:14px 16px;font-size:16px;list-style-position:inside}
 .impbody{display:grid;gap:12px;padding:0 16px 16px}
@@ -558,6 +575,35 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 </div></section>
 
 
+<section class="band panel" id="tab-pricing"><div class="wrap">
+  <h2>요금제</h2>
+  <p class="lead2">지금 고루에 있는 기능은 모두 무료예요. AI가 직접 만들어 주는 기능은 '고루 플러스'로 준비하고 있어요.</p>
+  <div class="plans">
+    <article class="plan"><h3>무료</h3><div class="price">0원</div>
+      <ul><li><a href="#recommend">예산·목적별 도구 조합 추천</a></li><li><a href="#topics">탐구 주제 추천</a>과 <a href="#roadmap">진로별 로드맵</a></li><li><a href="#interview">면접 예상 질문</a>과 답변 뼈대</li><li><a href="#record">세특 초안 도우미</a> (학생부 문체로 정리)</li><li><a href="#box">내 보관함</a>, <a href="#timeline">활동 기록</a>, <a href="#dday">D-day·마감 알림</a></li><li>실제 대회·진로 프로그램 정보 (주 2회 확인)</li><li>채팅 도우미(베타), 친구에게 공유, 앱처럼 설치</li><li>내 AI 계정을 연결하면 AI 기능도 내 계정으로 사용</li></ul>
+      <a class="go plango" href="#recommend">지금 쓰기</a></article>
+    <article class="plan pro"><span class="soon">준비 중</span><h3>고루 플러스</h3><div class="price">가격 미정 <small>AI 비용을 재 보고 학생이 부담 없는 선에서 정해요</small></div>
+      <ul><li>무료 기능 전부</li><li><b>내 AI 연결 없이</b> 고루가 AI 기능 제공</li><li>수능 대비 문제지 만들기 (자작·유사변형, 난이도 선택)</li><li>AI 면접 연습과 답변 피드백</li><li>세특 문장 다듬기, 활동 기록 AI 정리</li><li>탐구 주제를 AI로 원하는 대로 고치기</li></ul>
+      <p class="note">지금은 Claude 안에서 고루를 열거나 채팅에서 내 AI를 연결하면 이 기능들을 미리 써 볼 수 있어요.</p></article>
+    <article class="plan"><h3>학교·학원</h3><div class="price">문의</div>
+      <ul><li>반 단위로 함께 쓰기</li><li>선생님용 탐구 주제·활동 모아보기 (계획)</li><li>학교 맞춤 선택과목 목록</li></ul>
+      <a class="sbtn plango" href="#submit">문의 남기기</a></article>
+  </div>
+  <h3 class="bxh">자주 묻는 질문</h3>
+  <dl class="faq">
+    <dt>지금 무료인 기능이 나중에 유료로 바뀌나요?</dt><dd>지금 무료인 기능은 계속 무료로 두는 것이 원칙이에요. 플러스는 새로 추가되는 AI 기능만 담아요.</dd>
+    <dt>결제는 어떻게 하나요?</dt><dd>아직 결제를 받지 않아요. 플러스를 시작하면 이 페이지에서 먼저 알려 드려요. 만 19세 미만은 보호자 동의를 받아 결제하게 돼요.</dd>
+    <dt>무료로 AI 기능을 쓸 수는 없나요?</dt><dd>채팅 탭의 '개인 AI 연결'에서 내 ChatGPT·Claude·Gemini 계정이나 API 키를 연결하면, 비용은 그쪽 계정 기준으로 나가고 고루는 따로 받지 않아요.</dd>
+  </dl>
+  <h3 class="bxh" id="privacy">내 정보는 어디에 저장되나요?</h3>
+  <ul class="privacy"><li>고루에는 따로 서버가 없어요. 보관함·활동 기록·일정·초안은 <b>이 기기의 브라우저</b>에 저장돼요. Claude 안에서 로그인해 쓰면 <b>내 Claude 계정</b>에 저장돼서 다른 기기에서도 보여요.</li>
+    <li>'AI로 정리하기'처럼 AI 버튼을 누를 때만, 그 내용이 <b>내가 연결한 AI</b>로 보내져요.</li>
+    <li>개인 AI의 API 키는 이 기기에만 저장되고, 백업 파일에도 들어가지 않아요.</li>
+    <li>브라우저 기록을 지우면 이 기기에 저장된 고루 데이터도 지워질 수 있어요. 아래에서 미리 백업해 두세요.</li></ul>
+  <div class="tbtns"><button type="button" class="sbtn" id="bkexport">내 데이터 백업 (파일 저장)</button><label class="sbtn" style="display:inline-flex;align-items:center;cursor:pointer">백업 파일로 복원<input type="file" id="bkimport" accept=".json" hidden></label><button type="button" class="rm" id="bkwipe">이 기기의 고루 데이터 전부 지우기</button></div>
+  <p class="note" id="bkmsg" aria-live="polite"></p>
+</div></section>
+
 <section class="band panel" id="tab-browse"><div class="wrap">
   <h2>분야별로 정리된 정보</h2>
   <div class="bar" id="cats"></div>
@@ -643,8 +689,8 @@ footer{padding:24px max(5vw,16px);font-size:13px;color:var(--mute)}
 <script>
 {
 /* ---------- 탭 ---------- */
-const TABS=['recommend','topics','roadmap','interview','record','timeline','box','dday','browse','myinfo','how','submit'];
-const TABNAME={fun:'시험 끝나고',record:'세특 도우미',timeline:'내 활동 기록',roadmap:'진로 가이드',box:'내 보관함',dday:'D-day·마감',stats:'이용 통계',recommend:'도구 추천',topics:'주제 추천',interview:'면접 준비',csat:'수능 대비',browse:'정보 목록',myinfo:'내 학년·과목',how:'업데이트 구조',submit:'정보 등록'};
+const TABS=['pricing','recommend','topics','roadmap','interview','record','timeline','box','dday','browse','myinfo','how','submit'];
+const TABNAME={pricing:'요금제',fun:'시험 끝나고',record:'세특 도우미',timeline:'내 활동 기록',roadmap:'진로 가이드',box:'내 보관함',dday:'D-day·마감',stats:'이용 통계',recommend:'도구 추천',topics:'주제 추천',interview:'면접 준비',csat:'수능 대비',browse:'정보 목록',myinfo:'내 학년·과목',how:'업데이트 구조',submit:'정보 등록'};
 function showTab(){const h=(location.hash||'').slice(1).split('?')[0];const id=TABS.includes(h)?h:'recommend';
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='tab-'+id));
   document.querySelectorAll('.tabs a,.drawer a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -765,6 +811,8 @@ const REAL=[
 ].map(x=>({r:'전국',real:true,chk:true,...x,ck:ckOf(x.checked),...(x.due?{dl:dueLeft(x.due)}:{})}));
 ['AI 자료·논문 요약 도우미','발표 자료 AI 디자인 툴 (무료 플랜)','AI 오답노트 앱','공부 시간 기록 앱','공공 온라인 학습 방송'].forEach(n=>{const i=D.findIndex(y=>y.n===n);if(i>=0)D.splice(i,1)});
 D.push(...REAL);
+const SHOW_EX=false;if(!SHOW_EX){for(let i=D.length-1;i>=0;i--)if(!D[i].real)D.splice(i,1)}
+[...document.querySelectorAll('#purpose option')].forEach(o=>{if(!D.some(x=>x.p.includes(o.value)))o.remove()});
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 const linkBar=x=>{const u=safeUrl(x.url);if(!u)return '';
   const play=x.app?`<a class="lk" href="https://play.google.com/store/search?q=${encodeURIComponent(x.app)}&c=apps" target="_blank" rel="noopener">Play 스토어</a>`:'';
@@ -1954,6 +2002,89 @@ $('#impai').addEventListener('click',async e=>{const t=$('#imptext').value.trim(
 $('#impai').hidden=!aiReady();
 if(!aiReady())$('#impmsg').textContent='';
 document.getElementById('imp').addEventListener('toggle',()=>{$('#impai').hidden=!aiReady()});
+
+/* ---------- 데이터 백업·복원·지우기 ---------- */
+const bkKeys=()=>Object.keys(localStorage).filter(k=>k.startsWith('goru-')&&k!=='goru-ai-v1');
+$('#bkexport').addEventListener('click',()=>{const data={};for(const k of bkKeys())data[k]=localStorage.getItem(k);
+  const json=JSON.stringify({app:'goru',v:1,exported:new Date().toISOString(),data},null,1);
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=`goru-backup-${todayS()}.json`;document.body.appendChild(a);a.click();a.remove();$('#bkmsg').textContent=`백업 파일을 저장했어요 (${Object.keys(data).length}개 항목). 파일이 안 받아졌으면 이 화면에서 다운로드가 막힌 거예요.`}
+  catch(_){$('#bkmsg').textContent='이 화면에서는 파일을 저장할 수 없어요.'}});
+$('#bkimport').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const j=JSON.parse(await f.text());if(!j||j.app!=='goru'||typeof j.data!=='object')throw 0;
+    const keys=Object.keys(j.data).filter(k=>k.startsWith('goru-')&&k!=='goru-ai-v1'&&typeof j.data[k]==='string');
+    for(const k of keys){JSON.parse(j.data[k]);localStorage.setItem(k,j.data[k])}
+    $('#bkmsg').textContent=`${keys.length}개 항목을 복원했어요. 잠시 뒤 새로 고칠게요.`;setTimeout(()=>location.reload(),1200)}
+  catch(_){$('#bkmsg').textContent='고루 백업 파일이 아니거나 내용이 깨졌어요.'}});
+$('#bkwipe').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='정말 지울까요? 한 번 더 누르면 지워져요';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='이 기기의 고루 데이터 전부 지우기'}},4000);return}
+  Object.keys(localStorage).filter(k=>k.startsWith('goru-')).forEach(k=>localStorage.removeItem(k));
+  $('#bkmsg').textContent=(UDB&&UID?'이 기기의 데이터를 지웠어요. 내 Claude 계정에 저장된 기록은 그대로예요. ':'이 기기의 데이터를 지웠어요. ')+'잠시 뒤 새로 고칠게요.';setTimeout(()=>location.reload(),1500)});
+
+/* ---------- 수능 대비 문제지 만들기 (베타, Claude 버전만) ---------- */
+if(document.getElementById('wsf')){
+  const WSUBS=[...$('#wssub').options].map(o=>o.value);$('#wsbsub').innerHTML=WSUBS.map(s=>`<option>${s}</option>`).join('');
+  let BANK=[],SHEETS=[];
+  const persistBank=()=>saveList('goru-csatbank-v1','csatbank',BANK);
+  const wsType=()=>document.querySelector('input[name=wst]:checked').value;
+  function drawBank(){$('#wsbankn').textContent=BANK.length;
+    $('#wsblist').innerHTML=BANK.length?BANK.map(x=>`<div class="prow"><div class="t"><b>${esc(x.src||'출처 없음')}</b> <small class="note">${esc(x.sub)} · ${esc(x.lv)}</small><br><span style="font-size:14px;white-space:pre-wrap">${esc(x.q.slice(0,140))}${x.q.length>140?'…':''}</span></div><div class="acts"><button type="button" class="rm wsbdel" data-id="${esc(x.id)}">삭제</button></div></div>`).join(''):'<p class="empty2">아직 넣은 기출 문제가 없어요.</p>';
+    const sub=$('#wssub').value;$('#wsfrom').innerHTML='<option value="">내 기출함에서 고르기</option>'+BANK.filter(x=>x.sub===sub).map(x=>`<option value="${esc(x.id)}">${esc((x.src||'')+' '+x.q.slice(0,30))}</option>`).join('')}
+  $('#wsbankbtn').addEventListener('click',()=>{$('#wsbank').hidden=!$('#wsbank').hidden});
+  $('#wssub').addEventListener('change',drawBank);
+  document.querySelectorAll('input[name=wst]').forEach(r=>r.addEventListener('change',()=>{$('#wssrcw').hidden=wsType()!=='var';$('#wsmsg').textContent=wsType()==='past'?`내 기출함에서 ${$('#wssub').value} 문제를 골라 문제지로 만들어요.`:''}));
+  $('#wsfrom').addEventListener('change',e=>{const x=BANK.find(b=>b.id===e.target.value);if(x)$('#wssrc').value=x.q});
+  $('#wsbf').addEventListener('submit',e=>{e.preventDefault();const q=$('#wsbq').value.trim();if(!q)return;BANK.unshift({id:'b'+Date.now().toString(36),sub:$('#wsbsub').value,src:$('#wsbsrc').value.trim().slice(0,60),lv:$('#wsblv').value,q:q.slice(0,4000),a:$('#wsbans').value.trim().slice(0,20),ex:$('#wsbex').value.trim().slice(0,3000)});BANK=BANK.slice(0,500);persistBank();e.target.reset();drawBank()});
+  $('#wsbfile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let items=[];
+    try{const t=await f.text();if(/\.json$/i.test(f.name)){const j=JSON.parse(t);items=(Array.isArray(j)?j:j.items||[]).filter(x=>x&&x.q).map(x=>({sub:WSUBS.includes(x.sub)?x.sub:$('#wsbsub').value,src:String(x.src||'').slice(0,60),lv:['기본','보통','어려움','최상위'].includes(x.lv)?x.lv:'보통',q:String(x.q).slice(0,4000),a:String(x.a||'').slice(0,20),ex:String(x.ex||'').slice(0,3000)}))}
+      else items=t.split(/\n-{3,}\n/).map(s=>s.trim()).filter(Boolean).map(q=>({sub:$('#wsbsub').value,src:'',lv:$('#wsblv').value,q:q.slice(0,4000),a:'',ex:''}));
+      items.forEach((x,i)=>BANK.unshift({id:'b'+Date.now().toString(36)+i,...x}));BANK=BANK.slice(0,500);persistBank();drawBank();$('#wsmsg').textContent=`${items.length}개를 기출함에 넣었어요.`}
+    catch(_){$('#wsmsg').textContent='파일을 읽지 못했어요.'}});
+  $('#wsblist').addEventListener('click',e=>{const b=e.target.closest('.wsbdel');if(!b)return;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='정말 삭제?';return}BANK=BANK.filter(x=>x.id!==b.dataset.id);persistBank();drawBank()});
+  const CIRC=['①','②','③','④','⑤'];
+  function sheetHTML(S){
+    return `<div class="ws"><h3>고루 수능 대비 문제지</h3><div class="wsmeta"><span>${esc(S.sub)}${S.unit?' · '+esc(S.unit):''} · ${esc(S.lv)} · ${S.type==='own'?'자작 문항':S.type==='var'?'유사 변형':'기출 문제'}</span><span>${esc(S.d)} · 이름: ________</span></div>
+    <ol class="qs">${S.items.map((x,i)=>`<li><span class="qn">${i+1}.</span><span class="q">${esc(x.q)}</span>${x.choices&&x.choices.length?`<div class="ch">${x.choices.slice(0,5).map((c,j)=>`<span>${CIRC[j]} ${esc(String(c).replace(/^[①-⑤]\s*/,''))}</span>`).join('')}</div>`:''}${x.src?`<div style="font-size:12px;color:#666;margin-top:4px">출처: ${esc(x.src)}</div>`:''}</li>`).join('')}</ol>
+    <div class="ans" id="wsans"><b>정답 및 해설</b><ol>${S.items.map(x=>`<li><b>정답 ${esc(String(x.answer||'(입력 안 됨)'))}</b>${x.concept?` · ${esc(x.concept)}`:''}${x.explanation?'\n'+esc(x.explanation):''}</li>`).join('')}</ol></div></div>
+    <div class="tbtns noprint" style="margin-top:10px"><button type="button" class="sbtn" id="wsprint">인쇄·PDF로 저장</button><button type="button" class="sbtn" id="wshide">정답 숨기기</button><button type="button" class="sbtn" id="wsagain">같은 조건으로 다시</button></div>`;
+  }
+  function showSheet(S){$('#wsout').innerHTML=sheetHTML(S);
+    $('#wsprint').onclick=()=>{try{window.print()}catch(_){$('#wsmsg').textContent='이 화면에서는 인쇄가 막혀 있어요.'}};
+    $('#wshide').onclick=e=>{const a=$('#wsans');a.hidden=!a.hidden;e.target.textContent=a.hidden?'정답 보이기':'정답 숨기기'};
+    $('#wsagain').onclick=()=>$('#wsf').requestSubmit()}
+  function wsPrompt(o){
+    return `너는 대한민국 2028학년도 수능 체제(국어·수학·탐구 선택과목 없음, 수학은 대수·미적분Ⅰ·확률과 통계, 사회·과학은 통합사회·통합과학)에 맞춰 문항을 만드는 출제 위원이야.
+조건:
+- 과목: ${o.sub}${o.unit?`, 단원·주제: ${o.unit}`:''}
+- 난이도: ${o.lv} (기본=개념 확인, 보통=모의고사 3~4점, 어려움=고난도, 최상위=킬러급)
+- 문항 수: ${o.n}
+- ${o.type==='var'?`아래 원본 문제를 유사 변형해. 같은 개념과 풀이 구조를 쓰되 수치·조건·상황·소재를 바꾸고, 원본 문장을 그대로 베끼지 마.\n[원본]\n${o.src}`:'모두 새로 만든 자작 문항이어야 해. 실제 기출 문항의 문장이나 지문을 그대로 쓰지 마.'}
+- 2022 개정 교육과정 범위 안에서만 내고, 정답은 하나만 나오게 해. 수학·과학 계산은 직접 다시 풀어서 정답을 검산해.
+- 수학은 5지선다와 단답형을 섞되 단답형 정답은 0~999 자연수로 해. 나머지 과목은 5지선다로 해.
+- 국어·영어 지문은 직접 짧게 써. 수식은 x^2, √3, log_2 8 처럼 글자로 써.
+JSON으로만 답해: {"items":[{"q":"발문과 지문·조건 전체","choices":["보기1","보기2","보기3","보기4","보기5"] (단답형이면 []),"answer":"③ 또는 숫자","explanation":"풀이와 해설","concept":"핵심 개념"}]}`;
+  }
+  async function genAI(o){
+    if(typeof SAMPLE!=='undefined'&&SAMPLE)return await SAMPLE.json(wsPrompt(o));
+    if(typeof AI!=='undefined'&&AI.mode!=='basic'){const out=await callLLM('JSON만 출력해.',[{role:'user',content:wsPrompt(o)}],()=>{});const m=/\{[\s\S]*\}/.exec(out||'');return m?JSON.parse(m[0]):null}
+    throw {message:'AI를 쓸 수 없어요. Claude 안에서 열거나 채팅 탭에서 개인 AI를 연결해 주세요.'};
+  }
+  $('#wsf').addEventListener('submit',async e=>{e.preventDefault();const o={sub:$('#wssub').value,unit:$('#wsunit').value.trim().slice(0,60),lv:$('#wslv').value,n:+$('#wsn').value,type:wsType(),src:$('#wssrc').value.trim().slice(0,4000)};
+    const S={...o,d:todayS(),items:[]};
+    if(o.type==='past'){let pool=BANK.filter(x=>x.sub===o.sub);const same=pool.filter(x=>x.lv===o.lv);if(same.length>=o.n)pool=same;
+      if(!pool.length){$('#wsmsg').textContent=`내 기출함에 ${o.sub} 문제가 아직 없어요. '내 기출함'에서 먼저 넣어 주세요.`;$('#wsbank').hidden=false;return}
+      pool=[...pool].sort(()=>Math.random()-.5).slice(0,o.n);S.items=pool.map(x=>({q:x.q,choices:[],answer:x.a,explanation:x.ex,src:x.src}));
+      showSheet(S);$('#wsmsg').textContent=pool.length<o.n?`기출함에 ${o.sub} 문제가 ${pool.length}개뿐이라 ${pool.length}문항으로 만들었어요.`:'';return}
+    if(o.type==='var'&&!o.src){$('#wsmsg').textContent='변형할 원본 문제를 붙여넣거나 내 기출함에서 골라 주세요.';return}
+    const btn=e.target.querySelector('button.go');btn.disabled=true;btn.textContent='만드는 중… (30초쯤 걸려요)';$('#wsmsg').textContent='';
+    try{const r=await genAI(o);const items=(r&&Array.isArray(r.items)?r.items:[]).filter(x=>x&&typeof x.q==='string').slice(0,o.n).map(x=>({q:String(x.q).slice(0,3000),choices:Array.isArray(x.choices)?x.choices.slice(0,5).map(c=>String(c).slice(0,300)):[],answer:String(x.answer||'').slice(0,40),explanation:String(x.explanation||'').slice(0,2500),concept:String(x.concept||'').slice(0,80)}));
+      if(!items.length)throw {message:'문항을 만들지 못했어요. 다시 시도해 주세요.'};S.items=items;showSheet(S);
+      SHEETS=[{id:'w'+Date.now().toString(36),...S},...SHEETS].slice(0,30);saveList('goru-sheets-v1','sheets',SHEETS);
+      $('#wsmsg').textContent=`${items.length}문항을 만들었어요. 정답이 맞는지 해설로 한 번 더 확인하세요.`}
+    catch(err){$('#wsmsg').textContent=err&&err.code==='rate_limited'?'잠시 후 다시 시도해 주세요.':err&&err.code==='not_granted'?'AI 사용이 허용되지 않았어요.':(err&&err.message)||'만들지 못했어요.'}
+    btn.disabled=false;btn.textContent='문제지 만들기'});
+  syncList('goru-csatbank-v1','csatbank',()=>BANK,v=>{BANK=v.filter(x=>x&&x.id&&x.q)},drawBank);
+  syncList('goru-sheets-v1','sheets',()=>SHEETS,v=>{SHEETS=v.filter(x=>x&&x.id&&Array.isArray(x.items))},()=>{});
+  drawBank();
+}
 
 /* ---------- 최신 도구 데이터 불러오기 (검수 에이전트가 data.json을 갱신) ---------- */
 (async()=>{try{
