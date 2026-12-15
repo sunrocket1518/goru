@@ -99,8 +99,23 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 .cstore{margin-top:auto;font-size:12px}
 .cmain{display:flex;flex-direction:column;min-width:0}
 .msg.typing{color:var(--mute)}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
 .ctopics{display:grid;gap:10px}.ctopic{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:6px}
 .ctopic ol{margin:0;padding-left:20px;font-size:14px}
+.beta{display:inline-block;font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;background:var(--claret);color:#fff;vertical-align:2px}
+.cbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.cbname{margin-right:auto}
+.cbtn{min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:13px}
+#ccontest[aria-pressed=false]{background:var(--line)}
+.aipanel{padding:14px;border-bottom:1px solid var(--line);display:grid;gap:10px;background:var(--bg)}
+.aih{margin:0;font-size:14px}
+.aipanel .go{min-height:40px;padding:0 18px}
+.airow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.airow label{display:flex;align-items:center;gap:6px;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.airow label.off{opacity:.45;cursor:not-allowed}
+.ail{display:grid;gap:4px;font-size:14px;font-weight:600}
+.ail input,#aimodel{min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+#aimodel{min-width:200px}
 .who{display:flex;align-items:center;gap:8px;margin-left:8px;font-size:13px;position:relative;flex:none}
 .who .me{opacity:.85;white-space:nowrap}
 .who .login{min-height:36px;padding:4px 12px;border-radius:6px;border:1px solid color-mix(in srgb,var(--bg) 40%,transparent);background:transparent;color:var(--bg);cursor:pointer;white-space:nowrap}
@@ -125,7 +140,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
   <p>어느 지역에 살든 같은 정보로 시작할 수 있게, 고루의 데이터 안에서만 골라 출처와 함께 추천해요.</p>
   <div class="modes" role="group" aria-label="추천 방식">
     <button class="mode" type="button" data-m="pick" aria-pressed="true">직접 골라서</button>
-    <button class="mode" type="button" data-m="chat" aria-pressed="false">채팅으로</button>
+    <button class="mode" type="button" data-m="chat" aria-pressed="false">채팅으로 <span class="beta">베타</span></button>
   </div>
   <div class="tool" id="pick">
     <form class="form" id="f">
@@ -141,6 +156,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
           <option value="시험공부">시험·내신 공부</option><option value="수행평가">수행평가·탐구 보고서</option>
           <option value="코딩">코딩·AI 배우기</option><option value="영상">영상 만들기</option><option value="창업">창업 준비</option>
         </select></label>
+      <label class="sw"><input type="checkbox" id="fcontest" checked><span>대회 정보도 추천하기</span></label>
       <label>사는 지역
         <select id="region"></select></label>
       <label>하고 싶은 걸 자유롭게 (선택)
@@ -157,12 +173,23 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
       <p class="note cstore" id="cstore">대화는 이 기기에 저장돼요.</p>
     </aside>
     <div class="cmain">
+      <div class="cbar"><span class="beta">베타</span><span class="cbname">AI: <b id="aimode">기본 챗봇</b></span><button type="button" class="cbtn" id="ccontest" aria-pressed="true">대회 정보: 포함</button><button type="button" class="cbtn" id="aiopen">개인 AI 연결</button></div>
+      <div class="aipanel" id="aipanel" hidden>
+        <p class="aih"><b>개인 AI 연결 (선택)</b> 연결하지 않아도 기본 챗봇으로 다 쓸 수 있어요. 연결하면 내 AI가 고루 데이터를 바탕으로 더 자연스럽게 답해요.</p>
+        <div class="airow" id="aiopts"></div>
+        <div id="aikeybox" hidden>
+          <label class="ail">API 키<input type="password" id="aikey" autocomplete="off" placeholder="키를 붙여넣기"></label>
+          <div class="airow"><button type="button" class="cbtn" id="aiload">모델 불러오기</button><select id="aimodel" aria-label="모델"><option value="">먼저 모델을 불러오세요</option></select></div>
+          <p class="note" id="aikeynote"></p>
+        </div>
+        <div class="airow"><button type="button" class="go" id="aisave">저장</button><button type="button" class="cbtn" id="aioff">연결 끊기</button><span class="note" id="aimsg" aria-live="polite"></span></div>
+      </div>
       <div class="log" id="log" aria-live="polite"></div>
       <div class="sugs" id="sugs"></div>
       <form class="cf" id="cf"><input id="ci" autocomplete="off" placeholder="예: 의학계열 희망 고2, 탐구 주제랑 무료 도구 추천해줘" aria-label="메시지"><button class="go" id="csend" type="submit">보내기</button></form>
     </div>
   </div>
-  <p class="note" style="margin-top:14px">학생용 도구는 직접 확인한 실제 정보예요(이름 옆 ↗를 누르면 바로 열려요). 지원사업·공간은 아직 예시 데이터예요. Claude 안에서 열면 채팅은 Claude AI가 답하고, 다른 곳에서는 규칙으로 답해요.</p>
+  <p class="note" style="margin-top:14px">학생용 도구는 직접 확인한 실제 정보예요(이름 옆 ↗를 누르면 바로 열려요). 지원사업·공간은 아직 예시 데이터예요. 채팅은 기본 챗봇(베타)이 답하고, 원하면 내 AI 계정을 연결할 수 있어요.</p>
 </div></section>
 
 <style>
@@ -355,7 +382,7 @@ const D=[
 {n:'청년 창업 공간 입주',o:'경남 창업보육센터',c:50000,cat:3,r:'경남',p:['창업'],dl:30,ck:2,d:'사무 공간과 회의실, 멘토링 포함'},
 {n:'공공 사진 스튜디오 무료 개방',o:'경북 공공시설',c:0,cat:3,r:'경북',p:['홍보','온라인판매','영상'],ck:3,d:'예약하면 무료로 쓰는 제품 촬영 공간'},
 {n:'지역 청소년 학습 지원 바우처',o:'경북 교육지원센터',c:0,g:200000,cat:0,r:'경북',p:['시험공부','수행평가'],dl:25,ck:2,d:'인강, 교재, 학습 앱 구입에 쓸 수 있는 바우처'},
-{n:'고교생 탐구 대회 참가 지원',o:'청소년 과학 진흥 기관',c:0,g:500000,cat:0,r:'전국',p:['수행평가'],dl:35,ck:1,d:'탐구 주제를 낸 팀에 재료비와 멘토링 지원'},
+{n:'고교생 탐구 대회 참가 지원',contest:true,o:'청소년 과학 진흥 기관',c:0,g:500000,cat:0,r:'전국',p:['수행평가'],dl:35,ck:1,d:'탐구 주제를 낸 팀에 재료비와 멘토링 지원'},
 {n:'AI 자료·논문 요약 도우미',o:'예시 스타트업 K',c:9900,cat:1,r:'전국',p:['수행평가'],ck:1,d:'긴 자료를 요약하고 출처 정리까지 도와줌'},
 {n:'발표 자료 AI 디자인 툴 (무료 플랜)',o:'예시 스타트업 L',c:0,cat:1,r:'전국',p:['수행평가'],ck:3,d:'내용만 넣으면 발표 슬라이드 디자인 초안 생성'},
 {n:'AI 오답노트 앱',o:'예시 에듀테크 M',c:7900,cat:1,r:'전국',p:['시험공부'],ck:2,d:'틀린 문제를 찍으면 유형 분류하고 비슷한 문제 추천'},
@@ -435,7 +462,7 @@ const price=x=>x.c?won(x.c)+(x.u==='o'?' · 1회':'/월'):'무료';
 const okR=(x,r)=>x.r==='전국'||x.r===r;
 const live=x=>x.dl===undefined||x.dl>=0;
 function build(B,P,R,T){
-  const pool=D.filter(x=>live(x)&&okR(x,R)&&x.p.includes(P));
+  const pool=D.filter(x=>live(x)&&okR(x,R)&&x.p.includes(P)&&!(x.contest&&CONTEST===false));
   const local=x=>x.r!=='전국'?1:0;
   // 예산 종류와 결제 방식이 같은 항목을 먼저 고려
   const fit=x=>x.c===0?0:((T==='o')===(x.u==='o')?0:1);
@@ -525,11 +552,63 @@ document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{
   if(chat)$('#ci').focus();
 }));
 
+/* 대회 정보 포함 여부 (처음에 묻고, 언제든 바꿀 수 있음) */
+let CONTEST=null;try{const v=localStorage.getItem('goru-contest');CONTEST=v===null?null:v==='1'}catch(_){}
+const setContest=v=>{CONTEST=v;try{localStorage.setItem('goru-contest',v?'1':'0')}catch(_){}$('#ccontest').textContent='대회 정보: '+(v?'포함':'제외');$('#ccontest').setAttribute('aria-pressed',v);const cb=$('#fcontest');if(cb)cb.checked=v;if(typeof render==='function')render();if(typeof list==='function')list()};
+
+/* 도구 이용 방법 (기본 챗봇이 답할 때 사용) */
+const HOW={
+ 'Perplexity':['perplexity.ai에 들어가 질문을 써요. 예: "단백질 변성 온도 연구 동향"','답 아래 번호를 눌러 출처 원문을 꼭 직접 확인해요.','보고서에는 Perplexity 답이 아니라 원문 출처를 인용해요.'],
+ 'NotebookLM':['notebooklm.google.com에 구글 계정으로 들어가 새 노트북을 만들어요.','논문 PDF·링크 같은 자료를 추가해요.','"이 자료들의 공통 결론은?"처럼 물으면 넣은 자료만 근거로 답해줘요.'],
+ 'ChatGPT':['질문을 구체적으로 써요. 예: "고2 생명과학 수준에서 효소와 온도 관계 탐구 설계를 도와줘"','답을 그대로 쓰지 말고 탐구 아이디어·질문 다듬기용으로 써요.','쓴 질문과 활용 범위를 AI 활용 기록에 남겨요.'],
+ 'Claude':['질문을 구체적으로 써요. 예: "내 탐구 설계의 약점을 찾아줘" 하고 설계를 붙여넣어요.','답을 그대로 쓰지 말고 고칠 점을 찾는 코치로 써요.','쓴 질문과 활용 범위를 AI 활용 기록에 남겨요.'],
+ 'RISS':['riss.kr에서 키워드를 검색해요. 예: "단백질 변성 고등학생"','학위논문·국내학술논문 탭으로 나눠 보고, 원문 무료 표시가 있는 걸 먼저 열어요.','초록(요약)부터 읽고 필요한 부분만 인용해요.'],
+ 'ScienceON':['scienceon.kisti.re.kr에서 키워드를 검색해요.','논문·보고서·동향 자료를 나눠 보고 최신 것부터 확인해요.','찾은 자료의 출처를 참고문헌에 적어요.'],
+ 'Google Scholar':['scholar.google.com에서 영어 키워드로 검색하면 더 많이 나와요.','오른쪽 [PDF] 표시가 있는 논문은 무료로 볼 수 있어요.','인용 횟수가 많은 논문부터 읽어요.'],
+ 'PhET 시뮬레이션':['phet.colorado.edu/ko에서 과목을 골라 시뮬레이션을 열어요.','변인 하나만 바꿔가며 결과를 기록해요.','실제 실험 전에 결과를 예측하는 용도로 쓰고, 보고서에 시뮬레이션이라고 밝혀요.'],
+ 'Google 스프레드시트':['sheets.google.com에서 새 시트를 만들어 실험 데이터를 입력해요.','데이터를 선택하고 삽입 → 차트로 그래프를 만들어요.','평균은 =AVERAGE(), 표준편차는 =STDEV()로 계산해요.'],
+ 'Canva':['선생님께 교육용 Canva 초대를 부탁하면 Pro 기능을 무료로 써요.','"프레젠테이션"에서 템플릿을 골라요.','글은 짧게, 그래프·사진 위주로 넣어요.'],
+ '미리캔버스':['miricanvas.com에서 "프레젠테이션" 템플릿을 골라요.','AI 크레딧은 매일 200씩 생기니 필요할 때만 써요.','완성하면 PDF나 PPT로 내려받아요.'],
+ 'Gamma':['gamma.app에서 주제와 개요를 넣으면 발표 자료 초안이 나와요.','크레딧이 다시 안 채워지니 개요를 잘 정리한 뒤 한 번에 만들어요.','초안의 내용은 반드시 직접 확인하고 고쳐요.'],
+ 'DeepL':['deepl.com/translator에 영어 논문 문단을 붙여넣어요.','한 달 50,000자까지 무료라서 필요한 문단만 번역해요.','번역문은 원문과 같이 확인해요.'],
+ 'EBSi':['ebsi.co.kr에서 과목과 강좌를 골라요.','강의 계획표를 보고 시험 범위 강의만 골라 들어요.','강의 교재 PDF도 같이 활용해요.'],
+ '칸아카데미':['ko.khanacademy.org에서 과목을 골라요.','영상을 보고 바로 연습 문제를 풀어요.','틀린 단원만 다시 연습해요.'],
+ '콴다':['모르는 문제를 사진으로 찍어 풀이를 찾아요.','풀이를 보기 전에 5분은 직접 풀어봐요.','틀린 문제는 오답노트로 따로 모아요.'],
+ 'Anki':['PC나 안드로이드에 Anki를 설치하고 덱(묶음)을 만들어요.','앞면에 질문, 뒷면에 답을 적은 카드를 만들어요.','매일 뜨는 복습 카드만 풀면 잊기 전에 다시 보여줘요.'],
+ 'Desmos':['desmos.com/calculator에 식을 입력하면 바로 그래프가 그려져요.','변수에 슬라이더를 만들어 값을 바꿔봐요.','그래프를 캡처해 보고서에 넣어요.'],
+ 'GeoGebra':['geogebra.org에서 그래프·기하 도구를 열어요.','점·선·도형을 그리고 값을 바꾸며 성질을 확인해요.','공간좌표는 3D 계산기를 써요.']
+};
+
+/* 개인 AI 연결 (원하는 사람만) */
+const AIKEY='goru-ai-v1';
+let AI={mode:'basic'};try{const v=JSON.parse(localStorage.getItem(AIKEY)||'null');if(v&&v.mode)AI=v}catch(_){}
+const IN_CLAUDE=()=>!!(window.claude&&claude.use);
+const aiName=()=>({basic:'기본 챗봇',claude:'내 Claude 계정',openai:'내 OpenAI API',anthropic:'내 Anthropic API',gemini:'내 Gemini API'})[AI.mode]||'기본 챗봇 (베타)';
+function saveAI(){try{localStorage.setItem(AIKEY,JSON.stringify(AI))}catch(_){}$('#aimode').textContent=aiName()}
+async function listModels(p,key){
+  if(p==='openai'){const r=await fetch('https://api.openai.com/v1/models',{headers:{Authorization:'Bearer '+key}});if(!r.ok)throw new Error(r.status);const j=await r.json();return j.data.map(m=>m.id).filter(id=>/^(gpt|o\d|chatgpt)/.test(id)).sort()}
+  if(p==='anthropic'){const r=await fetch('https://api.anthropic.com/v1/models',{headers:{'x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'}});if(!r.ok)throw new Error(r.status);const j=await r.json();return j.data.map(m=>m.id)}
+  if(p==='gemini'){const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?key='+encodeURIComponent(key));if(!r.ok)throw new Error(r.status);const j=await r.json();return (j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace(/^models\//,''))}
+  return [];
+}
+async function callLLM(system,msgs,onText){
+  if(AI.mode==='claude'){
+    const sm=SAMPLE||(IN_CLAUDE()?await claude.use('sample'):null);if(!sm)throw {message:'Claude 연결을 쓸 수 없어요'};
+    const h=msgs.map(m=>({role:m.role,content:m.content}));h[0]={role:'user',content:system+'\n\n'+h[0].content};
+    const r=await sm(h,{cache:false,onText:({text})=>onText(text)});return r.text;
+  }
+  const key=AI.key,model=AI.model;if(!key||!model)throw {message:'API 키와 모델을 먼저 설정해 주세요'};
+  if(AI.mode==='openai'){const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({model,messages:[{role:'system',content:system},...msgs]})});if(!r.ok)throw {message:'OpenAI 오류 '+r.status};const j=await r.json();return j.choices[0].message.content}
+  if(AI.mode==='anthropic'){const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:1500,system,messages:msgs})});if(!r.ok)throw {message:'Anthropic 오류 '+r.status};const j=await r.json();return j.content.filter(b=>b.type==='text').map(b=>b.text).join('')}
+  if(AI.mode==='gemini'){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:msgs.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]}))})});if(!r.ok)throw {message:'Gemini 오류 '+r.status};const j=await r.json();return ((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('')}
+  throw {message:'알 수 없는 연결'};
+}
+
 /* ---------- 채팅: 여러 대화 + AI ---------- */
 const HELLO='안녕하세요! 무엇을 하려는지, 예산(매달 쓸 돈인지 한 번만 쓸 돈인지), 사는 지역을 편하게 말해 주세요. 탐구 주제나 도구 쓰는 법도 물어봐도 돼요.';
 let convs=[],cur=null,UID=null,UDB=null;
 const LKEY='goru-chats-v1';
-const newConv=()=>({id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:'새 대화',updated:Date.now(),msgs:[{role:'assistant',text:HELLO}],S:{}});
+const newConv=()=>({id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:'새 대화',updated:Date.now(),msgs:[CONTEST===null?{role:'assistant',text:HELLO+'\n\n먼저 하나만 물어볼게요. **대회 정보**도 추천해 드릴까요? 내신에 집중하고 싶으면 빼도 돼요. (나중에 위의 "대회 정보" 버튼으로 바꿀 수 있어요)',quick:['대회도 추천해줘','대회는 빼줘']}:{role:'assistant',text:HELLO}],S:{}});
 const clean=c=>{const {_p,...d}=c;return JSON.parse(JSON.stringify(d))};
 function persist(c){
   c.updated=Date.now();if(c.msgs.length>80)c.msgs=c.msgs.slice(-80);
@@ -552,6 +631,7 @@ function msgEl(m){
   d.className='msg b';d.innerHTML=fmt(m.text||'');
   const wrap=document.createDocumentFragment();wrap.appendChild(d);
   if(m.topics){const t=document.createElement('div');t.className='msg wide';t.innerHTML=topicHTML(m.topics);wrap.appendChild(t)}
+  if(m.quick){const q=document.createElement('div');q.className='quick';q.innerHTML=m.quick.map(x=>`<button type="button" class="sug qk">${esc(x)}</button>`).join('');wrap.appendChild(q)}
   if(m.combos){const t=document.createElement('div');t.className='msg wide';const c=m.combos;t.innerHTML=combosHTML(c.B,c.P,c.R,c.T);wrap.appendChild(t)}
   return wrap;
 }
@@ -560,6 +640,7 @@ function renderSide(){
   const list=[...convs].sort((a,b)=>b.updated-a.updated);
   $('#clist').innerHTML=list.map(c=>`<div class="citem${c===cur?' on':''}"><button type="button" class="copen" data-id="${c.id}">${esc(c.title)}</button><button type="button" class="cdel" data-id="${c.id}" aria-label="대화 삭제">×</button></div>`).join('');
 }
+$('#log').addEventListener('click',e=>{const q=e.target.closest('.qk');if(q)send(q.textContent)});
 $('#clist').addEventListener('click',e=>{
   const o=e.target.closest('.copen');if(o){cur=convs.find(c=>c.id===o.dataset.id)||cur;renderSide();renderLog();return}
   const d=e.target.closest('.cdel');if(!d)return;
@@ -580,8 +661,15 @@ function pickTopics(f,s,m,interest,n){
 function ruleAnswer(c,t){
   const S=c.S,out=[];
   if(/처음부터|다시\s*시작|초기화/.test(t)){c.S={};return [{role:'assistant',text:'좋아요, 처음부터 할게요. '+HELLO}]}
+  if(/대회/.test(t)&&/(빼|제외|안\s*나가|싫|말고|없이)/.test(t)){setContest(false);out.push({role:'assistant',text:'알겠어요. 앞으로 **대회 정보는 빼고** 추천할게요.'})}
+  else if(/대회/.test(t)&&/(추천|포함|좋|나가|넣어|도)/.test(t)){setContest(true);out.push({role:'assistant',text:'좋아요. **대회 정보도 같이** 추천할게요.'})}
   const g=guess(t),b=pMoney(t),ty=pType(t),r=pRegion(t),f=guessField(t);
   if(g)S.P=g;if(b!==null)S.B=b;if(ty)S.T=ty;if(r)S.R=r;if(f)S.F=f;
+  const wantHow=/이용\s*방법|사용\s*법|사용\s*방법|어떻게\s*(써|쓰|사용)|쓰는\s*법/.test(t);
+  if(wantHow)S.how=true;
+  const named=Object.keys(HOW).filter(k=>t.toLowerCase().includes(k.toLowerCase().replace(' 시뮬레이션','')));
+  if(wantHow&&named.length){out.push({role:'assistant',text:named.slice(0,3).map(k=>`**${k} 쓰는 법**\n`+HOW[k].map((x,i)=>`${i+1}. ${x}`).join('\n')).join('\n\n')});return out}
+  if(out.length&&!g&&b===null&&!r&&!f&&!/주제|탐구/.test(t)){if(S.P&&S.B!==undefined&&S.R)out.push({role:'assistant',text:'바뀐 설정으로 다시 골랐어요.',combos:{B:S.B,P:S.P,R:S.R,T:S.T||'m'}});else out.push({role:'assistant',text:'이제 무엇을 하려는지, 예산, 사는 지역을 알려 주세요.'});return out}
   if(/주제|탐구/.test(t)&&(S.F||S.P==='수행평가')){
     const F=S.F||'자연과학',sub=FIELDS[F].subj[0],m=/설문|조사|논문/.test(t)?'문헌':/데이터|통계/.test(t)?'데이터':'실험';
     S.n=(S.n||0)+1;
@@ -594,49 +682,46 @@ function ruleAnswer(c,t){
   let pre='';
   if(!S.T){S.T='m';if(S.B>0)pre='매달 쓸 돈으로 이해했어요. 한 번만 쓸 돈이면 "한 번에"라고 말해 주세요.\n'}
   if(S.B>1000000){S.B=1000000;pre+='예산은 최대 100만 원까지 볼 수 있어서 100만 원으로 맞췄어요.\n'}
-  out.push({role:'assistant',text:S.B===0?`${pre}**${S.R}**에서 **${PL[S.P]}**, 전부 **무료**로만 골랐어요. 하는 일별로 나눴으니 필요한 쪽을 쓰면 돼요. 이름을 누르면 바로 열려요.`:`${pre}**${S.R}**에서 **${PL[S.P]}**, ${S.T==='o'?'한 번에':'한 달에'} **${money(S.B)}** 기준으로 골랐어요.`,combos:{B:S.B,P:S.P,R:S.R,T:S.T}});
+  const res={role:'assistant',text:S.B===0?`${pre}**${S.R}**에서 **${PL[S.P]}**, 전부 **무료**로만 골랐어요. 하는 일별로 나눴으니 필요한 쪽을 쓰면 돼요. 이름을 누르면 바로 열려요.`:`${pre}**${S.R}**에서 **${PL[S.P]}**, ${S.T==='o'?'한 번에':'한 달에'} **${money(S.B)}** 기준으로 골랐어요.`,combos:{B:S.B,P:S.P,R:S.R,T:S.T}};out.push(res);
+  const picks=build(S.B,S.P,S.R,S.T).filter(x=>x.it.length).map(x=>x.it.find(i=>HOW[i.n])).filter(Boolean);
+  if((wantHow||S.how)&&picks.length){S.how=false;out.push({role:'assistant',text:'**이용 방법**\n\n'+[...new Set(picks.map(p=>p.n))].slice(0,3).map(k=>`**${k}**\n`+HOW[k].map((x,i)=>`${i+1}. ${x}`).join('\n')).join('\n\n')})}
+  else if(picks.length)out.push({role:'assistant',text:'도구 쓰는 법이 궁금하면 "NotebookLM 사용법"처럼 물어봐 주세요.'});
   return out;
 }
 
-/* AI로 답하기 (보는 사람의 Claude) */
+/* 개인 AI로 답하기: 기본 챗봇이 만든 카드에 설명을 붙임 */
 const SYS=`너는 '고루'라는 학생용 정보 추천 사이트의 도우미야. 한국어로, 고등학생에게 친근하고 짧게 답해.
 규칙:
-- 도구·지원사업·공간은 반드시 search_tools로 고루 데이터를 찾아서만 추천해. 데이터에 없는 서비스 이름, 가격, 통계, 논문 제목은 지어내지 마.
-- '예시 데이터'로 표시된 항목은 예시라고 꼭 말해.
-- 학생이 무료를 원하면 무료만 추천하고, 무료와 유료를 섞어 나누지 마.
-- 예산·목적·지역이 정해지면 show_combos로 조합 카드를 보여줘. 무료만 원하면 budget을 0으로 해.
-- 탐구 주제를 원하면 suggest_topics로 받은 뒤, 학생이 말한 진로와 이전 탐구에 맞게 다듬어서 설명해. 이전 탐구를 한 단계 깊게 파는 주제와 다른 분야로 넓히는 주제를 섞어.
-- 도구 이용 방법은 3~4단계로 짧게 알려줘.
+- 도구·지원사업·공간은 아래 [고루 데이터]에 있는 것만 추천해. 없는 서비스 이름, 가격, 통계, 논문 제목은 지어내지 마.
+- '예시 데이터'인 항목은 예시라고 말해.
+- 학생이 무료를 원하면 무료만 말하고, 유료와 섞어 나누지 마.
+- 대회 정보 설정이 '제외'면 대회 이야기는 하지 마.
+- 화면에는 [화면 카드]가 따로 나오니 카드 내용을 그대로 반복하지 말고, 학생 상황(진로, 이전 탐구)에 맞춘 설명, 도구 이용 방법 3~4단계, 다음에 할 일을 써.
 - 탐구는 수업 시간 안에서 할 수 있는 크기로, 결과보다 질문과 과정을 중시해. AI를 쓰면 학생부 규칙상 사용한 AI·질문·활용 범위를 밝혀야 한다고 필요할 때 알려줘.
-- 필요한 정보(예산, 지역 등)가 없으면 짧게 물어봐.`;
-function aiTools(pend){
-  return [
-    {name:'search_tools',description:'고루 데이터에서 목적·지역·예산에 맞는 도구, 지원사업, 공간을 찾는다.',inputSchema:{type:'object',properties:{purpose:{type:'string',enum:Object.keys(PL)},region:{type:'string',description:'시도 약칭 예: 전남, 서울'},budget:{type:'number',description:'원 단위, 무료만이면 0'},budget_type:{type:'string',enum:['monthly','once']}},required:['purpose']},
-     execute:i=>{const R=i.region&&REG.includes(i.region)?i.region:null,B=typeof i.budget==='number'?i.budget:1e9;
-       return D.filter(x=>live(x)&&x.p.includes(i.purpose)&&(!R||okR(x,R))&&x.c<=B).slice(0,20).map(x=>({name:x.n,category:CATS[x.cat],price:price(x),paid_option:x.paid||null,desc:x.d,region:x.r,url:safeUrl(x.url)||null,status:x.real?(x.chk?'확인된 실제 정보':'실제 정보(확인 필요)'):'예시 데이터'}))}},
-    {name:'show_combos',description:'조건에 맞는 조합 카드를 화면에 보여준다.',inputSchema:{type:'object',properties:{purpose:{type:'string',enum:Object.keys(PL)},region:{type:'string'},budget:{type:'number'},budget_type:{type:'string',enum:['monthly','once']}},required:['purpose','region','budget']},
-     execute:i=>{const R=REG.includes(i.region)?i.region:'서울',B=Math.max(0,Math.min(1000000,Math.round(i.budget||0)));pend.combos={B,P:i.purpose,R,T:i.budget_type==='once'?'o':'m'};
-       return build(B,i.purpose,R,pend.combos.T).filter(c=>c.it.length).map(c=>({title:c.t,items:c.it.map(x=>x.n)}))}},
-    {name:'suggest_topics',description:'진로 분야와 과목에 맞는 탐구 주제 틀과 탐구 순서를 받는다.',inputSchema:{type:'object',properties:{field:{type:'string',enum:Object.keys(FIELDS)},subject:{type:'string'},method:{type:'string',enum:['실험','데이터','문헌']},interest:{type:'string'}},required:['field']},
-     execute:i=>{const f=FIELDS[i.field]?i.field:'자연과학',s=i.subject||FIELDS[f].subj[0],m=WAY[i.method]?i.method:'실험';pend.topics=pickTopics(f,s,m,i.interest||'',Date.now()%5);return pend.topics}}
-  ];
+- 필요한 정보(목적, 예산, 지역)가 없으면 짧게 물어봐.`;
+function dataContext(S){
+  const items=D.filter(x=>live(x)&&(!S.P||x.p.includes(S.P))&&!(x.contest&&CONTEST===false)).slice(0,60)
+    .map(x=>`- ${x.n} | ${CATS[x.cat]} | ${price(x)}${x.paid?' (유료: '+x.paid+')':''} | ${x.r} | ${x.d} | ${x.real?(x.chk?'확인된 실제 정보':'실제 정보(확인 필요)'):'예시 데이터'}${x.contest?' | 대회':''}`);
+  return items.join('\n');
 }
-async function aiAnswer(c,bubble){
-  const hist=c.msgs.filter((m,i)=>!(i===0&&m.role==='assistant')).slice(-16).map(m=>({role:m.role,content:m.text||''}));
-  if(hist.length&&hist[0].role==='user')hist[0]={role:'user',content:SYS+'\n\n학생: '+hist[0].content};else hist.unshift({role:'user',content:SYS});
-  const pend={};
-  const r=await SAMPLE(hist,{tools:aiTools(pend),cache:false,onText:({text})=>{bubble.innerHTML=fmt(text);log.scrollTop=log.scrollHeight}});
-  return [{role:'assistant',text:r.text,combos:pend.combos||null,topics:pend.topics||null}];
+function mergeRoles(ms){const out=[];for(const m of ms){if(out.length&&out[out.length-1].role===m.role)out[out.length-1].content+='\n\n'+m.content;else out.push({...m})}while(out.length&&out[0].role!=='user')out.shift();return out}
+async function llmAnswer(c,rule,bubble){
+  const cards=rule.map(m=>[m.combos?'조합 카드: '+build(m.combos.B,m.combos.P,m.combos.R,m.combos.T).filter(x=>x.it.length).map(x=>x.t+'('+x.it.map(i=>i.n).join(', ')+')').join(' / '):'',m.topics?'주제 카드: '+m.topics.map(t=>t.q).join(' / '):''].filter(Boolean).join('\n')).filter(Boolean).join('\n');
+  const system=`${SYS}\n\n[학생 상태] 목적: ${c.S.P?PL[c.S.P]:'모름'}, 예산: ${c.S.B===undefined?'모름':money(c.S.B)}, 지역: ${c.S.R||'모름'}, 진로 분야: ${c.S.F||'모름'}, 대회 정보: ${CONTEST===false?'제외':'포함'}\n\n[고루 데이터]\n${dataContext(c.S)}\n\n[화면 카드]\n${cards||'(이번에는 카드 없음. 기본 챗봇의 질문: '+rule.map(m=>m.text).join(' ')+')'}`;
+  const hist=mergeRoles(c.msgs.slice(-14).map(m=>({role:m.role,content:m.text||''})));
+  return await callLLM(system,hist,t=>{bubble.innerHTML=fmt(t);log.scrollTop=log.scrollHeight});
 }
 let busy=false;
 async function send(t){
   t=t.trim();if(!t||busy)return;busy=true;$('#csend').disabled=true;
   const c=cur;c.msgs.push({role:'user',text:t});if(c.title==='새 대화')c.title=t.slice(0,24);
   persist(c);renderSide();renderLog();
-  const bubble=document.createElement('div');bubble.className='msg b typing';bubble.textContent='생각하는 중…';log.appendChild(bubble);log.scrollTop=log.scrollHeight;
-  let res;
-  try{res=SAMPLE?await aiAnswer(c,bubble):(await new Promise(r=>setTimeout(r,300)),ruleAnswer(c,t))}
-  catch(e){res=ruleAnswer(c,t);res[0].text=(e&&e.code==='rate_limited'?'(AI가 잠시 쉬고 있어서 기본 방식으로 답했어요)\n':'(AI 연결이 안 돼서 기본 방식으로 답했어요)\n')+res[0].text}
+  const bubble=document.createElement('div');bubble.className='msg b typing';bubble.textContent=AI.mode==='basic'?'찾는 중…':'내 AI가 생각하는 중…';log.appendChild(bubble);log.scrollTop=log.scrollHeight;
+  const rule=ruleAnswer(c,t);let res=rule;
+  if(AI.mode!=='basic'){
+    try{const text=await llmAnswer(c,rule,bubble);if(text&&text.trim())res=[{role:'assistant',text,combos:(rule.find(m=>m.combos)||{}).combos||null,topics:(rule.find(m=>m.topics)||{}).topics||null}]}
+    catch(e){res=rule.map((m,i)=>i?m:{...m,text:`(${aiName()} 연결에 실패해서 기본 챗봇이 답했어요: ${e&&e.message||'오류'})\n`+m.text})}
+  }else await new Promise(r=>setTimeout(r,250));
   c.msgs.push(...res);persist(c);if(c===cur)renderLog();renderSide();
   busy=false;$('#csend').disabled=false;
 }
@@ -647,6 +732,33 @@ $('#sugs').addEventListener('click',e=>{const b=e.target.closest('.sug');if(b)se
 try{const v=JSON.parse(localStorage.getItem(LKEY)||'[]');if(Array.isArray(v))convs=v.filter(c=>c&&c.id&&Array.isArray(c.msgs))}catch(_){}
 if(!convs.length)convs=[newConv()];
 cur=[...convs].sort((a,b)=>b.updated-a.updated)[0];renderSide();renderLog();
+
+/* 대회·AI 연결 버튼 */
+(()=>{const v=CONTEST===null?true:CONTEST;$('#ccontest').textContent='대회 정보: '+(v?'포함':'제외');$('#ccontest').setAttribute('aria-pressed',v);$('#fcontest').checked=v})();
+$('#ccontest').addEventListener('click',()=>setContest(CONTEST===false));
+$('#fcontest').addEventListener('change',e=>setContest(e.target.checked));
+$('#aimode').textContent=aiName();
+const AIOPT=[['basic','기본 챗봇 (베타)'],['claude','내 Claude 계정'],['openai','OpenAI API 키'],['anthropic','Anthropic API 키'],['gemini','Gemini API 키']];
+const KEYNOTE={openai:'ChatGPT Plus 구독과는 별개예요. platform.openai.com에서 만든 API 키가 필요하고, 쓴 만큼 요금이 나가요.',anthropic:'Claude Pro 구독과는 별개예요. console.anthropic.com에서 만든 API 키가 필요하고, 쓴 만큼 요금이 나가요.',gemini:'aistudio.google.com에서 키를 만들 수 있어요. 무료로 쓸 수 있는 양을 주는 경우가 많으니 확인해 보세요.'};
+let aiSel=AI.mode;
+function drawAI(){
+  const inC=IN_CLAUDE();
+  $('#aiopts').innerHTML=AIOPT.map(([v,l])=>{const off=(v==='claude'&&!inC)||(v!=='basic'&&v!=='claude'&&inC);return `<label class="${off?'off':''}"><input type="radio" name="aiopt" value="${v}" ${aiSel===v?'checked':''} ${off?'disabled':''}>${l}</label>`}).join('');
+  const api=['openai','anthropic','gemini'].includes(aiSel);$('#aikeybox').hidden=!api;
+  if(api){$('#aikeynote').textContent=KEYNOTE[aiSel]+' 키는 이 기기 브라우저에만 저장되고 다른 곳으로 보내지지 않아요. 공용 컴퓨터라면 다 쓴 뒤 [연결 끊기]를 누르세요.';if(AI.mode===aiSel&&AI.key){$('#aikey').value=AI.key;$('#aimodel').innerHTML=`<option>${esc(AI.model||'')}</option>`}}
+  $('#aimsg').textContent=inC?'Claude 안에서는 보안상 외부 API 키 연결이 막혀 있어요. 키 연결은 GitHub 주소의 고루에서 쓸 수 있어요.':'내 Claude 계정 연결은 Claude 안에서 고루를 열었을 때만 쓸 수 있어요.';
+}
+$('#aiopen').addEventListener('click',()=>{$('#aipanel').hidden=!$('#aipanel').hidden;if(!$('#aipanel').hidden){aiSel=AI.mode;drawAI()}});
+$('#aiopts').addEventListener('change',e=>{if(e.target.name==='aiopt'){aiSel=e.target.value;$('#aikey').value='';$('#aimodel').innerHTML='<option value="">먼저 모델을 불러오세요</option>';drawAI()}});
+$('#aiload').addEventListener('click',async()=>{const k=$('#aikey').value.trim();if(!k){$('#aimsg').textContent='API 키를 먼저 붙여넣어 주세요.';return}
+  $('#aimsg').textContent='모델 목록을 불러오는 중…';
+  try{const ms=await listModels(aiSel,k);if(!ms.length)throw new Error('없음');$('#aimodel').innerHTML=ms.map(m=>`<option>${esc(m)}</option>`).join('');$('#aimsg').textContent='모델을 고르고 저장을 누르세요.'}
+  catch(err){$('#aimsg').textContent='키가 맞지 않거나 연결이 막혔어요. 키를 다시 확인해 주세요.'}});
+$('#aisave').addEventListener('click',()=>{
+  if(['openai','anthropic','gemini'].includes(aiSel)){const k=$('#aikey').value.trim(),m=$('#aimodel').value;if(!k||!m){$('#aimsg').textContent='키를 넣고 모델을 불러와서 골라 주세요.';return}AI={mode:aiSel,key:k,model:m}}
+  else AI={mode:aiSel};
+  saveAI();$('#aipanel').hidden=true;});
+$('#aioff').addEventListener('click',()=>{AI={mode:'basic'};try{localStorage.removeItem(AIKEY)}catch(_){}saveAI();aiSel='basic';$('#aikey').value='';drawAI();$('#aimsg').textContent='연결을 끊고 키를 지웠어요. 기본 챗봇으로 답해요.'});
 
 /* 로그인: Claude 안에서는 Claude 계정으로 자동 로그인, 대화는 내 계정에만 저장 */
 (async()=>{try{
