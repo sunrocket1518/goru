@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고루 — 예산 맞춤 정보 추천</title>
+<meta name="claude:search" content="고루는 지역과 상관없이 지원사업, AI·디지털 도구, 교육, 장비·공간 정보를 한곳에 모아 예산과 목적에 맞는 조합을 추천해 주는 서비스의 예시 사이트입니다. 예산(매달 또는 한 번)과 목적, 지역을 직접 고르거나 채팅으로 말하면 추천 조합 세 개가 나오고, 분야별 정보 목록과 정보 업데이트 구조, 정보 등록 양식을 둘러볼 수 있습니다. 진로 분야와 과목을 고르면 요즘 학생부 흐름에 맞는 탐구 주제도 추천합니다. 학생용 도구는 실제 정보이고 링크로 바로 열 수 있습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 신문 그래픽 데스크처럼 차분하고 단단하게 — 결론부터, 숫자는 정확하게
+   IDEA: 지역 신문의 '생활 정보' 면 — 오려서 쓰는 정보 카드
+   PICTURE: 첫 화면은 실제로 돌아가는 추천 도구와 결과 조합 세 장
+   COLOUR and TYPE: 분홍 종이 바탕, 먹색 글자, 청록(추천) + 자주(마감·경고) / Libre Franklin + Noto Sans KR
+   LAYOUT: 좁은 상단 바, 제목 한 줄, 왼쪽 입력·오른쪽 결과, 아래로 목록·구조·등록 */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--paper:light-dark(#fff4f0,#271e1a);--ink:light-dark(#1a1817,#f4e9e4);--mute:light-dark(#5e5450,#b9aca6);--line:light-dark(#e6bfb4,#4a3a33);--teal:light-dark(#0d7680,#4fc1c9);--claret:light-dark(#990f3d,#ff7aa2);--tealbg:light-dark(#d4ecec,#163638)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Libre Franklin","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-weight:800;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.note{font-size:13px;color:var(--mute)}
+#tout,#out{scroll-margin-top:72px}
+.panel{display:none}.panel.on{display:block}
+.band.panel{padding-top:clamp(20px,3vw,36px)}
+.trend summary{cursor:pointer;list-style:none}.trend summary::-webkit-details-marker{display:none}.trend summary::after{content:" ▾"}
+details.more summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--teal);list-style:none;min-height:32px;display:flex;align-items:center}
+details.more summary::-webkit-details-marker{display:none}details.more[open] summary{margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.5px}.logo span{color:var(--bg);opacity:.6;font-weight:400;font-size:14px;margin-left:8px}
+.top nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}
+.top nav a{color:var(--bg);text-decoration:none;padding:10px 12px;border-radius:6px;font-size:15px;white-space:nowrap;opacity:.75;flex:none}
+.top nav a[aria-current=page]{opacity:1;background:color-mix(in srgb,var(--bg) 18%,transparent);font-weight:700}
+.top nav a:hover{background:color-mix(in srgb,var(--bg) 15%,transparent)}
+</style>
+<header class="top"><div class="wrap">
+  <div class="logo">고루<span>정보를 골고루</span></div>
+  <nav class="tabs" aria-label="고루 메뉴"><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#browse">정보 목록</a><a href="#how">업데이트 구조</a><a href="#submit">정보 등록</a></nav>
+</div></header>
+
+<style>
+.hero h1{font-size:clamp(32px,4.6vw,50px);max-width:20ch}
+.hero p{max-width:62ch;margin:12px 0 0;color:var(--mute);font-size:17px}
+.tool{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+.form{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:16px}
+.form label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.form input,.form select,.form textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.form textarea{min-height:76px;resize:vertical}
+.budget{font-size:30px;font-weight:800;color:var(--teal);white-space:nowrap}
+input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
+.go{min-height:48px;border:0;border-radius:8px;background:var(--teal);color:#fff;font-weight:800;cursor:pointer}
+.go:hover{filter:brightness(1.08)}
+.ai{font-size:14px;color:var(--mute);min-height:22px}
+.ai b{color:var(--teal)}
+.combos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.combo{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;animation:up .35s ease both}
+.combo:nth-child(2){animation-delay:.07s}.combo:nth-child(3){animation-delay:.14s}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.combo h3{font-size:19px}.combo .tag{font-size:13px;font-weight:600;color:var(--teal)}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:8px}
+.total b{font-size:24px;white-space:nowrap}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.items li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:15px}
+.items .c{grid-column:1/-1;font-size:12px;color:var(--mute)}
+.items .p{white-space:nowrap;font-weight:600;text-align:right}
+.why{font-size:14px;background:var(--tealbg);border-radius:8px;padding:10px 12px;margin:0}
+.gain{font-size:14px;color:var(--claret);font-weight:600}
+.empty{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--mute)}
+.modes{display:inline-flex;gap:4px;margin-top:24px;padding:4px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.mode{min-height:44px;padding:8px 18px;border:0;border-radius:7px;background:transparent;cursor:pointer;font-weight:600}
+.mode[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tool{margin-top:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:8px;position:relative}
+.seg label{display:block;text-align:center;padding:9px 6px;border-radius:6px;cursor:pointer;font-size:15px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.seg label:has(input:checked){background:var(--teal);color:#fff}
+.seg label:has(input:focus-visible){outline:3px solid var(--teal);outline-offset:2px}
+.mixn{font-size:13px;color:var(--mute);margin:0}
+[hidden]{display:none!important}
+.chat{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column}
+.log{padding:18px;display:flex;flex-direction:column;gap:12px;min-height:340px;max-height:680px;overflow-y:auto}
+.msg{max-width:min(85%,640px);padding:10px 14px;border-radius:14px;font-size:15px}
+.msg.u{align-self:flex-end;background:var(--ink);color:var(--bg);border-bottom-right-radius:4px}
+.msg.b{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.wide{max-width:100%;width:100%;padding:0;background:none;border:0}
+.msg .combos{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.sugs{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 14px}
+.sug{min-height:40px;padding:6px 12px;border:1px solid var(--teal);color:var(--teal);background:transparent;border-radius:999px;cursor:pointer;font-size:14px;text-align:left}
+.cf{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.cf input{flex:1;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.cf .go{padding:0 22px}
+@media(max-width:980px){.combos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.tool{grid-template-columns:minmax(0,1fr)}.top .wrap{flex-wrap:nowrap}.logo span{display:none}.top nav{margin-left:8px}}
+</style>
+<section class="band hero panel" id="tab-recommend"><div class="wrap">
+  <h1>예산과 목적만 말하면, 쓸 수 있는 조합 세 개</h1>
+  <p>어느 지역에 살든 같은 정보로 시작할 수 있게, 고루의 데이터 안에서만 골라 출처와 함께 추천해요.</p>
+  <div class="modes" role="group" aria-label="추천 방식">
+    <button class="mode" type="button" data-m="pick" aria-pressed="true">직접 골라서</button>
+    <button class="mode" type="button" data-m="chat" aria-pressed="false">채팅으로</button>
+  </div>
+  <div class="tool" id="pick">
+    <form class="form" id="f">
+      <div class="seg" role="radiogroup" aria-label="예산 종류">
+        <label><input type="radio" name="bt" value="m" checked>매달 쓸 돈</label>
+        <label><input type="radio" name="bt" value="o">한 번만 쓸 돈</label>
+      </div>
+      <label><span id="bl">한 달 예산</span> <span class="budget" id="bv">10만 원</span>
+        <input type="range" id="budget" min="0" max="1000000" step="10000" value="100000" aria-label="예산"></label>
+      <label>어디에 쓸 건가요?
+        <select id="purpose">
+          <option value="홍보">가게·브랜드 홍보</option><option value="온라인판매">온라인 판매 시작</option>
+          <option value="시험공부">시험·내신 공부</option><option value="수행평가">수행평가·탐구 보고서</option>
+          <option value="코딩">코딩·AI 배우기</option><option value="영상">영상 만들기</option><option value="창업">창업 준비</option>
+        </select></label>
+      <label>사는 지역
+        <select id="region"></select></label>
+      <label>하고 싶은 걸 자유롭게 (선택)
+        <textarea id="free" placeholder="예: 기말고사 준비 중인데 인강이랑 공부할 곳이 필요해요"></textarea></label>
+      <button class="go" type="submit">조합 추천받기</button>
+      <div class="ai" id="ai" aria-live="polite"></div>
+    </form>
+    <div id="out"></div>
+  </div>
+  <div class="chat" id="chat" hidden>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="sugs" id="sugs"></div>
+    <form class="cf" id="cf"><input id="ci" autocomplete="off" placeholder="예: 포항 사는 고2인데 수행평가 준비에 한 번에 5만 원 쓸 수 있어요" aria-label="메시지"><button class="go" type="submit">보내기</button></form>
+  </div>
+  <p class="note" style="margin-top:14px">학생용 도구는 직접 확인한 실제 정보예요(이름 옆 ↗를 누르면 바로 열려요). 지원사업·공간은 아직 예시 데이터이고, 채팅은 규칙으로 답하는 데모예요. 모든 정보와 기관 이름은 발표용으로 만든 가상 데이터입니다.</p>
+</div></section>
+
+<style>
+#tab-topics .tool{grid-template-columns:minmax(0,330px) minmax(0,1fr)}
+.trend{background:var(--tealbg);border-radius:12px;padding:16px 20px;margin-top:20px;display:grid;gap:6px;font-size:15px}
+.trend b{color:var(--teal)}
+.tcards{display:grid;gap:16px}
+.tcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:10px;animation:up .35s ease both}
+.tcard:nth-child(2){animation-delay:.07s}.tcard:nth-child(3){animation-delay:.14s}
+.tcard h3{font-size:19px;line-height:1.4}
+.tcard ol{margin:0;padding-left:20px;font-size:15px}
+.tmeta{display:flex;flex-wrap:wrap;gap:6px}
+.tmeta span{font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--bg);border:1px solid var(--line)}
+.tmeta .kw{background:var(--tealbg);border-color:transparent;color:var(--teal)}
+.ext{font-size:14px;color:var(--mute);margin:0}
+.ailog{font-size:13px;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin:0;white-space:pre-wrap}
+.sw{display:flex!important;align-items:center;gap:10px;cursor:pointer}
+.sw input{appearance:none;width:44px;height:26px;min-height:26px!important;padding:0!important;border-radius:999px;background:var(--line);position:relative;cursor:pointer;flex:none;border:0!important}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.sw input:checked{background:var(--teal)}.sw input:checked::after{left:21px}
+.tcount{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute)}.tcount b{color:var(--ink)}
+.tmeta .hot{background:var(--claret);color:#fff;border-color:transparent}
+.tbtns{display:flex;flex-wrap:wrap;gap:8px}
+.pick{min-height:36px;padding:4px 14px;font-size:14px;font-weight:700;border:0;border-radius:6px;background:var(--teal);color:#fff;cursor:pointer}
+.pick[disabled]{background:var(--tealbg);color:var(--teal);cursor:default}
+.fix{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px}
+.fixchips{display:flex;flex-wrap:wrap;gap:6px}
+.chipfix{min-height:34px;padding:4px 12px;font-size:13px;border:1px solid var(--teal);color:var(--teal);background:transparent;border-radius:999px;cursor:pointer}
+.fixrow{display:flex;gap:8px}
+.fixin{flex:1;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.fixbtn,.fixcopy{min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;white-space:nowrap}
+.fixbtn[disabled]{opacity:.6;cursor:default}
+.fixmsg{margin:0;font-size:13px;color:var(--mute)}.fixmsg a{color:var(--teal)}
+.copy{justify-self:start;min-height:36px;padding:4px 12px;font-size:13px;border:1px solid var(--line);border-radius:6px;background:transparent;cursor:pointer}
+@media(max-width:700px){#tab-topics .tool{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band panel" id="tab-topics"><div class="wrap">
+  <h2>요즘 흐름에 맞는 탐구 주제 추천</h2>
+  <p style="max-width:66ch;color:var(--mute)">분야·과목·관심사를 고르면 질문형 탐구 주제 세 개를 추천해요. 마음에 안 드는 부분은 AI로 고칠 수 있어요.</p>
+  <details class="trend">
+    <summary><b>2026년 12월 기준으로 반영한 학생부 흐름 보기</b></summary>
+    <div>· 전공에 딱 맞춘 활동보다 다양한 탐구 경험과 문제 해결 과정을 더 높게 보는 추세예요.</div>
+    <div>· 결과보다 나만의 질문, 탐구의 깊이, 실패하고 고친 과정이 중요해요.</div>
+    <div>· 수행평가는 수업 시간 안에서 하는 게 원칙이고, AI를 썼다면 종류·질문·활용 범위를 밝혀야 해요.</div>
+  </details>
+  <div class="tool">
+    <form class="form" id="tf">
+      <label>진로 분야<select id="tfield"></select></label>
+      <label>연계 과목<select id="tsubj"></select></label>
+      <label>탐구 방식<select id="tway"><option value="실험">직접 실험</option><option value="데이터">공개 데이터 분석</option><option value="문헌">자료·논문 조사와 설문</option></select></label>
+      <label>관심 있는 것 (선택)<input id="tint" placeholder="예: 효소, 게임, 카페, 기후"></label>
+      <label class="sw"><input type="checkbox" id="tskip" checked><span>남들이 많이 받은 주제 빼기</span></label>
+      <p class="note" style="margin:-8px 0 0">3명 이상이 고르거나 10번 이상 추천된 주제는 빼고 보여줘요.</p>
+      <button class="go" type="submit">주제 추천받기</button>
+      <p class="note" id="tstat" style="margin:0">추천 횟수와 고른 사람 수는 지금은 이 화면 기준이에요.</p>
+      <div class="ai" id="tai" aria-live="polite"></div>
+    </form>
+    <div class="tcards" id="tout"></div>
+  </div>
+  <p class="note" style="margin-top:14px">예시 사이트예요. 트렌드 키워드는 예시로 고른 것이고, 실제 서비스에서는 AI가 최신 기사·논문을 검색해 매달 갱신해요. 주제는 출발점일 뿐이니 꼭 자기 질문으로 바꿔서 쓰세요.</p>
+</div></section>
+
+<style>
+#tab-browse{background:var(--paper);border-block:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+.chip{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:transparent;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar input,.bar select{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.bar input{flex:1 1 200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card.old{opacity:.5}
+.card .cat{font-size:12px;font-weight:600;color:var(--teal)}
+.card h3{font-size:17px}.card p{margin:0;font-size:14px;color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}
+.meta .dl{color:var(--claret);font-weight:600}
+.bdg{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:1px}
+.bdg.ok{background:var(--teal);color:#fff}.bdg.chk{background:#e8b04a;color:#1a1817}.bdg.ex{background:var(--line);color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.lk{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:6px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid var(--teal);color:var(--teal)}
+.lk.main{background:var(--teal);color:#fff}
+.ios{margin:0;font-size:12px;color:var(--mute)}
+.nm{color:inherit;text-decoration:underline;text-decoration-color:var(--teal);text-underline-offset:3px}
+.exs{font-size:11px;color:var(--mute)}
+.rep{margin-top:4px;align-self:flex-start;min-height:36px;padding:4px 10px;font-size:13px;border:1px solid var(--line);border-radius:6px;background:transparent;cursor:pointer;color:var(--mute)}
+.rep[disabled]{color:var(--teal);border-color:var(--teal);cursor:default}
+</style>
+<section class="band panel" id="tab-browse"><div class="wrap">
+  <h2>분야별로 정리된 정보</h2>
+  <div class="bar" id="cats"></div>
+  <div class="bar"><input id="q" type="search" placeholder="이름이나 내용으로 검색" aria-label="검색"><select id="rf" aria-label="지역 필터"></select></div>
+  <div class="grid" id="list"></div>
+  <p class="note">마감이 지난 정보는 흐리게 표시돼요. 틀린 정보는 '정보가 달라요'로 알려 주세요.</p>
+</div></section>
+
+<style>
+.flow{display:grid;grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr) auto minmax(0,.9fr) auto minmax(0,.9fr);gap:12px;align-items:center;margin-top:26px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px}
+.box h3{font-size:16px;margin-bottom:4px}.box p{margin:0;font-size:14px;color:var(--mute)}
+.agents{display:grid;gap:8px}
+.agent{display:flex;gap:10px;align-items:center;background:var(--tealbg);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--teal);flex:none;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.arrow{font-size:26px;color:var(--teal);text-align:center}
+.box.key{border:2px solid var(--ink)}
+.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.box.side{border-style:dashed}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg)}.inputs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band panel" id="tab-how"><div class="wrap">
+  <h2>정보는 이렇게 매일 새로워져요</h2>
+  <p style="max-width:66ch;color:var(--mute)">분야마다 담당 AI 에이전트가 정해진 출처를 돌며 새 정보를 모으고, 검수 에이전트가 출처를 다시 확인한 뒤 사람이 마지막으로 확인해요. AI 추천은 이렇게 검증된 데이터 안에서만 이뤄집니다.</p>
+  <div class="flow">
+    <div class="box"><h3>① 분야별 수집 에이전트</h3>
+      <div class="agents" id="agents"></div></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="box"><h3>② 검수 에이전트</h3><p>출처 링크 교차 확인, 중복 정리, 마감일 확인, 분야·대상·예산 형식으로 정리</p></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="box"><h3>③ 사람 최종 확인</h3><p>애매한 정보와 신고 들어온 정보만 직접 확인</p></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="box key"><h3>④ 고루 데이터베이스</h3><p>AI 추천은 여기 있는 정보만 쓰고, 출처와 확인일을 함께 보여줘요</p></div>
+  </div>
+  <div class="inputs">
+    <div class="box side"><h3>＋ 기관·기업이 직접 등록</h3><p>정보를 가진 쪽이 직접 올리고 고쳐요. 등록된 정보는 ②검수를 거쳐 추천에 노출돼요.</p></div>
+    <div class="box side"><h3>＋ 사용자 신고</h3><p>'정보가 달라요' 신고가 들어오면 ②검수 에이전트가 다시 확인하고, 필요하면 ③사람이 봐요.</p></div>
+  </div>
+</div></section>
+
+<style>
+#tab-submit{background:var(--ink);color:var(--bg)}
+#tab-submit .form{max-width:640px;margin-top:20px;background:transparent;border-color:color-mix(in srgb,var(--bg) 30%,transparent)}
+#tab-submit .form input,#tab-submit .form select,#tab-submit .form textarea{background:color-mix(in srgb,var(--bg) 8%,transparent);border-color:color-mix(in srgb,var(--bg) 30%,transparent)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+.done{color:var(--bg);font-weight:600;min-height:24px}
+footer{padding:24px max(5vw,16px);font-size:13px;color:var(--mute)}
+</style>
+<section class="band panel" id="tab-submit"><div class="wrap">
+  <h2>정보를 가지고 계신가요?</h2>
+  <p style="max-width:60ch;opacity:.75">지원사업을 운영하는 기관, 도구를 만드는 회사, 공간을 빌려주는 곳이라면 직접 등록해 주세요. 검수를 거쳐 필요한 사람에게 추천돼요.</p>
+  <form class="form" id="sf">
+    <div class="two">
+      <label>정보 이름<input id="sn" required placeholder="예: OO군 청년 창업 공간"></label>
+      <label>분야<select id="sc"></select></label>
+    </div>
+    <div class="two">
+      <label>지역<select id="sr"></select></label>
+      <label>한 달 비용 (원)<input id="sp" type="number" min="0" step="1000" placeholder="무료면 0"></label>
+    </div>
+    <label>출처 링크<input id="su" type="url" placeholder="https://"></label>
+    <button class="go" type="submit">등록 요청하기</button>
+    <div class="done" id="sd" aria-live="polite"></div>
+  </form>
+</div></section>
+<footer><div class="wrap">고루 베타 · 학생용 도구는 2026년 12월 11일에 확인한 실제 정보, 지원사업·공간 정보는 가상의 예시입니다. 가격은 바뀔 수 있으니 공식 사이트에서 꼭 다시 확인하세요.</div></footer>
+
+<script>
+{
+/* ---------- 탭 ---------- */
+const TABS=['recommend','topics','browse','how','submit'];
+function showTab(){const h=(location.hash||'').slice(1);const id=TABS.includes(h)?h:'recommend';
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='tab-'+id));
+  document.querySelectorAll('.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  try{window.scrollTo(0,0);setTimeout(()=>window.scrollTo(0,0),0)}catch(_){}}
+window.addEventListener('hashchange',showTab);showTab();
+
+const REG=['전국','서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주'];
+const CATS=['지원사업','AI·디지털 도구','교육·강의','장비·공간'];
+// cost: 한 달 기준 원, gain: 받을 수 있는 지원 금액, dl: 오늘부터 마감까지 남은 일수(음수면 마감), ck: 며칠 전 확인
+const D=[
+{n:'청년 창업 첫걸음 지원금',o:'경북 창업지원센터',c:0,g:3000000,cat:0,r:'경북',p:['창업','홍보'],dl:20,ck:1,d:'만 39세 이하 예비 창업자에게 초기 비용 지원'},
+{n:'소상공인 온라인 판로 바우처',o:'중앙 소상공인 지원기관',c:0,g:2000000,cat:0,r:'전국',p:['온라인판매','홍보'],dl:40,ck:2,d:'상세페이지 제작, 광고비 등에 쓸 수 있는 바우처'},
+{n:'디지털 전환 무료 컨설팅',o:'지역 디지털혁신 거점',c:0,g:0,cat:0,r:'전국',p:['창업','홍보','온라인판매'],ck:3,d:'전문가가 가게에 맞는 디지털 도구를 1:1로 진단'},
+{n:'청소년 코딩 겨울 캠프',o:'전남 교육청 연계 센터',c:0,g:0,cat:0,r:'전남',p:['코딩'],dl:-6,ck:9,d:'중고등학생 대상 4일 집중 코딩 캠프'},
+{n:'지역 영상 콘텐츠 제작 지원',o:'부산 콘텐츠진흥 기관',c:0,g:1500000,cat:0,r:'부산',p:['영상','홍보'],dl:12,ck:1,d:'지역 가게·단체 홍보 영상 제작비 지원'},
+{n:'AI 상세페이지 생성기',o:'예시 스타트업 A',c:19000,cat:1,r:'전국',p:['온라인판매','홍보'],ck:1,d:'사진만 올리면 판매용 상세페이지 초안 생성'},
+{n:'SNS 예약 게시 도구',o:'예시 스타트업 B',c:9900,cat:1,r:'전국',p:['홍보'],ck:2,d:'인스타그램·블로그 글을 한 번에 예약 게시'},
+{n:'리뷰 모아보기·답글 도우미',o:'예시 스타트업 C',c:12000,cat:1,r:'전국',p:['홍보'],ck:1,d:'여러 플랫폼 리뷰를 모아 보고 AI가 답글 초안 작성'},
+{n:'AI 영상 자막·편집 툴',o:'예시 스타트업 D',c:15000,cat:1,r:'전국',p:['영상','홍보'],ck:4,d:'자동 자막, 컷 편집, 세로 영상 변환'},
+{n:'무료 쇼핑몰 빌더',o:'예시 플랫폼 E',c:0,cat:1,r:'전국',p:['온라인판매','창업'],ck:2,d:'기본 무료, 판매 시 수수료만 부과'},
+{n:'AI 코딩 도우미',o:'예시 개발도구 F',c:25000,cat:1,r:'전국',p:['코딩','창업'],ck:1,d:'설명하면 코드를 짜 주고 오류를 함께 고쳐 줌'},
+{n:'노코드 앱 빌더 (무료 플랜)',o:'예시 개발도구 G',c:0,cat:1,r:'전국',p:['코딩','창업'],ck:5,d:'코딩 없이 끌어다 놓아 앱 화면 만들기'},
+{n:'소상공인 SNS 마케팅 강의',o:'공공 온라인 배움터',c:0,cat:2,r:'전국',p:['홍보'],ck:3,d:'사진 찍는 법부터 광고 설정까지 8강'},
+{n:'생성형 AI 활용 입문',o:'공공 온라인 배움터',c:0,cat:2,r:'전국',p:['코딩','영상','홍보','창업'],ck:2,d:'AI 도구로 글·이미지·영상 만드는 기초'},
+{n:'파이썬 데이터 분석 첫걸음',o:'예시 온라인 강의 H',c:49000,cat:2,r:'전국',p:['코딩'],ck:6,d:'엑셀 대신 파이썬으로 매출 분석하기'},
+{n:'스마트스토어 운영 실전반',o:'예시 온라인 강의 I',c:39000,cat:2,r:'전국',p:['온라인판매','창업'],ck:3,d:'입점부터 첫 판매까지 따라 하는 강의'},
+{n:'메이커스페이스 장비 대여',o:'충북 메이커스페이스',c:0,cat:3,r:'충북',p:['영상','창업'],ck:2,d:'카메라, 조명, 3D 프린터 무료 대여'},
+{n:'공유 촬영 스튜디오',o:'부산 공유공간',c:20000,u:'o',cat:3,r:'부산',p:['영상','홍보','온라인판매'],ck:1,d:'제품·인물 촬영 공간, 2시간 1회 이용'},
+{n:'촬영 장비 렌탈 키트',o:'예시 렌탈 J',c:30000,u:'o',cat:3,r:'전국',p:['영상','홍보'],ck:4,d:'택배로 받는 카메라·조명·마이크 세트, 1주 대여'},
+{n:'청년 창업 공간 입주',o:'경남 창업보육센터',c:50000,cat:3,r:'경남',p:['창업'],dl:30,ck:2,d:'사무 공간과 회의실, 멘토링 포함'},
+{n:'공공 사진 스튜디오 무료 개방',o:'경북 공공시설',c:0,cat:3,r:'경북',p:['홍보','온라인판매','영상'],ck:3,d:'예약하면 무료로 쓰는 제품 촬영 공간'},
+{n:'지역 청소년 학습 지원 바우처',o:'경북 교육지원센터',c:0,g:200000,cat:0,r:'경북',p:['시험공부','수행평가'],dl:25,ck:2,d:'인강, 교재, 학습 앱 구입에 쓸 수 있는 바우처'},
+{n:'고교생 탐구 대회 참가 지원',o:'청소년 과학 진흥 기관',c:0,g:500000,cat:0,r:'전국',p:['수행평가'],dl:35,ck:1,d:'탐구 주제를 낸 팀에 재료비와 멘토링 지원'},
+{n:'AI 자료·논문 요약 도우미',o:'예시 스타트업 K',c:9900,cat:1,r:'전국',p:['수행평가'],ck:1,d:'긴 자료를 요약하고 출처 정리까지 도와줌'},
+{n:'발표 자료 AI 디자인 툴 (무료 플랜)',o:'예시 스타트업 L',c:0,cat:1,r:'전국',p:['수행평가'],ck:3,d:'내용만 넣으면 발표 슬라이드 디자인 초안 생성'},
+{n:'AI 오답노트 앱',o:'예시 에듀테크 M',c:7900,cat:1,r:'전국',p:['시험공부'],ck:2,d:'틀린 문제를 찍으면 유형 분류하고 비슷한 문제 추천'},
+{n:'공부 시간 기록 앱',o:'예시 에듀테크 N',c:0,cat:1,r:'전국',p:['시험공부'],ck:4,d:'과목별 공부 시간 기록, 친구와 같이 집중 모드'},
+{n:'공공 온라인 학습 방송',o:'공공 교육 방송',c:0,cat:2,r:'전국',p:['시험공부'],ck:1,d:'과목별 무료 강의와 기출 해설'},
+{n:'과목별 인강 프리패스',o:'예시 인강 O',c:100000,cat:2,r:'전국',p:['시험공부'],ck:2,d:'전 과목 강의 무제한 수강'},
+{n:'1:1 온라인 질문·첨삭',o:'예시 에듀테크 P',c:59000,cat:2,r:'전국',p:['시험공부','수행평가'],ck:3,d:'모르는 문제 질문, 보고서 첨삭을 선생님이 직접'},
+{n:'탐구 보고서 쓰는 법 강의',o:'공공 온라인 배움터',c:0,cat:2,r:'전국',p:['수행평가'],ck:2,d:'주제 정하기부터 참고문헌 정리까지 6강'},
+{n:'공립 도서관 스터디룸',o:'각 지역 공립 도서관',c:0,cat:3,r:'전국',p:['시험공부','수행평가'],ck:5,d:'예약하면 무료로 쓰는 조별 공부·회의 공간'},
+{n:'청소년 무료 자습 공간',o:'대구 청소년센터',c:0,cat:3,r:'대구',p:['시험공부'],ck:2,d:'밤 10시까지 여는 청소년 전용 자습실'},
+{n:'프리미엄 독서실',o:'예시 독서실 Q',c:150000,cat:3,r:'전국',p:['시험공부'],ck:3,d:'1인 좌석, 사물함, 시간 관리 앱 포함'},
+{n:'학교 밖 실험 장비 대여',o:'충남 과학교육원',c:0,cat:3,r:'충남',p:['수행평가'],ck:4,d:'탐구 실험용 기구와 측정 장비 무료 대여'},
+{n:'촬영 장비 입문 세트 구입',o:'예시 쇼핑몰 R',c:450000,u:'o',cat:3,r:'전국',p:['영상','홍보'],ck:2,d:'짐벌, 조명, 무선 마이크 묶음을 한 번에 구입'},
+{n:'코딩 입문용 중고 노트북',o:'예시 리퍼 매장 S',c:400000,u:'o',cat:3,r:'전국',p:['코딩','창업'],ck:3,d:'점검을 마친 중고 노트북, 6개월 보증'},
+{n:'SNS 광고 대행 1회 캠페인',o:'예시 마케팅사 T',c:300000,u:'o',cat:1,r:'전국',p:['홍보'],ck:2,d:'2주 동안 인스타그램 광고 세팅과 결과 보고'},
+{n:'상세페이지 제작 맡기기',o:'예시 디자인 스튜디오 U',c:250000,u:'o',cat:1,r:'전국',p:['온라인판매'],ck:4,d:'상품 1개 상세페이지 디자인 외주'},
+{n:'창업 준비 컨설팅 패키지',o:'예시 컨설팅 V',c:500000,u:'o',cat:2,r:'전국',p:['창업'],ck:3,d:'사업계획서 작성과 지원사업 신청서 첨삭 3회'},
+{n:'내신 대비 단과 강의 패키지',o:'예시 인강 O',c:120000,u:'o',cat:2,r:'전국',p:['시험공부'],ck:2,d:'한 과목 개념부터 기출까지, 3개월 수강'},
+{n:'탐구 실험 재료 키트',o:'예시 과학교구 W',c:30000,u:'o',cat:3,r:'전국',p:['수행평가'],ck:3,d:'지시약과 기본 실험 기구 묶음'},
+{n:'영상 편집 원데이 클래스',o:'부산 공유공간',c:60000,u:'o',cat:2,r:'부산',p:['영상'],ck:2,d:'하루 만에 쇼츠 한 편 완성하는 오프라인 수업'}
+];
+['파이썬 데이터 분석 첫걸음','스마트스토어 운영 실전반'].forEach(n=>{const x=D.find(y=>y.n===n);if(x)x.u='o'});
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const won=n=>n===0?'무료':n>=10000&&n%10000===0?(n/10000)+'만 원':n.toLocaleString('ko-KR')+'원';
+const today=new Date();
+const dstr=days=>{const t=new Date(today.getFullYear(),today.getMonth(),today.getDate()+days);return (t.getMonth()+1)+'월 '+t.getDate()+'일'};
+/* 실제 도구 (고루 학생용 도구 데이터 시트, 2026-12-11 확인) */
+const CK0=new Date(2026,11,11),CKD=Math.max(0,Math.round((new Date(today.getFullYear(),today.getMonth(),today.getDate())-CK0)/864e5));
+const REAL=[
+{n:'Perplexity',o:'Perplexity',c:0,cat:1,p:['수행평가'],d:'출처가 달린 AI 검색. 기본 검색 무제한, 고급 검색 하루 3회 무료',paid:'Pro 월 $20 · 인증된 학생은 Education Pro 월 $10',url:'https://www.perplexity.ai',app:'Perplexity'},
+{n:'NotebookLM',o:'Google',c:0,cat:1,p:['수행평가','시험공부'],d:'내 자료를 넣으면 요약하고 질문에 답해줌. 노트북 100개, 하루 채팅 50회 무료',url:'https://notebooklm.google.com',app:'NotebookLM'},
+{n:'ChatGPT',o:'OpenAI',c:0,cat:1,p:['수행평가','시험공부','코딩','창업'],d:'무료 플랜으로 질문·글쓰기·코딩 도움',paid:'Plus 월 약 $20',url:'https://chatgpt.com',app:'ChatGPT'},
+{n:'Claude',o:'Anthropic',c:0,cat:1,p:['수행평가','시험공부','코딩','창업'],d:'무료 플랜으로 질문·글쓰기·코딩 도움',paid:'Pro 월 $20',url:'https://claude.ai',app:'Claude'},
+{n:'라이너 (Liner)',o:'Liner',c:0,cat:1,p:['수행평가'],d:'출처 기반 AI 검색. 무료 월 100 크레딧. Write·Scholar는 데스크톱 전용',paid:'Pro 월 19,900원 (연간 결제)',url:'https://liner.com/ko',app:'Liner'},
+{n:'라이너 Pro',o:'Liner',c:19900,cat:1,p:['수행평가'],d:'AI 모델 300개 넘게 사용, 파일 업로드 하루 20회. 연간 결제 기준 월 가격 (월간 결제는 23,900원)',url:'https://liner.com/ko/pricing'},
+{n:'Gamma',o:'Gamma',c:0,cat:1,p:['수행평가','홍보'],d:'주제만 넣으면 발표 자료 생성. 가입 때 AI 크레딧 400개 (다시 채워지지 않음)',paid:'Pro 월 $25 (연간 결제 시 월 $18)',url:'https://gamma.app/ko'},
+{n:'Canva',o:'Canva',c:0,cat:1,p:['수행평가','홍보','영상'],d:'디자인·발표 자료 만들기. 초중고 학생은 선생님 초대로 교육용 Canva 무료',url:'https://www.canva.com/ko_kr/education/students/',app:'Canva'},
+{n:'미리캔버스',o:'미리디',c:0,cat:1,p:['수행평가','홍보'],d:'평생 무료, AI 크레딧 매일 200. 교육용 혜택 있음',paid:'Pro 월 14,900원',url:'https://www.miricanvas.com'},
+{n:'미리캔버스 Pro',o:'미리디',c:14900,cat:1,p:['수행평가','홍보'],d:'유료 템플릿·기능 전체 사용',url:'https://www.miricanvas.com'},
+{n:'Google 스프레드시트',o:'Google',c:0,cat:1,p:['수행평가','창업'],d:'실험 데이터 표와 그래프 만들기',url:'https://sheets.google.com',app:'Google Sheets',chk:false},
+{n:'Papago',o:'네이버',c:0,cat:1,p:['수행평가'],d:'무료 번역',url:'https://papago.naver.com',app:'Papago',chk:false},
+{n:'DeepL',o:'DeepL',c:0,cat:1,p:['수행평가'],d:'무료로 한 달 50,000자, 파일 번역 한 달 1개 (5MB까지)',paid:'Individual 월 €7.49 (연간 결제)',url:'https://www.deepl.com/translator',app:'DeepL'},
+{n:'네이버 맞춤법 검사기',o:'네이버',c:0,cat:1,p:['수행평가'],d:'보고서 맞춤법 확인',url:'https://search.naver.com/search.naver?query=%EB%A7%9E%EC%B6%A4%EB%B2%95%EA%B2%80%EC%82%AC%EA%B8%B0',chk:false},
+{n:'PhET 시뮬레이션',o:'콜로라도대학교',c:0,cat:1,p:['수행평가','시험공부'],d:'물리·화학·생명 실험을 시뮬레이션으로 무료 체험',url:'https://phet.colorado.edu/ko/'},
+{n:'GeoGebra',o:'GeoGebra',c:0,cat:1,p:['수행평가','시험공부','코딩'],d:'기하·그래프 도구, 비영리 사용 무료',url:'https://www.geogebra.org',app:'GeoGebra'},
+{n:'Desmos',o:'Desmos',c:0,cat:1,p:['수행평가','시험공부'],d:'무료 그래프 계산기',url:'https://www.desmos.com/calculator?lang=ko',app:'Desmos'},
+{n:'콴다',o:'매스프레소',c:0,cat:1,p:['시험공부'],d:'문제 사진을 찍어 풀이 찾기',paid:'프리미엄 월 18,500원',url:'https://qanda.ai',app:'콴다'},
+{n:'콴다 프리미엄',o:'매스프레소',c:18500,cat:1,p:['시험공부'],d:'유료 풀이·기능 전체 사용',url:'https://qanda.ai',app:'콴다'},
+{n:'Anki',o:'Anki',c:0,cat:1,p:['시험공부'],d:'암기 카드. PC·안드로이드 무료 (iOS 앱은 유료)',url:'https://apps.ankiweb.net',app:'AnkiDroid'},
+{n:'열품타',o:'팔로',c:0,cat:1,p:['시험공부'],d:'공부 시간 기록, 친구와 같이 공부',paid:'일부 유료 기능 있음',url:'https://www.yeolpumta.com',app:'열품타',chk:false},
+{n:'RISS',o:'한국교육학술정보원',c:0,cat:2,p:['수행평가'],d:'국내 학위논문 원문 무료, 학술지 논문은 유료·무료 섞임',url:'https://www.riss.kr'},
+{n:'ScienceON',o:'한국과학기술정보연구원',c:0,cat:2,p:['수행평가'],d:'과학기술 논문·보고서 2억여 건 검색',url:'https://scienceon.kisti.re.kr'},
+{n:'Google Scholar',o:'Google',c:0,cat:2,p:['수행평가'],d:'전 세계 논문 검색',url:'https://scholar.google.com'},
+{n:'EBSi',o:'EBS',c:0,cat:2,p:['시험공부'],d:'고교 강의와 기출 해설 무료',url:'https://www.ebsi.co.kr',app:'EBSi'},
+{n:'칸아카데미',o:'Khan Academy',c:0,cat:2,p:['시험공부','코딩'],d:'840개 넘는 강좌 전부 무료 (비영리)',url:'https://ko.khanacademy.org',app:'Khan Academy'},
+{n:'K-MOOC',o:'국가평생교육진흥원',c:0,cat:2,p:['수행평가','창업'],d:'대학 공개 강좌로 탐구 주제 찾기',url:'https://www.kmooc.kr',chk:false}
+].map(x=>({r:'전국',ck:CKD,real:true,chk:true,...x}));
+['AI 자료·논문 요약 도우미','발표 자료 AI 디자인 툴 (무료 플랜)','AI 오답노트 앱','공부 시간 기록 앱','공공 온라인 학습 방송'].forEach(n=>{const i=D.findIndex(y=>y.n===n);if(i>=0)D.splice(i,1)});
+D.push(...REAL);
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+const linkBar=x=>{const u=safeUrl(x.url);if(!u)return '';
+  const play=x.app?`<a class="lk" href="https://play.google.com/store/search?q=${encodeURIComponent(x.app)}&c=apps" target="_blank" rel="noopener">Play 스토어</a>`:'';
+  return `<div class="links"><a class="lk main" href="${u}" target="_blank" rel="noopener">${x.c===0?'웹에서 바로 써보기':'공식 사이트'}</a>${play}</div>${x.app?`<p class="ios">아이폰은 App Store에서 '${x.app}' 검색</p>`:''}`};
+const badge=x=>x.real?(x.chk?'<span class="bdg ok">확인된 실제 정보</span>':'<span class="bdg chk">확인 필요</span>'):'<span class="bdg ex">예시</span>';
+const fill=(el,arr,first)=>{el.innerHTML=(first?`<option value="">${first}</option>`:'')+arr.map(v=>`<option>${v}</option>`).join('')};
+fill($('#region'),REG.slice(1));$('#region').value='경북';
+fill($('#rf'),REG.slice(1),'모든 지역');fill($('#sr'),REG);fill($('#sc'),CATS);
+
+/* ---------- 추천 ---------- */
+const PL={시험공부:'시험·내신 공부',수행평가:'수행평가·탐구 보고서',홍보:'가게·브랜드 홍보',온라인판매:'온라인 판매 시작',코딩:'코딩·AI 배우기',영상:'영상 만들기',창업:'창업 준비'};
+const KW={시험공부:['시험','기말','중간고사','고사','내신','수능','모의고사','기출','인강','공부','독서실'],수행평가:['수행','보고서','탐구','발표','ppt','생기부','실험'],홍보:['홍보','인스타','sns','광고','리뷰','손님','마케팅','블로그'],온라인판매:['온라인','판매','쇼핑몰','스토어','택배','상세'],코딩:['코딩','앱','프로그래밍','개발','파이썬','ai 배우','웹'],영상:['영상','유튜브','릴스','쇼츠','촬영','편집'],창업:['창업','사업','가게 열','사무실','스타트업']};
+const guess=t=>{t=t.toLowerCase();let best=null,bs=0;for(const k in KW){const s=KW[k].filter(w=>t.includes(w)).length;if(s>bs){bs=s;best=k}}return best};
+const money=n=>n?won(n):'0원';
+const price=x=>x.c?won(x.c)+(x.u==='o'?' · 1회':'/월'):'무료';
+const okR=(x,r)=>x.r==='전국'||x.r===r;
+const live=x=>x.dl===undefined||x.dl>=0;
+function build(B,P,R,T){
+  const pool=D.filter(x=>live(x)&&okR(x,R)&&x.p.includes(P));
+  const local=x=>x.r!=='전국'?1:0;
+  // 예산 종류와 결제 방식이 같은 항목을 먼저 고려
+  const fit=x=>x.c===0?0:((T==='o')===(x.u==='o')?0:1);
+  const pack=(list)=>{const out=[];let sum=0;for(const x of list){if(out.some(y=>y.cat===x.cat&&y.cat!==0))continue;if(sum+x.c<=B){out.push(x);sum+=x.c}}return out};
+  const by=(cmp)=>[...pool].sort(cmp);
+  const rl=(a,b)=>(b.real?1:0)-(a.real?1:0);
+  const A=pack(by((a,b)=>a.c-b.c||rl(a,b)||local(b)-local(a)||(b.g||0)-(a.g||0)));
+  const Bc=pack(by((a,b)=>fit(a)-fit(b)||rl(a,b)||(b.p.length===1)-(a.p.length===1)||local(b)-local(a)||(b.g||0)-(a.g||0)||a.c-b.c));
+  const C=pack(by((a,b)=>(b.cat===0)-(a.cat===0)||fit(a)-fit(b)||b.c-a.c));
+  return [{t:'돈 안 드는 조합',k:'무료 정보부터 최대한 활용',it:A},{t:'균형 조합',k:'목적에 가장 딱 맞는 것 위주',it:Bc},{t:'적극 투자 조합',k:'예산을 써서 빠르게 시작',it:C}];
+}
+function why(c,P,R){
+  const loc=c.it.filter(x=>x.r===R).map(x=>x.n);
+  const g=c.it.reduce((s,x)=>s+(x.g||0),0);
+  let s=`'${PL[P]}'에 맞는 정보 ${c.it.length}개를 묶었어요.`;
+  if(loc.length)s+=` ${R} 지역 전용인 ${loc[0]}을(를) 꼭 챙기세요.`;
+  if(g)s+=` 지원금을 받으면 비용 부담이 크게 줄어요.`;
+  return s;
+}
+function combosHTML(B,P,R,T){
+  const seen=new Set();
+  const uniq=build(B,P,R,T).filter(c=>c.it.length).filter(c=>{const k=c.it.map(x=>x.n).sort().join();if(seen.has(k))return false;seen.add(k);return true});
+  if(!uniq.length)return '<div class="empty">이 조건에 맞는 정보가 아직 없어요. 예산을 늘리거나 목적을 바꿔 보세요.</div>';
+  return '<div class="combos">'+uniq.map(c=>{
+    const sum=c.it.reduce((s,x)=>s+x.c,0),g=c.it.reduce((s,x)=>s+(x.g||0),0);
+    const mix=T==='o'?(c.it.some(x=>x.c&&x.u!=='o')?'매달 내는 항목은 1개월치만 넣어 계산했어요.':''):(c.it.some(x=>x.c&&x.u==='o')?'1회 결제 항목은 첫 달에만 들어가요.':'');
+    return `<article class="combo"><div><div class="tag">${c.k}</div><h3>${c.t}</h3></div>
+    <ul class="items">${c.it.map(x=>`<li><span>${safeUrl(x.url)?`<a class="nm" href="${safeUrl(x.url)}" target="_blank" rel="noopener">${x.n} ↗</a>`:x.n}${x.real?'':' <small class="exs">예시</small>'}</span><span class="p">${price(x)}</span><span class="c">${CATS[x.cat]} · 출처 ${x.o} · ${x.ck?x.ck+'일 전 확인':'오늘 확인'}${x.dl!==undefined?' · 마감 '+dstr(x.dl):''}</span></li>`).join('')}</ul>
+    ${g?`<div class="gain">받을 수 있는 지원 최대 ${won(g)}</div>`:''}
+    <p class="why">${why(c,P,R)}</p>${mix?`<p class="mixn">${mix}</p>`:''}
+    <div class="total"><span>${T==='o'?'총 비용':'첫 달 비용'}<br><span class="note">남는 예산 ${money(B-sum)}</span></span><b>${money(sum)}</b></div></article>`}).join('')+'</div>';
+}
+const bt=()=>document.querySelector('input[name=bt]:checked').value;
+function render(){$('#out').innerHTML=combosHTML(+$('#budget').value,$('#purpose').value,$('#region').value,bt())}
+const bv=()=>{$('#bv').textContent=money(+$('#budget').value);$('#bl').textContent=bt()==='o'?'한 번에 쓸 돈':'한 달 예산'};
+$('#budget').addEventListener('input',()=>{bv();render()});
+document.querySelectorAll('input[name=bt]').forEach(r=>r.addEventListener('change',()=>{bv();render()}));
+$('#region').addEventListener('change',render);$('#purpose').addEventListener('change',render);
+
+/* ---------- 말 이해하기 (데모용 규칙) ---------- */
+const ALIAS={경상북도:'경북',경상남도:'경남',전라북도:'전북',전북특별자치도:'전북',전라남도:'전남',충청북도:'충북',충청남도:'충남',강원도:'강원',강원특별자치도:'강원',제주도:'제주',경기도:'경기',
+  포항:'경북',경주:'경북',구미:'경북',안동:'경북',창원:'경남',김해:'경남',진주:'경남',수원:'경기',성남:'경기',고양:'경기',용인:'경기',청주:'충북',충주:'충북',천안:'충남',아산:'충남',전주:'전북',익산:'전북',여수:'전남',순천:'전남',목포:'전남',춘천:'강원',원주:'강원',강릉:'강원',서귀포:'제주'};
+function pRegion(t){for(const k in ALIAS)if(t.includes(k))return ALIAS[k];for(const r of REG.slice(1))if(t.includes(r))return r;return null}
+function pMoney(t){
+  if(/무료|공짜|돈\s*없/.test(t))return 0;
+  const re=/(\d[\d,]*(?:\.\d+)?)\s*(만|천)?\s*(원)?/g;let m,v=null;
+  while((m=re.exec(t))){if(!m[2]&&!m[3])continue;let n=parseFloat(m[1].replace(/,/g,''));if(m[2]==='만')n*=10000;else if(m[2]==='천')n*=1000;v=Math.round(n)}
+  return v;
+}
+function pType(t){
+  if(/한\s*번|일시불|1회|모아\s*둔|모은\s*돈|딱\s*한|총\s*\d/.test(t))return 'o';
+  if(/한\s*달|매달|매월|달마다|월\s*\d|씩|구독/.test(t))return 'm';
+  return null;
+}
+
+$('#f').addEventListener('submit',e=>{e.preventDefault();
+  const t=$('#free').value.trim(),ai=$('#ai');
+  if(!t){ai.textContent='고루 데이터 안에서만 골랐어요.';render();return}
+  const g=guess(t),b=pMoney(t),ty=pType(t),r=pRegion(t),got=[];
+  if(g){$('#purpose').value=g;got.push('목적 '+PL[g])}
+  if(ty){document.querySelector(`input[name=bt][value=${ty}]`).checked=true;got.push(ty==='o'?'한 번만 쓸 돈':'매달 쓸 돈')}
+  if(b!==null){$('#budget').value=Math.min(b,1000000);got.push('예산 '+money(Math.min(b,1000000)))}
+  if(r){$('#region').value=r;got.push('지역 '+r)}
+  bv();
+  ai.innerHTML=got.length?`AI가 이해한 내용: <b>${esc(got.join(', '))}</b>`:'잘 알아듣지 못해서 선택한 조건으로 추천했어요.';
+  render();try{if(innerWidth<700)$('#out').scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}});
+bv();render();
+
+/* ---------- 방식 전환 ---------- */
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{
+  const chat=b.dataset.m==='chat';
+  document.querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#pick').hidden=chat;$('#chat').hidden=!chat;
+  if(chat)$('#ci').focus();
+}));
+
+/* ---------- 채팅 ---------- */
+let S={};
+const log=$('#log');
+function say(html,who,wide){const d=document.createElement('div');d.className='msg '+who+(wide?' wide':'');if(who==='u')d.textContent=html;else d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight}
+const HELLO='안녕하세요! <b>무엇을 하려는지</b>, <b>예산</b>(매달 쓸 돈인지 한 번만 쓸 돈인지), <b>사는 지역</b>을 편하게 말해 주세요. 고루 데이터 안에서만 골라 추천해요.';
+function answer(t){
+  if(/처음부터|다시\s*시작|초기화/.test(t)){S={};say('좋아요, 처음부터 할게요. '+HELLO,'b');return}
+  const g=guess(t),b=pMoney(t),ty=pType(t),r=pRegion(t);
+  if(g)S.P=g;if(b!==null)S.B=b;if(ty)S.T=ty;if(r)S.R=r;
+  const any=g||b!==null||ty||r;
+  if(!S.P){say(any?'좋아요! 그런데 <b>어디에 쓸 건지</b>도 알려 주세요. 예: 시험공부, 수행평가, 가게 홍보, 영상, 코딩, 창업':'무엇을 하려는지 알려 주세요. 예: "기말고사 준비", "수행평가 보고서", "가게 인스타 홍보"','b');return}
+  if(S.B===undefined){say(`<b>${PL[S.P]}</b>이군요. 쓸 수 있는 <b>예산</b>은 얼마예요? 매달 쓸 돈인지, 한 번만 쓸 돈인지도 알려 주세요.`,'b');return}
+  if(!S.R){say('어느 <b>지역</b>에 살아요? 그 지역에서만 받을 수 있는 지원도 같이 찾아볼게요. 예: 경북, 포항, 서울','b');return}
+  let pre='';
+  if(!S.T){S.T='m';pre='매달 쓸 돈으로 이해했어요. 한 번만 쓸 돈이면 "한 번에"라고 말해 주세요.<br>'}
+  if(S.B>1000000){S.B=1000000;pre+='예산은 최대 100만 원까지 볼 수 있어서 100만 원으로 맞췄어요.<br>'}
+  say(`${pre}<b>${S.R}</b>에서 <b>${PL[S.P]}</b>, ${S.T==='o'?'한 번에':'한 달에'} <b>${money(S.B)}</b> 기준으로 세 가지 조합을 골랐어요.`,'b');
+  say(combosHTML(S.B,S.P,S.R,S.T),'b',true);
+  say('조건을 바꾸고 싶으면 그냥 말해 주세요. 예: "예산 30만 원으로", "한 번만 쓸 돈이야", "처음부터"','b');
+}
+function send(t){t=t.trim();if(!t)return;say(t,'u');setTimeout(()=>answer(t),350)}
+$('#cf').addEventListener('submit',e=>{e.preventDefault();send($('#ci').value);$('#ci').value=''});
+const SUG=['기말고사 준비하는데 한 달에 15만 원까지 쓸 수 있어요. 경북 살아요','포항 사는 고2인데 수행평가 보고서 준비에 한 번에 5만 원 쓸 수 있어요','부산에서 가게 홍보 영상 만들고 싶어요. 한 번에 50만 원'];
+$('#sugs').innerHTML=SUG.map(s=>`<button class="sug" type="button">${s}</button>`).join('');
+$('#sugs').addEventListener('click',e=>{const b=e.target.closest('.sug');if(b)send(b.textContent)});
+say(HELLO,'b');
+
+/* ---------- 주제 추천 ---------- */
+const FIELDS={
+ '의약·생명':{kw:['AI 신약 개발','항생제 내성','장내 미생물(마이크로바이옴)','디지털 헬스케어','유전자 편집'],subj:['생명과학','화학','통합과학','정보','확률과 통계']},
+ '공학·AI':{kw:['생성형 AI의 신뢰성','반도체 공정','피지컬 AI 로봇','전력 효율과 데이터센터','자율주행 안전'],subj:['정보','물리학','수학','확률과 통계','통합과학']},
+ '자연과학':{kw:['미세플라스틱','기후 변화 데이터','이차전지 소재','우주 탐사','수소 에너지'],subj:['화학','지구과학','물리학','통합과학','수학']},
+ '인문·사회':{kw:['저출생·초고령사회','AI 윤리','가짜뉴스와 미디어 리터러시','지역 소멸','신조어와 사회 변화'],subj:['사회와 문화','국어','윤리와 사상','통합사회','영어']},
+ '경영·경제':{kw:['구독경제','플랫폼 수수료','물가와 소비 습관','청소년 금융 이해력','ESG 경영'],subj:['경제','확률과 통계','통합사회','수학','정보']},
+ '교육':{kw:['고교학점제','에듀테크와 AI 튜터','교육 격차','학습 동기','디지털 리터러시'],subj:['사회와 문화','국어','정보','통합사회','영어']},
+ '예체능·디자인':{kw:['생성형 AI와 저작권','스포츠 데이터 분석','사용자 경험(UX) 디자인','공공 디자인','음악과 뇌'],subj:['미술','체육','정보','물리학','사회와 문화']}
+};
+const OTHER={'의약·생명':'경제','공학·AI':'윤리','자연과학':'사회','인문·사회':'데이터 과학','경영·경제':'심리학','교육':'뇌과학','예체능·디자인':'공학'};
+const WAY={
+ 실험:{tools:['PhET 시뮬레이션','Google 스프레드시트','ScienceON'],steps:s=>[`${s} 교과서에서 이 주제와 이어지는 개념 하나를 고르고, 바꿀 변인과 고정할 변인을 정해요.`,`수업 시간에 할 수 있는 작은 실험을 설계해요. 어려우면 PhET 시뮬레이션으로 먼저 예측해봐요.`,`결과를 표와 그래프로 정리하고, 예상과 달랐던 부분과 그 이유를 기록해요.`,`실패한 시도와 고친 방법까지 발표 자료에 넣어요.`]},
+ 데이터:{tools:['Google 스프레드시트','NotebookLM','Google Scholar'],steps:s=>[`공개된 통계나 연구 데이터를 찾아요. (공공기관 통계, 논문 부록 등)`,`${s}에서 배운 개념으로 무엇을 비교할지 질문을 한 문장으로 정해요.`,`스프레드시트로 그래프를 그리고, 추세와 예외를 찾아요.`,`데이터의 한계(빠진 정보, 기간)를 스스로 짚어요.`]},
+ 문헌:{tools:['RISS','NotebookLM','Perplexity'],steps:s=>[`RISS나 ScienceON에서 논문·보고서 2~3개를 찾아 핵심 주장을 정리해요.`,`서로 다른 주장을 비교하고, ${s} 개념으로 어느 쪽이 더 설득력 있는지 따져요.`,`필요하면 반 친구 대상 짧은 설문으로 실제 생각을 확인해요.`,`처음 질문이 어떻게 바뀌었는지 과정 중심으로 정리해요.`]}
+};
+const jo=(w,a,b)=>{const t=w.replace(/\([^)]*\)$/,'').trim();const c=t.charCodeAt(t.length-1);if(c>=0xAC00&&c<=0xD7A3)return w+((c-0xAC00)%28?a:b);return w+(/[lmnr]$/i.test(t)?a:b)};
+const Q=(w,a,b)=>`'${w}'${jo(w,a,b).slice(w.length)}`;
+const tfield=$('#tfield'),tsubj=$('#tsubj');
+tfield.innerHTML=Object.keys(FIELDS).map(f=>`<option>${f}</option>`).join('');
+const fillSubj=()=>{tsubj.innerHTML=FIELDS[tfield.value].subj.map(s=>`<option>${s}</option>`).join('')};
+fillSubj();
+
+/* 다른 사람들이 받은·고른 횟수 (artifact db에 공유 저장) */
+const HOT={shown:10,used:3};
+let tdb=null;const stats={};const chosen=new Set();let shownNow=[];
+const hid=str=>{let h=5381;for(const ch of str)h=((h<<5)+h+ch.codePointAt(0))>>>0;return 't'+h.toString(36)};
+const st=id=>stats[id]||{shown:0,used:0};
+const hot=id=>{const v=st(id);return (v.used||0)>=HOT.used||(v.shown||0)>=HOT.shown};
+async function bump(id,field){
+  const cur={shown:0,used:0,...st(id)};cur[field]=(cur[field]||0)+1;stats[id]=cur;
+  if(!tdb)return;
+  try{const ref=tdb.doc('topicStats/'+id);const s=await ref.get();const base=s.exists?{shown:0,used:0,...s.data()}:{shown:0,used:0};base[field]=(base[field]||0)+1;await ref.set(base)}catch(_){}
+}
+(async()=>{try{if(!window.claude||!claude.use)return;const d=await claude.use('db');if(!d)return;tdb=d;$('#tstat').textContent='추천 횟수와 고른 사람 수는 고루를 쓰는 모든 사람 기준이에요.';
+  d.collection('topicStats').onSnapshot(snap=>{for(const doc of snap.docs){const v=doc.data();stats[doc.id]={shown:+v.shown||0,used:+v.used||0}}topics(false)},()=>{})}catch(_){}})();
+
+/* AI로 일부 고치기: 보는 사람의 Claude로 동작 (sample) */
+let SAMPLE=null;
+(async()=>{try{if(!window.claude||!claude.use)return;const sm=await claude.use('sample');if(sm){SAMPLE=sm;topics(false)}}catch(_){}})();
+const CHIPS=['더 쉽게','설문으로 바꾸기','관심사 더 반영','다른 과목 관점으로'];
+function fixPrompt(t,req){
+  const f=tfield.value,s=tsubj.value,w=$('#tway').value,it=$('#tint').value.trim();
+  const cur={주제:t.edit?t.edit.q:t.qText,탐구순서:t.edit?t.edit.steps:WAY[w].steps(s)};
+  return `너는 고등학생의 탐구 주제를 다듬어 주는 도우미야. 학생이 받은 추천 주제 중 일부가 마음에 들지 않아 고치고 싶어 해.
+규칙:
+- 학생이 말한 부분만 고치고, 나머지는 최대한 유지해.
+- 수업 시간 안에서 할 수 있는 크기로, 결과보다 질문과 과정을 중시해.
+- 전공에 억지로 끼워 맞추지 마.
+- 통계 수치, 논문 제목, 기관 이름을 지어내지 마.
+- 한국어로, 고등학생이 이해할 수 있게 써.
+학생 정보: 진로 분야 ${f}, 연계 과목 ${s}, 탐구 방식 ${w}${it?', 관심 있는 것 '+it:''}
+지금 주제(JSON): ${JSON.stringify(cur)}
+학생의 요청: ${req}
+아래 JSON 형식으로만 답해: {"q":"질문형 주제 한 문장","steps":["탐구 순서 3~5단계"],"note":"무엇을 바꿨는지 한 문장"}`;
+}
+async function fixTopic(i,req){
+  const t=shownNow[i],btn=document.querySelector(`.fixbtn[data-i="${i}"]`),msg=$('#fixmsg'+i);
+  if(!req){msg.textContent='고치고 싶은 부분을 적거나 위 버튼 중 하나를 눌러 주세요.';return}
+  if(!SAMPLE)return;
+  btn.disabled=true;btn.textContent='고치는 중…';msg.textContent='';
+  try{
+    const r=await SAMPLE.json(fixPrompt(t,req),{modelTier:'quick'});
+    if(!r||typeof r.q!=='string'||!Array.isArray(r.steps)||!r.steps.length)throw {message:'형식'};
+    t.edit={q:String(r.q).slice(0,200),steps:r.steps.slice(0,6).map(x=>String(x).slice(0,240)),note:String(r.note||'').slice(0,200),req:req.slice(0,100)};
+    topics(false);
+  }catch(e){
+    btn.disabled=false;btn.textContent='AI로 고치기';
+    msg.textContent=e&&e.code==='rate_limited'?'잠시 후 다시 시도해 주세요.':e&&e.code==='not_granted'?'AI 사용이 허용되지 않았어요.':'고치지 못했어요. 요청을 조금 바꿔서 다시 해보세요.';
+  }
+}
+
+let seed=0;
+function cands(f,s,I){
+  const kws=FIELDS[f].kw,out=[];
+  kws.forEach((k,ki)=>{
+    out.push({tag:'깊이 파기',k,ki,q:I?`${I}에서 ${Q(k,'은','는')} 왜 문제가 될까? ${s} 개념으로 설명해보기`:`${Q(k,'이','가')} 왜 주목받을까? ${s} 개념으로 원리 설명해보기`});
+    out.push({tag:'나만의 질문',k,ki,q:I?`${jo(I,'과','와')} '${k}': 내 주변에서 직접 확인할 수 있는 변화는 무엇일까?`:`'${k}': 내 주변에서 직접 확인할 수 있는 변화는 무엇일까?`});
+    out.push({tag:'다른 분야로 넓히기',k,ki,q:`${Q(k,'을','를')} ${OTHER[f]} 관점에서 보면 무엇이 달라질까?`});
+  });
+  out.forEach(c=>c.qText=c.q.replace(/&[a-z#0-9]+;/g,' '));
+  out.forEach(c=>c.id=hid(f+'|'+s+'|'+(I||'')+'|'+c.tag+'|'+c.k));
+  return out;
+}
+function choose(list,skipHot){
+  const n=FIELDS[tfield.value].kw.length;
+  const rot=c=>(c.ki-seed%n+n)%n;
+  const tags=['깊이 파기','나만의 질문','다른 분야로 넓히기'];
+  const picked=[];let fallback=false;
+  for(const t of tags){
+    let pool=list.filter(c=>c.tag===t&&!picked.some(p=>p.k===c.k));
+    if(skipHot){
+      const cool=pool.filter(c=>!hot(c.id));
+      if(cool.length)pool=cool;else fallback=true;
+      pool.sort((a,b)=>(st(a.id).used-st(b.id).used)||(st(a.id).shown-st(b.id).shown)||rot(a)-rot(b));
+    }else pool.sort((a,b)=>rot(a)-rot(b));
+    if(pool[0])picked.push(pool[0]);
+  }
+  return {picked,fallback};
+}
+function fixUI(t,i){
+  const chips=CHIPS.map(c=>`<button type="button" class="chipfix" data-i="${i}">${c}</button>`).join('');
+  if(SAMPLE)return `<div class="fix"><div class="fixchips">${chips}</div><div class="fixrow"><input class="fixin" id="fixin${i}" placeholder="마음에 안 드는 부분 (예: 실험 말고 설문으로)" aria-label="고칠 부분"><button type="button" class="fixbtn" data-i="${i}">AI로 고치기</button></div><p class="fixmsg" id="fixmsg${i}" aria-live="polite"></p></div>`;
+  return `<div class="fix"><div class="fixchips">${chips}</div><div class="fixrow"><input class="fixin" id="fixin${i}" placeholder="마음에 안 드는 부분 (예: 실험 말고 설문으로)" aria-label="고칠 부분"><button type="button" class="fixcopy" data-i="${i}">질문 복사</button></div><p class="fixmsg" id="fixmsg${i}" aria-live="polite">여기서는 AI를 바로 못 써요. 질문을 복사해서 쓰는 AI(ChatGPT, Claude, Gemini 등)에 붙여넣으면 고쳐줘요. <a href="https://claude.ai/new" id="fixc${i}">Claude 열기</a> · <a href="https://chatgpt.com/" id="fixg${i}">ChatGPT 열기</a></p></div>`;
+}
+function topics(count){
+  const f=tfield.value,s=tsubj.value,w=$('#tway').value,it=$('#tint').value.trim(),I=it?esc(it):null;
+  const skip=$('#tskip').checked;
+  if(count||!shownNow.length||shownNow.ctx!==[f,s,w,it,skip].join('|')){
+    const r=choose(cands(f,s,I),skip);shownNow=r.picked;shownNow.ctx=[f,s,w,it,skip].join('|');shownNow.fallback=r.fallback;
+    if(count)shownNow.forEach(c=>bump(c.id,'shown'));
+  }
+  const way=WAY[w];
+  $('#tai').textContent=shownNow.fallback?'이 조건의 주제는 이미 많은 사람이 받아서, 그중 가장 덜 받은 주제를 보여줘요.':(count?(skip?'다른 사람이 많이 받은 주제는 빼고 골랐어요.':'다른 키워드 조합으로 다시 골랐어요.'):'');
+  $('#tout').innerHTML=shownNow.map((t,i)=>{const v=st(t.id),mine=chosen.has(t.id);return `<article class="tcard">
+    <div class="tmeta"><span class="kw">${t.k}</span><span>${s}</span><span>${t.tag}</span>${hot(t.id)?'<span class="hot">많이 받은 주제</span>':''}</div>
+    <h3>${t.edit?esc(t.edit.q):t.q}</h3>${t.edit?`<p class="ext">AI가 고친 부분: ${esc(t.edit.note||t.edit.req)}</p>`:''}
+    <div class="tcount"><span>추천된 횟수 <b>${v.shown||0}</b>번</span><span>이 주제를 고른 사람 <b>${v.used||0}</b>명</span></div>
+    <details class="more"><summary>탐구 순서와 도구 보기</summary><ol>${(t.edit?t.edit.steps.map(esc):way.steps(s)).map(x=>`<li>${x}</li>`).join('')}</ol>
+    <p class="ext">쓸 만한 도구: ${way.tools.join(', ')} · 더 넓히는 질문: 이 결과가 다른 지역이나 다른 나이대에서도 똑같을까?</p></details>
+    <details class="more"><summary>AI 활용 기록 보기</summary><p class="ailog" id="log${i}">[AI 활용 기록] 사용한 AI: (예: 고루 주제 추천)
+입력한 질문: ${f} / ${s} / ${w}${I?' / '+I:''}
+${t.edit?'추가 사용: 고루 AI 수정(Claude), 요청: '+esc(t.edit.req)+'\n':''}활용 범위: 주제 아이디어 참고. 탐구 설계·실험·결론은 직접 수행함.</p></details>
+    ${fixUI(t,i)}
+    <div class="tbtns"><button class="pick" type="button" data-id="${t.id}" ${mine?'disabled':''}>${mine?'이 주제로 정했어요':'이 주제로 할래요'}</button><button class="copy" type="button" data-i="${i}">AI 활용 기록 복사</button></div>
+  </article>`}).join('');
+}
+$('#tf').addEventListener('submit',e=>{e.preventDefault();seed++;topics(true);try{if(innerWidth<700)$('#tout').scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}});
+tfield.addEventListener('change',()=>{fillSubj();topics(false)});
+$('#tsubj').addEventListener('change',()=>topics(false));$('#tway').addEventListener('change',()=>topics(false));$('#tskip').addEventListener('change',()=>topics(false));
+$('#tout').addEventListener('input',e=>{const f=e.target.closest('.fixin');if(f){const m=$('#fixmsg'+f.id.slice(5));if(m&&SAMPLE)m.textContent=''}});
+$('#tout').addEventListener('click',e=>{
+  const ch=e.target.closest('.chipfix');if(ch){const i=+ch.dataset.i;const inp=$('#fixin'+i);inp.value=ch.textContent;$('#fixmsg'+i).textContent=SAMPLE?'':$('#fixmsg'+i).textContent;if(SAMPLE)fixTopic(i,ch.textContent);return}
+  const fb=e.target.closest('.fixbtn');if(fb){const i=+fb.dataset.i;fixTopic(i,$('#fixin'+i).value.trim());return}
+  const fc=e.target.closest('.fixcopy');if(fc){const i=+fc.dataset.i,req=$('#fixin'+i).value.trim();if(!req){$('#fixmsg'+i).textContent='고치고 싶은 부분을 먼저 적어 주세요.';return}
+    const p=fixPrompt(shownNow[i],req);try{navigator.clipboard.writeText(p).then(()=>{fc.textContent='복사했어요'}).catch(()=>{fc.textContent='복사 실패'})}catch(_){fc.textContent='복사 실패'}return}
+  const p=e.target.closest('.pick');if(p&&!p.disabled){chosen.add(p.dataset.id);bump(p.dataset.id,'used');topics(false);return}
+  const b=e.target.closest('.copy');if(!b)return;const t=$('#log'+b.dataset.i).textContent;
+  try{navigator.clipboard.writeText(t).then(()=>{b.textContent='복사했어요'}).catch(()=>{b.textContent='복사가 안 돼요. 직접 선택해 주세요'})}catch(_){b.textContent='복사가 안 돼요. 직접 선택해 주세요'}});
+topics(false);
+
+/* ---------- 둘러보기 ---------- */
+let cat=-1;
+$('#cats').innerHTML=['전체',...CATS].map((c,i)=>`<button class="chip" data-i="${i-1}" aria-pressed="${i===0}">${c}</button>`).join('');
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=+b.dataset.i;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));list()});
+const reported=new Set();
+function list(){
+  const q=$('#q').value.trim().toLowerCase(),r=$('#rf').value;
+  const L=D.map((x,i)=>({...x,i})).filter(x=>(cat<0||x.cat===cat)&&(!r||okR(x,r))&&(!q||(x.n+x.d+x.o).toLowerCase().includes(q)))
+    .sort((a,b)=>live(b)-live(a)||(b.real?1:0)-(a.real?1:0)||(b.chk?1:0)-(a.chk?1:0));
+  $('#list').innerHTML=L.length?L.map(x=>`<article class="card ${live(x)?'':'old'}"><div class="cat">${CATS[x.cat]} · ${x.r} ${badge(x)}</div><h3>${x.n}</h3><p>${x.d}</p>
+  <div class="meta"><span>${price(x)}</span>${x.paid?`<span>유료: ${x.paid}</span>`:''}${x.g?`<span>지원 최대 ${won(x.g)}</span>`:''}${x.dl!==undefined?`<span class="dl">${x.dl<0?'마감됨':'마감 '+dstr(x.dl)}</span>`:''}<span>${x.o} · ${x.ck?x.ck+'일 전 확인':'오늘 확인'}</span></div>
+  ${linkBar(x)}<button class="rep" data-i="${x.i}" ${reported.has(x.i)?'disabled':''}>${reported.has(x.i)?'신고 접수 · 검수 에이전트가 다시 확인해요':'정보가 달라요'}</button></article>`).join(''):'<div class="empty">찾는 정보가 없어요.</div>';
+}
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.rep');if(!b||b.disabled)return;reported.add(+b.dataset.i);list()});
+$('#q').addEventListener('input',list);$('#rf').addEventListener('change',list);
+list();
+
+/* ---------- 에이전트 ---------- */
+const AG=[['지원사업 에이전트',14],['AI·디지털 도구 에이전트',9],['교육·강의 에이전트',6],['장비·공간 에이전트',3]];
+$('#agents').innerHTML=AG.map(a=>`<div class="agent"><span class="dot"></span><span>${a[0]}<br><span class="note">오늘 새 정보 ${a[1]}건 수집 (예시)</span></span></div>`).join('');
+
+/* ---------- 등록 ---------- */
+$('#sf').addEventListener('submit',e=>{e.preventDefault();
+  $('#sd').textContent=`'${$('#sn').value.trim()}' 등록 요청을 받았어요. 검수 에이전트 확인 뒤 공개돼요. (예시 사이트라 실제로 저장되지는 않아요)`;
+  e.target.reset()});
+}
+</script>
+</body>
+</html>
