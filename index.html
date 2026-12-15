@@ -41,16 +41,16 @@ details.more summary::-webkit-details-marker{display:none}details.more[open] sum
 .burger{flex:none;width:44px;height:44px;border:0;background:transparent;border-radius:8px;cursor:pointer;display:grid;place-content:center;gap:5px;margin-left:4px}
 .burger span{display:block;width:22px;height:2px;background:var(--bg);border-radius:2px}
 .burger:hover{background:color-mix(in srgb,var(--bg) 15%,transparent)}
-.drawer{position:absolute;right:max(5vw,16px);top:60px;width:260px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:2px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:20}
-.drawer[hidden]{display:none}.drawer .dh{margin:4px 10px;font-size:12px;color:var(--mute)}
+.drawer{display:flex;flex-direction:column;position:absolute;right:max(5vw,16px);top:60px;width:260px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:2px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:20}
+.drawer[hidden]{display:none!important}.drawer .dh{margin:4px 10px;font-size:12px;color:var(--mute)}
 .drawer a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
 .drawer a:hover,.drawer a[aria-current=page]{background:var(--tealbg);color:var(--teal);font-weight:700}
 .drawer hr{border:0;border-top:1px solid var(--line);margin:6px 0;width:100%}
 .curtab{display:none;color:var(--bg);font-weight:700;font-size:15px;margin-left:auto}
-.top nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}
-.top nav a{color:var(--bg);text-decoration:none;padding:10px 12px;border-radius:6px;font-size:15px;white-space:nowrap;opacity:.75;flex:none}
-.top nav a[aria-current=page]{opacity:1;background:color-mix(in srgb,var(--bg) 18%,transparent);font-weight:700}
-.top nav a:hover{background:color-mix(in srgb,var(--bg) 15%,transparent)}
+.top nav.tabs{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.top nav.tabs::-webkit-scrollbar{display:none}
+.top nav.tabs a{color:var(--bg);text-decoration:none;padding:10px 12px;border-radius:6px;font-size:15px;white-space:nowrap;opacity:.75;flex:none}
+.top nav.tabs a[aria-current=page]{opacity:1;background:color-mix(in srgb,var(--bg) 18%,transparent);font-weight:700}
+.top nav.tabs a:hover{background:color-mix(in srgb,var(--bg) 15%,transparent)}
 </style>
 <header class="top"><div class="wrap">
   <div class="logo">고루<span>정보를 골고루</span></div>
@@ -523,6 +523,7 @@ const won=n=>n===0?'무료':n>=10000&&n%10000===0?(n/10000)+'만 원':n.toLocale
 const today=new Date();
 const dstr=days=>{const t=new Date(today.getFullYear(),today.getMonth(),today.getDate()+days);return (t.getMonth()+1)+'월 '+t.getDate()+'일'};
 /* 실제 도구 (고루 학생용 도구 데이터 시트, 2026-12-11 확인) */
+const ckOf=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'2026-12-11');if(!m)return 0;const t=new Date(+m[1],+m[2]-1,+m[3]);return Math.max(0,Math.round((new Date(today.getFullYear(),today.getMonth(),today.getDate())-t)/864e5))};
 const CK0=new Date(2026,11,11),CKD=Math.max(0,Math.round((new Date(today.getFullYear(),today.getMonth(),today.getDate())-CK0)/864e5));
 const REAL=[
 {n:'Perplexity',o:'Perplexity',c:0,cat:1,p:['수행평가'],d:'출처가 달린 AI 검색. 기본 검색 무제한, 고급 검색 하루 3회 무료',paid:'Pro 월 $20 · 인증된 학생은 Education Pro 월 $10',url:'https://www.perplexity.ai',app:'Perplexity'},
@@ -553,7 +554,7 @@ const REAL=[
 {n:'칸아카데미',o:'Khan Academy',c:0,cat:2,p:['시험공부','코딩'],d:'840개 넘는 강좌 전부 무료 (비영리)',url:'https://ko.khanacademy.org',app:'Khan Academy'},
 {n:'진로진학실록',o:'목감고 신동엽 선생님',c:0,cat:2,p:['수행평가'],d:'칼럼·도서·논문으로 탐구 주제를 찾는 무료 교육 사이트. 학과·교과별 탐구 질문 예시와 활동지 예시가 있어요',url:'https://jinrosillok.kr/'},
 {n:'K-MOOC',o:'국가평생교육진흥원',c:0,cat:2,p:['수행평가','창업'],d:'대학 공개 강좌로 탐구 주제 찾기',url:'https://www.kmooc.kr',chk:false}
-].map(x=>({r:'전국',ck:CKD,real:true,chk:true,...x}));
+].map(x=>({r:'전국',real:true,chk:true,...x,ck:ckOf(x.checked)}));
 ['AI 자료·논문 요약 도우미','발표 자료 AI 디자인 툴 (무료 플랜)','AI 오답노트 앱','공부 시간 기록 앱','공공 온라인 학습 방송'].forEach(n=>{const i=D.findIndex(y=>y.n===n);if(i>=0)D.splice(i,1)});
 D.push(...REAL);
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
@@ -1245,6 +1246,16 @@ $('#agents').innerHTML=AG.map(a=>`<div class="agent"><span class="dot"></span><s
 $('#sf').addEventListener('submit',e=>{e.preventDefault();
   $('#sd').textContent=`'${$('#sn').value.trim()}' 등록 요청을 받았어요. 검수 에이전트 확인 뒤 공개돼요. (예시 사이트라 실제로 저장되지는 않아요)`;
   e.target.reset()});
+/* ---------- 최신 도구 데이터 불러오기 (검수 에이전트가 data.json을 갱신) ---------- */
+(async()=>{try{
+  const r=await fetch('data.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();
+  if(!j||!Array.isArray(j.tools))return;
+  const ok=j.tools.filter(x=>x&&typeof x.n==='string'&&typeof x.c==='number'&&Array.isArray(x.p)&&typeof x.cat==='number');
+  if(!ok.length)return;
+  for(const x of ok){const it={r:'전국',real:true,chk:x.chk!==false,...x,ck:ckOf(x.checked)};it.url=safeUrl(it.url)||'';const i=D.findIndex(y=>y.real&&y.n===x.n);if(i>=0)D[i]=it;else D.push(it)}
+  render();list();
+}catch(_){}})();
+
 }
 </script>
 </body>

@@ -1,0 +1,415 @@
+{
+ "updated": "2026-12-11",
+ "note": "고루 실제 도구 데이터. 검수 에이전트가 공식 페이지로 확인해 고친다. c=한 달 가격(원), 0이면 무료.",
+ "tools": [
+  {
+   "checked": "2026-12-11",
+   "chk": true,
+   "n": "Perplexity",
+   "o": "Perplexity",
+   "c": 0,
+   "cat": 1,
+   "p": [
+    "수행평가"
+   ],
+   "d": "출처가 달린 AI 검색. 기본 검색 무제한, 고급 검색 하루 3회 무료",
+   "paid": "Pro 월 $20 · 인증된 학생은 Education Pro 월 $10",
+   "url": "https://www.perplexity.ai",
+   "app": "Perplexity"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": true,
+   "n": "NotebookLM",
+   "o": "Google",
+   "c": 0,
+   "cat": 1,
+   "p": [
+    "수행평가",
+    "시험공부"
+   ],
+   "d": "내 자료를 넣으면 요약하고 질문에 답해줌. 노트북 100개, 하루 채팅 50회 무료",
+   "url": "https://notebooklm.google.com",
+   "app": "NotebookLM"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": true,
+   "n": "ChatGPT",
+   "o": "OpenAI",
+   "c": 0,
+   "cat": 1,
+   "p": [
+    "수행평가",
+    "시험공부",
+    "코딩",
+    "창업"
+   ],
+   "d": "무료 플랜으로 질문·글쓰기·코딩 도움",
+   "paid": "Plus 월 약 $20",
+   "url": "https://chatgpt.com",
+   "app": "ChatGPT"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": true,
+   "n": "Claude",
+   "o": "Anthropic",
+   "c": 0,
+   "cat": 1,
+   "p": [
+    "수행평가",
+    "시험공부",
+    "코딩",
+    "창업"
+   ],
+   "d": "무료 플랜으로 질문·글쓰기·코딩 도움",
+   "paid": "Pro 월 $20",
+   "url": "https://claude.ai",
+   "app": "Claude"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": true,
+   "n": "라이너 (Liner)",
+   "o": "Liner",
+   "c": 0,
+   "cat": 1,
+   "p": [
+    "수행평가"
+   ],
+   "d": "출처 기반 AI 검색. 무료 월 100 크레딧. Write·Scholar는 데스크톱 전용",
+   "paid": "Pro 월 19,900원 (연간 결제)",
+   "url": "https://liner.com/ko",
+   "app": "Liner"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": true,
+   "n": "라이너 Pro",
+   "o": "Liner",
+   "c": 19900,
+   "cat": 1,
+   "p": [
+    "수행평가"
+   ],
+   "d": "AI 모델 300개 넘게 사용, 파일 업로드 하루 20회. 연간 결제 기준 월 가격 (월간 결제는 23,900원)",
+   "url": "https://liner.com/ko/pricing"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": true,
+   "n": "Gamma",
+   "o": "Gamma",
+   "c": 0,
+   "cat": 1,
+   "p": [
+    "수행평가",
+    "홍보"
+   ],
+   "d": "주제만 넣으면 발표 자료 생성. 가입 때 AI 크레딧 400개 (다시 채워지지 않음)",
+   "paid": "Pro 월 $25 (연간 결제 시 월 $18)",
+   "url": "https://gamma.app/ko"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": true,
+   "n": "Canva",
+   "o": "Canva",
+   "c": 0,
+   "cat": 1,
+   "p": [
+    "수행평가",
+    "홍보",
+    "영상"
+   ],
+   "d": "디자인·발표 자료 만들기. 초중고 학생은 선생님 초대로 교육용 Canva 무료",
+   "url": "https://www.canva.com/ko_kr/education/students/",
+   "app": "Canva"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": true,
+   "n": "미리캔버스",
+   "o": "미리디",
+   "c": 0,
+   "cat": 1,
+   "p": [
+    "수행평가",
+    "홍보"
+   ],
+   "d": "평생 무료, AI 크레딧 매일 200. 교육용 혜택 있음",
+   "paid": "Pro 월 14,900원",
+   "url": "https://www.miricanvas.com"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": true,
+   "n": "미리캔버스 Pro",
+   "o": "미리디",
+   "c": 14900,
+   "cat": 1,
+   "p": [
+    "수행평가",
+    "홍보"
+   ],
+   "d": "유료 템플릿·기능 전체 사용",
+   "url": "https://www.miricanvas.com"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": false,
+   "n": "Google 스프레드시트",
+   "o": "Google",
+   "c": 0,
+   "cat": 1,
+   "p": [
+    "수행평가",
+    "창업"
+   ],
+   "d": "실험 데이터 표와 그래프 만들기",
+   "url": "https://sheets.google.com",
+   "app": "Google Sheets"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": false,
+   "n": "Papago",
+   "o": "네이버",
+   "c": 0,
+   "cat": 1,
+   "p": [
+    "수행평가"
+   ],
+   "d": "무료 번역",
+   "url": "https://papago.naver.com",
+   "app": "Papago"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": true,
+   "n": "DeepL",
+   "o": "DeepL",
+   "c": 0,
+   "cat": 1,
+   "p": [
+    "수행평가"
+   ],
+   "d": "무료로 한 달 50,000자, 파일 번역 한 달 1개 (5MB까지)",
+   "paid": "Individual 월 €7.49 (연간 결제)",
+   "url": "https://www.deepl.com/translator",
+   "app": "DeepL"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": false,
+   "n": "네이버 맞춤법 검사기",
+   "o": "네이버",
+   "c": 0,
+   "cat": 1,
+   "p": [
+    "수행평가"
+   ],
+   "d": "보고서 맞춤법 확인",
+   "url": "https://search.naver.com/search.naver?query=%EB%A7%9E%EC%B6%A4%EB%B2%95%EA%B2%80%EC%82%AC%EA%B8%B0"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": true,
+   "n": "PhET 시뮬레이션",
+   "o": "콜로라도대학교",
+   "c": 0,
+   "cat": 1,
+   "p": [
+    "수행평가",
+    "시험공부"
+   ],
+   "d": "물리·화학·생명 실험을 시뮬레이션으로 무료 체험",
+   "url": "https://phet.colorado.edu/ko/"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": true,
+   "n": "GeoGebra",
+   "o": "GeoGebra",
+   "c": 0,
+   "cat": 1,
+   "p": [
+    "수행평가",
+    "시험공부",
+    "코딩"
+   ],
+   "d": "기하·그래프 도구, 비영리 사용 무료",
+   "url": "https://www.geogebra.org",
+   "app": "GeoGebra"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": true,
+   "n": "Desmos",
+   "o": "Desmos",
+   "c": 0,
+   "cat": 1,
+   "p": [
+    "수행평가",
+    "시험공부"
+   ],
+   "d": "무료 그래프 계산기",
+   "url": "https://www.desmos.com/calculator?lang=ko",
+   "app": "Desmos"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": true,
+   "n": "콴다",
+   "o": "매스프레소",
+   "c": 0,
+   "cat": 1,
+   "p": [
+    "시험공부"
+   ],
+   "d": "문제 사진을 찍어 풀이 찾기",
+   "paid": "프리미엄 월 18,500원",
+   "url": "https://qanda.ai",
+   "app": "콴다"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": true,
+   "n": "콴다 프리미엄",
+   "o": "매스프레소",
+   "c": 18500,
+   "cat": 1,
+   "p": [
+    "시험공부"
+   ],
+   "d": "유료 풀이·기능 전체 사용",
+   "url": "https://qanda.ai",
+   "app": "콴다"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": true,
+   "n": "Anki",
+   "o": "Anki",
+   "c": 0,
+   "cat": 1,
+   "p": [
+    "시험공부"
+   ],
+   "d": "암기 카드. PC·안드로이드 무료 (iOS 앱은 유료)",
+   "url": "https://apps.ankiweb.net",
+   "app": "AnkiDroid"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": false,
+   "n": "열품타",
+   "o": "팔로",
+   "c": 0,
+   "cat": 1,
+   "p": [
+    "시험공부"
+   ],
+   "d": "공부 시간 기록, 친구와 같이 공부",
+   "paid": "일부 유료 기능 있음",
+   "url": "https://www.yeolpumta.com",
+   "app": "열품타"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": true,
+   "n": "RISS",
+   "o": "한국교육학술정보원",
+   "c": 0,
+   "cat": 2,
+   "p": [
+    "수행평가"
+   ],
+   "d": "국내 학위논문 원문 무료, 학술지 논문은 유료·무료 섞임",
+   "url": "https://www.riss.kr"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": true,
+   "n": "ScienceON",
+   "o": "한국과학기술정보연구원",
+   "c": 0,
+   "cat": 2,
+   "p": [
+    "수행평가"
+   ],
+   "d": "과학기술 논문·보고서 2억여 건 검색",
+   "url": "https://scienceon.kisti.re.kr"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": true,
+   "n": "Google Scholar",
+   "o": "Google",
+   "c": 0,
+   "cat": 2,
+   "p": [
+    "수행평가"
+   ],
+   "d": "전 세계 논문 검색",
+   "url": "https://scholar.google.com"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": true,
+   "n": "EBSi",
+   "o": "EBS",
+   "c": 0,
+   "cat": 2,
+   "p": [
+    "시험공부"
+   ],
+   "d": "고교 강의와 기출 해설 무료",
+   "url": "https://www.ebsi.co.kr",
+   "app": "EBSi"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": true,
+   "n": "칸아카데미",
+   "o": "Khan Academy",
+   "c": 0,
+   "cat": 2,
+   "p": [
+    "시험공부",
+    "코딩"
+   ],
+   "d": "840개 넘는 강좌 전부 무료 (비영리)",
+   "url": "https://ko.khanacademy.org",
+   "app": "Khan Academy"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": true,
+   "n": "진로진학실록",
+   "o": "목감고 신동엽 선생님",
+   "c": 0,
+   "cat": 2,
+   "p": [
+    "수행평가"
+   ],
+   "d": "칼럼·도서·논문으로 탐구 주제를 찾는 무료 교육 사이트. 학과·교과별 탐구 질문 예시와 활동지 예시가 있어요",
+   "url": "https://jinrosillok.kr/"
+  },
+  {
+   "checked": "2026-12-11",
+   "chk": false,
+   "n": "K-MOOC",
+   "o": "국가평생교육진흥원",
+   "c": 0,
+   "cat": 2,
+   "p": [
+    "수행평가",
+    "창업"
+   ],
+   "d": "대학 공개 강좌로 탐구 주제 찾기",
+   "url": "https://www.kmooc.kr"
+  }
+ ]
+}
