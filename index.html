@@ -215,6 +215,13 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 .tbtns{display:flex;flex-wrap:wrap;gap:8px}
 .pick{min-height:36px;padding:4px 14px;font-size:14px;font-weight:700;border:0;border-radius:6px;background:var(--teal);color:#fff;cursor:pointer}
 .pick[disabled]{background:var(--tealbg);color:var(--teal);cursor:default}
+.wsbtn{min-height:36px;padding:4px 12px;font-size:13px;font-weight:700;border:1px solid var(--claret);color:var(--claret);border-radius:6px;background:transparent;cursor:pointer}
+.ws{border-top:1px dashed var(--line);padding-top:10px;display:grid;gap:8px}
+.sheet{background:#fffdfb;color:#1a1817;border:1px solid #d9c9c3;border-radius:8px;padding:18px 20px;font-size:14px}
+.sheet h4{margin:0 0 10px;font-size:17px}.sheet .row{margin:4px 0}.sheet .lab{margin:12px 0 2px;font-weight:700;color:#0d7680}
+.sheet .ln{border-bottom:1px solid #cdbfb8;height:26px}.sheet .fill{display:inline-block;width:120px;border-bottom:1px solid #cdbfb8}
+.sheet ol{margin:4px 0;padding-left:20px}.sheet .small{font-size:12px;color:#5e5450;margin:2px 0}
+@media print{body.printing *{visibility:hidden}body.printing .sheet.printing,body.printing .sheet.printing *{visibility:visible}body.printing .sheet.printing{position:absolute;left:0;top:0;width:100%;border:0}}
 .fix{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px}
 .fixchips{display:flex;flex-wrap:wrap;gap:6px}
 .chipfix{min-height:34px;padding:4px 12px;font-size:13px;border:1px solid var(--teal);color:var(--teal);background:transparent;border-radius:999px;cursor:pointer}
@@ -239,6 +246,8 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
     <form class="form" id="tf">
       <label>진로 분야<select id="tfield"></select></label>
       <label>연계 과목<select id="tsubj"></select></label>
+      <label>출발 자료<select id="tsrc"><option value="칼럼">칼럼·사설 읽고 시작</option><option value="책">책 읽고 시작</option><option value="논문">논문 읽고 시작</option><option value="영상">강연·다큐 보고 시작</option></select></label>
+      <label>탐구 단계<select id="tlvl"><option value="1">Ⅰ 가볍게 읽어 보기</option><option value="2">Ⅱ 질문 만들어 보기</option><option value="3" selected>Ⅲ 깊이 탐구하기</option><option value="4">Ⅳ 다른 분야로 넓히기</option></select></label>
       <label>탐구 방식<select id="tway"><option value="실험">직접 실험</option><option value="데이터">공개 데이터 분석</option><option value="문헌">자료·논문 조사와 설문</option></select></label>
       <label>관심 있는 것 (선택)<input id="tint" placeholder="예: 효소, 게임, 카페, 기후"></label>
       <label class="sw"><input type="checkbox" id="tskip" checked><span>남들이 많이 받은 주제 빼기</span></label>
@@ -440,6 +449,7 @@ const REAL=[
 {n:'Google Scholar',o:'Google',c:0,cat:2,p:['수행평가'],d:'전 세계 논문 검색',url:'https://scholar.google.com'},
 {n:'EBSi',o:'EBS',c:0,cat:2,p:['시험공부'],d:'고교 강의와 기출 해설 무료',url:'https://www.ebsi.co.kr',app:'EBSi'},
 {n:'칸아카데미',o:'Khan Academy',c:0,cat:2,p:['시험공부','코딩'],d:'840개 넘는 강좌 전부 무료 (비영리)',url:'https://ko.khanacademy.org',app:'Khan Academy'},
+{n:'진로진학실록',o:'목감고 신동엽 선생님',c:0,cat:2,p:['수행평가'],d:'칼럼·도서·논문으로 탐구 주제를 찾는 무료 교육 사이트. 학과·교과별 탐구 질문 예시와 활동지 예시가 있어요',url:'https://jinrosillok.kr/'},
 {n:'K-MOOC',o:'국가평생교육진흥원',c:0,cat:2,p:['수행평가','창업'],d:'대학 공개 강좌로 탐구 주제 찾기',url:'https://www.kmooc.kr',chk:false}
 ].map(x=>({r:'전국',ck:CKD,real:true,chk:true,...x}));
 ['AI 자료·논문 요약 도우미','발표 자료 AI 디자인 툴 (무료 플랜)','AI 오답노트 앱','공부 시간 기록 앱','공공 온라인 학습 방송'].forEach(n=>{const i=D.findIndex(y=>y.n===n);if(i>=0)D.splice(i,1)});
@@ -794,6 +804,21 @@ const WAY={
  데이터:{tools:['Google 스프레드시트','NotebookLM','Google Scholar'],steps:s=>[`공개된 통계나 연구 데이터를 찾아요. (공공기관 통계, 논문 부록 등)`,`${s}에서 배운 개념으로 무엇을 비교할지 질문을 한 문장으로 정해요.`,`스프레드시트로 그래프를 그리고, 추세와 예외를 찾아요.`,`데이터의 한계(빠진 정보, 기간)를 스스로 짚어요.`]},
  문헌:{tools:['RISS','NotebookLM','Perplexity'],steps:s=>[`RISS나 ScienceON에서 논문·보고서 2~3개를 찾아 핵심 주장을 정리해요.`,`서로 다른 주장을 비교하고, ${s} 개념으로 어느 쪽이 더 설득력 있는지 따져요.`,`필요하면 반 친구 대상 짧은 설문으로 실제 생각을 확인해요.`,`처음 질문이 어떻게 바뀌었는지 과정 중심으로 정리해요.`]}
 };
+const SRC={
+ 칼럼:{read:k=>`${Q(k,'과','와')} 관련된 신문 칼럼이나 사설 한 편을 골라 읽어요. (포털 뉴스에서 '${k} 칼럼'으로 검색)`,tools:['Perplexity','NotebookLM']},
+ 책:{read:k=>`${Q(k,'을','를')} 다룬 교양서 한 권(또는 한 장)을 학교·공공 도서관에서 찾아 읽어요.`,tools:['학교·공공 도서관','NotebookLM']},
+ 논문:{read:k=>`RISS나 ScienceON에서 '${k}' 관련 논문 하나를 골라 초록(요약)부터 읽어요.`,tools:['RISS','ScienceON','Google Scholar']},
+ 영상:{read:k=>`${Q(k,'을','를')} 다룬 강연이나 다큐 한 편을 보고 기억에 남는 장면을 메모해요.`,tools:['K-MOOC','EBS 다큐']}
+};
+const LVL={'1':'Ⅰ 가볍게 읽어 보기','2':'Ⅱ 질문 만들어 보기','3':'Ⅲ 깊이 탐구하기','4':'Ⅳ 다른 분야로 넓히기'};
+function stepsFor(f,s,w,src,lvl,k){
+  const r=SRC[src].read(k),base=WAY[w].steps(s);
+  if(lvl==='1')return [r,'핵심 내용을 3줄로 요약해요.','읽으면서 궁금해진 점을 질문 2개로 적어요.'];
+  if(lvl==='2')return [r,"'왜?', '어떻게?', '만약 ~라면?'으로 시작하는 질문을 5개 만들어요.",`그중 ${s} 수업 개념으로 답해볼 수 있는 질문 하나를 골라 고른 이유를 적어요.`];
+  if(lvl==='4')return [r,...base.slice(0,2),`같은 주제를 ${OTHER[f]} 관점에서 다룬 자료를 하나 더 찾아 비교해요.`,'두 관점을 합쳐 나만의 결론과 아직 남은 질문을 정리해요.'];
+  return [r,...base];
+}
+const toolsFor=(w,src)=>[...new Set([...SRC[src].tools,...WAY[w].tools])];
 const jo=(w,a,b)=>{const t=w.replace(/\([^)]*\)$/,'').trim();const c=t.charCodeAt(t.length-1);if(c>=0xAC00&&c<=0xD7A3)return w+((c-0xAC00)%28?a:b);return w+(/[lmnr]$/i.test(t)?a:b)};
 const Q=(w,a,b)=>`'${w}'${jo(w,a,b).slice(w.length)}`;
 const tfield=$('#tfield'),tsubj=$('#tsubj');
@@ -821,7 +846,7 @@ let SAMPLE=null;
 const CHIPS=['더 쉽게','설문으로 바꾸기','관심사 더 반영','다른 과목 관점으로'];
 function fixPrompt(t,req){
   const f=tfield.value,s=tsubj.value,w=$('#tway').value,it=$('#tint').value.trim();
-  const cur={주제:t.edit?t.edit.q:t.qText,탐구순서:t.edit?t.edit.steps:WAY[w].steps(s)};
+  const cur={주제:t.edit?t.edit.q:t.qText,탐구순서:t.edit?t.edit.steps:stepsFor(f,s,w,$('#tsrc').value,$('#tlvl').value,t.k)};
   return `너는 고등학생의 탐구 주제를 다듬어 주는 도우미야. 학생이 받은 추천 주제 중 일부가 마음에 들지 않아 고치고 싶어 해.
 규칙:
 - 학생이 말한 부분만 고치고, 나머지는 최대한 유지해.
@@ -878,38 +903,58 @@ function choose(list,skipHot){
   }
   return {picked,fallback};
 }
+function worksheet(i){
+  const t=shownNow[i],f=tfield.value,s=tsubj.value,w=$('#tway').value,src=$('#tsrc').value,lvl=$('#tlvl').value;
+  const q=t.edit?esc(t.edit.q):t.q,steps=t.edit?t.edit.steps.map(esc):stepsFor(f,s,w,src,lvl,t.k);
+  const blank=n=>'<div class="ln"></div>'.repeat(n);
+  return `<div class="sheet"><h4>탐구 활동지 · ${LVL[lvl]}</h4>
+  <p class="row"><b>이름</b> <span class="fill"></span> <b>과목</b> ${s}</p>
+  <p class="row"><b>탐구 질문</b> ${q}</p>
+  <p class="lab">출발 자료 (제목·출처·날짜)</p>${blank(1)}
+  <p class="lab">핵심 내용 3줄 요약</p>${blank(3)}
+  <p class="lab">내가 만든 질문</p>${blank(2)}
+  <p class="lab">탐구 계획</p><ol>${steps.map(x=>`<li>${x}</li>`).join('')}</ol>
+  <p class="lab">결과와 배운 점 (실패하고 고친 과정도 적기)</p>${blank(3)}
+  <p class="lab">다음에 더 알아보고 싶은 것</p>${blank(2)}
+  <p class="lab">AI 활용 기록</p><p class="small">사용한 AI: 고루 주제 추천 / 입력: ${f}, ${s}, ${src}에서 시작 / 활용 범위: 주제 아이디어 참고</p>
+  </div><div class="tbtns"><button type="button" class="copy wscopy" data-i="${i}">활동지 복사</button><button type="button" class="copy wsprint" data-i="${i}">인쇄</button></div><p class="fixmsg" id="wsmsg${i}"></p>`;
+}
 function fixUI(t,i){
   const chips=CHIPS.map(c=>`<button type="button" class="chipfix" data-i="${i}">${c}</button>`).join('');
   if(SAMPLE)return `<div class="fix"><div class="fixchips">${chips}</div><div class="fixrow"><input class="fixin" id="fixin${i}" placeholder="마음에 안 드는 부분 (예: 실험 말고 설문으로)" aria-label="고칠 부분"><button type="button" class="fixbtn" data-i="${i}">AI로 고치기</button></div><p class="fixmsg" id="fixmsg${i}" aria-live="polite"></p></div>`;
   return `<div class="fix"><div class="fixchips">${chips}</div><div class="fixrow"><input class="fixin" id="fixin${i}" placeholder="마음에 안 드는 부분 (예: 실험 말고 설문으로)" aria-label="고칠 부분"><button type="button" class="fixcopy" data-i="${i}">질문 복사</button></div><p class="fixmsg" id="fixmsg${i}" aria-live="polite">여기서는 AI를 바로 못 써요. 질문을 복사해서 쓰는 AI(ChatGPT, Claude, Gemini 등)에 붙여넣으면 고쳐줘요. <a href="https://claude.ai/new" id="fixc${i}">Claude 열기</a> · <a href="https://chatgpt.com/" id="fixg${i}">ChatGPT 열기</a></p></div>`;
 }
 function topics(count){
-  const f=tfield.value,s=tsubj.value,w=$('#tway').value,it=$('#tint').value.trim(),I=it?esc(it):null;
+  const f=tfield.value,s=tsubj.value,w=$('#tway').value,it=$('#tint').value.trim(),I=it?esc(it):null,src=$('#tsrc').value,lvl=$('#tlvl').value;
   const skip=$('#tskip').checked;
-  if(count||!shownNow.length||shownNow.ctx!==[f,s,w,it,skip].join('|')){
-    const r=choose(cands(f,s,I),skip);shownNow=r.picked;shownNow.ctx=[f,s,w,it,skip].join('|');shownNow.fallback=r.fallback;
+  if(count||!shownNow.length||shownNow.ctx!==[f,s,w,it,skip,src,lvl].join('|')){
+    const r=choose(cands(f,s,I),skip);shownNow=r.picked;shownNow.ctx=[f,s,w,it,skip,src,lvl].join('|');shownNow.fallback=r.fallback;
     if(count)shownNow.forEach(c=>bump(c.id,'shown'));
   }
   const way=WAY[w];
   $('#tai').textContent=shownNow.fallback?'이 조건의 주제는 이미 많은 사람이 받아서, 그중 가장 덜 받은 주제를 보여줘요.':(count?(skip?'다른 사람이 많이 받은 주제는 빼고 골랐어요.':'다른 키워드 조합으로 다시 골랐어요.'):'');
   $('#tout').innerHTML=shownNow.map((t,i)=>{const v=st(t.id),mine=chosen.has(t.id);return `<article class="tcard">
-    <div class="tmeta"><span class="kw">${t.k}</span><span>${s}</span><span>${t.tag}</span>${hot(t.id)?'<span class="hot">많이 받은 주제</span>':''}</div>
+    <div class="tmeta"><span class="kw">${t.k}</span><span>${s}</span><span>${t.tag}</span><span>${LVL[lvl].split(' ')[0]} · ${src}</span>${hot(t.id)?'<span class="hot">많이 받은 주제</span>':''}</div>
     <h3>${t.edit?esc(t.edit.q):t.q}</h3>${t.edit?`<p class="ext">AI가 고친 부분: ${esc(t.edit.note||t.edit.req)}</p>`:''}
     <div class="tcount"><span>추천된 횟수 <b>${v.shown||0}</b>번</span><span>이 주제를 고른 사람 <b>${v.used||0}</b>명</span></div>
-    <details class="more"><summary>탐구 순서와 도구 보기</summary><ol>${(t.edit?t.edit.steps.map(esc):way.steps(s)).map(x=>`<li>${x}</li>`).join('')}</ol>
-    <p class="ext">쓸 만한 도구: ${way.tools.join(', ')} · 더 넓히는 질문: 이 결과가 다른 지역이나 다른 나이대에서도 똑같을까?</p></details>
+    <details class="more"><summary>탐구 순서와 도구 보기</summary><ol>${(t.edit?t.edit.steps.map(esc):stepsFor(f,s,w,src,lvl,t.k)).map(x=>`<li>${x}</li>`).join('')}</ol>
+    <p class="ext">쓸 만한 도구: ${toolsFor(w,src).join(', ')} · 더 넓히는 질문: 이 결과가 다른 지역이나 다른 나이대에서도 똑같을까?</p></details>
     <details class="more"><summary>AI 활용 기록 보기</summary><p class="ailog" id="log${i}">[AI 활용 기록] 사용한 AI: (예: 고루 주제 추천)
-입력한 질문: ${f} / ${s} / ${w}${I?' / '+I:''}
+입력한 질문: ${f} / ${s} / ${w} / ${src}에서 시작 / ${LVL[lvl]}${I?' / '+I:''}
 ${t.edit?'추가 사용: 고루 AI 수정(Claude), 요청: '+esc(t.edit.req)+'\n':''}활용 범위: 주제 아이디어 참고. 탐구 설계·실험·결론은 직접 수행함.</p></details>
     ${fixUI(t,i)}
-    <div class="tbtns"><button class="pick" type="button" data-id="${t.id}" ${mine?'disabled':''}>${mine?'이 주제로 정했어요':'이 주제로 할래요'}</button><button class="copy" type="button" data-i="${i}">AI 활용 기록 복사</button></div>
+    <div class="tbtns"><button class="pick" type="button" data-id="${t.id}" ${mine?'disabled':''}>${mine?'이 주제로 정했어요':'이 주제로 할래요'}</button><button class="copy" type="button" data-i="${i}">AI 활용 기록 복사</button><button class="wsbtn" type="button" data-i="${i}">활동지 만들기</button></div>
+    <div class="ws" id="ws${i}" hidden></div>
   </article>`}).join('');
 }
 $('#tf').addEventListener('submit',e=>{e.preventDefault();seed++;topics(true);try{if(innerWidth<700)$('#tout').scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}});
 tfield.addEventListener('change',()=>{fillSubj();topics(false)});
-$('#tsubj').addEventListener('change',()=>topics(false));$('#tway').addEventListener('change',()=>topics(false));$('#tskip').addEventListener('change',()=>topics(false));
+$('#tsubj').addEventListener('change',()=>topics(false));$('#tway').addEventListener('change',()=>topics(false));$('#tskip').addEventListener('change',()=>topics(false));$('#tsrc').addEventListener('change',()=>topics(false));$('#tlvl').addEventListener('change',()=>topics(false));
 $('#tout').addEventListener('input',e=>{const f=e.target.closest('.fixin');if(f){const m=$('#fixmsg'+f.id.slice(5));if(m&&SAMPLE)m.textContent=''}});
 $('#tout').addEventListener('click',e=>{
+  const wb=e.target.closest('.wsbtn');if(wb){const i=+wb.dataset.i,box=$('#ws'+i);if(!box.hidden){box.hidden=true;wb.textContent='활동지 만들기';return}box.innerHTML=worksheet(i);box.hidden=false;wb.textContent='활동지 닫기';return}
+  const wc=e.target.closest('.wscopy');if(wc){const t=$('#ws'+wc.dataset.i).querySelector('.sheet').innerText;try{navigator.clipboard.writeText(t).then(()=>{wc.textContent='복사했어요'}).catch(()=>{wc.textContent='복사 실패'})}catch(_){wc.textContent='복사 실패'}return}
+  const wp=e.target.closest('.wsprint');if(wp){const sh=$('#ws'+wp.dataset.i).querySelector('.sheet');sh.classList.add('printing');document.body.classList.add('printing');let ok=true;try{window.print()}catch(_){ok=false}setTimeout(()=>{sh.classList.remove('printing');document.body.classList.remove('printing')},500);if(!ok||IN_CLAUDE())$('#wsmsg'+wp.dataset.i).textContent='Claude 안에서는 인쇄가 막혀 있어요. 복사하거나 GitHub 주소의 고루에서 인쇄해 주세요.';return}
   const ch=e.target.closest('.chipfix');if(ch){const i=+ch.dataset.i;const inp=$('#fixin'+i);inp.value=ch.textContent;$('#fixmsg'+i).textContent=SAMPLE?'':$('#fixmsg'+i).textContent;if(SAMPLE)fixTopic(i,ch.textContent);return}
   const fb=e.target.closest('.fixbtn');if(fb){const i=+fb.dataset.i;fixTopic(i,$('#fixin'+i).value.trim());return}
   const fc=e.target.closest('.fixcopy');if(fc){const i=+fc.dataset.i,req=$('#fixin'+i).value.trim();if(!req){$('#fixmsg'+i).textContent='고치고 싶은 부분을 먼저 적어 주세요.';return}
