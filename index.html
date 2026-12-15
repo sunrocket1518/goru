@@ -410,6 +410,20 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 .sbars{display:grid;gap:8px;margin-top:8px}.sbar{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px}
 .sbar i{display:block;height:8px;background:var(--teal);border-radius:4px;margin-top:4px}.sbar span:last-child{text-align:right;font-weight:700}
 .empty2{color:var(--mute);font-size:14px;margin:0}
+.exform{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end}.exform label{display:grid;gap:4px;margin:0}.exform input,.exform select{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%;min-width:0}.exform .go{padding:0 20px;min-height:44px}@media(max-width:600px){.exform{grid-template-columns:1fr 1fr}.exform .go{grid-column:1/-1}}
+.examban{display:none;position:sticky;top:64px;z-index:5;background:var(--teal);color:#fff;padding:10px 5vw;font-weight:700;font-size:15px;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.examban.on{display:flex}.examban a{color:#fff;text-decoration:underline}.examban button{background:transparent;border:1px solid #fff;color:#fff;border-radius:6px;min-height:32px;padding:2px 10px;cursor:pointer}
+.funhero{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:10px;margin-top:16px}
+.funhero .big{font-size:30px;font-weight:800;color:var(--teal)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.mcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px;align-content:start}
+.mcard h4{font-size:17px;line-height:1.4;margin:0}.mcard .tag{font-size:12px;font-weight:800;color:var(--teal)}.mcard .tag.new{color:#d9480f}
+.mcard a{font-size:14px;color:var(--teal);font-weight:700}
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}
+.idea{display:grid;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.idea b{font-size:16px}.idea small{color:var(--mute)}.idea span.c{font-size:12px;font-weight:800;color:var(--teal)}
+.idea:hover{border-color:var(--teal)}
+
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.g2{grid-template-columns:1fr}}
 .draft{background:var(--paper);border:1px solid var(--teal);border-radius:12px;padding:18px;margin-top:18px;display:grid;gap:10px}
 .dhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
@@ -516,6 +530,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
   <div class="tbtns" style="margin-top:16px"><button type="button" class="sbtn" id="tlcopy">전체 기록 텍스트로 복사</button></div>
 </div></section>
 
+
 <section class="band panel" id="tab-browse"><div class="wrap">
   <h2>분야별로 정리된 정보</h2>
   <div class="bar" id="cats"></div>
@@ -602,7 +617,7 @@ footer{padding:24px max(5vw,16px);font-size:13px;color:var(--mute)}
 {
 /* ---------- 탭 ---------- */
 const TABS=['recommend','topics','roadmap','interview','record','timeline','box','dday','browse','myinfo','how','submit'];
-const TABNAME={record:'세특 도우미',timeline:'내 활동 기록',roadmap:'진로 가이드',box:'내 보관함',dday:'D-day·마감',stats:'이용 통계',recommend:'도구 추천',topics:'주제 추천',interview:'면접 준비',csat:'수능 대비',browse:'정보 목록',myinfo:'내 학년·과목',how:'업데이트 구조',submit:'정보 등록'};
+const TABNAME={fun:'시험 끝나고',record:'세특 도우미',timeline:'내 활동 기록',roadmap:'진로 가이드',box:'내 보관함',dday:'D-day·마감',stats:'이용 통계',recommend:'도구 추천',topics:'주제 추천',interview:'면접 준비',csat:'수능 대비',browse:'정보 목록',myinfo:'내 학년·과목',how:'업데이트 구조',submit:'정보 등록'};
 function showTab(){const h=(location.hash||'').slice(1).split('?')[0];const id=TABS.includes(h)?h:'recommend';
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='tab-'+id));
   document.querySelectorAll('.tabs a,.drawer a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -1820,6 +1835,8 @@ window.addEventListener('goru-saved',()=>drawTimeline());
 window.addEventListener('hashchange',()=>{const h=(location.hash||'').slice(1).split('?')[0];if(h==='timeline')drawTimeline();if(h==='record'){fillPicks();drawDrafts()}});
 fillPicks();drawDrafts();drawTimeline();
 
+
+
 /* ---------- 최신 도구 데이터 불러오기 (검수 에이전트가 data.json을 갱신) ---------- */
 (async()=>{try{
   const r=await fetch('data.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();
@@ -1827,6 +1844,7 @@ fillPicks();drawDrafts();drawTimeline();
   const ok=j.tools.filter(x=>x&&typeof x.n==='string'&&typeof x.c==='number'&&Array.isArray(x.p)&&typeof x.cat==='number');
   if(!ok.length)return;
   for(const x of ok){const it={r:'전국',real:true,chk:x.chk!==false,...x,ck:ckOf(x.checked)};if(x.due)it.dl=dueLeft(x.due);it.url=safeUrl(it.url)||'';const i=D.findIndex(y=>y.real&&y.n===x.n);if(i>=0)D[i]=it;else D.push(it)}
+  if(j.fun&&Array.isArray(j.fun.movies)&&typeof FUN!=='undefined'){const mv=j.fun.movies.filter(x=>x&&typeof x.n==='string').slice(0,12);if(mv.length){FUN={updated:String(j.fun.updated||''),src:String(j.fun.src||''),movies:mv};window.dispatchEvent(new Event('goru-fun'))}}
   render();list();
 }catch(_){}})();
 
