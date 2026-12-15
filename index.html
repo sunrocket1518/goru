@@ -410,6 +410,19 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 .sbars{display:grid;gap:8px;margin-top:8px}.sbar{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px}
 .sbar i{display:block;height:8px;background:var(--teal);border-radius:4px;margin-top:4px}.sbar span:last-child{text-align:right;font-weight:700}
 .empty2{color:var(--mute);font-size:14px;margin:0}
+.imp{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-top:16px}
+.imp summary{cursor:pointer;padding:14px 16px;font-size:16px;list-style-position:inside}
+.impbody{display:grid;gap:12px;padding:0 16px 16px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;background:var(--tealbg);border-radius:8px;padding:10px 12px}.consent input{margin-top:3px;flex:none;width:18px;height:18px}
+.impsteps{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:700px){.impsteps{grid-template-columns:1fr}}
+.impcard{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:6px;align-content:start}.impcard p{margin:0}
+.imp textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
+.imp [disabled]{opacity:.5;cursor:not-allowed}
+.ptab{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.ptab td,.ptab th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:middle}
+.ptab input[type=date],.ptab input[type=text],.ptab select{width:100%;min-height:36px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;min-width:0}
+.ptab .dt{width:150px}.ptab .ck{width:28px}.ptab .kd{width:110px}.ptab tr.approx input[type=date]{border-color:#d9480f}
+@media(max-width:700px){.ptab thead{display:none}.ptab tr{display:grid;grid-template-columns:28px 1fr 1fr;gap:4px;padding:8px 0;border-bottom:1px solid var(--line)}.ptab td{border:0;padding:0}.ptab td.tt,.ptab td.mm{grid-column:2/-1}.ptab .dt,.ptab .kd{width:auto}}
+
 .exform{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end}.exform label{display:grid;gap:4px;margin:0}.exform input,.exform select{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%;min-width:0}.exform .go{padding:0 20px;min-height:44px}@media(max-width:600px){.exform{grid-template-columns:1fr 1fr}.exform .go{grid-column:1/-1}}
 .examban{display:none;position:sticky;top:64px;z-index:5;background:var(--teal);color:#fff;padding:10px 5vw;font-weight:700;font-size:15px;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .examban.on{display:flex}.examban a{color:#fff;text-decoration:underline}.examban button{background:transparent;border:1px solid #fff;color:#fff;border-radius:6px;min-height:32px;padding:2px 10px;cursor:pointer}
@@ -525,6 +538,20 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
   <h2>내 활동 기록</h2>
   <p class="lead2">고른 주제, 모은 자료, 끝낸 일정, 정리한 초안이 날짜순으로 쌓여요. 3년 동안 무엇을 했는지 생기부 정리와 면접 준비 때 한눈에 볼 수 있어요.</p>
   <form class="dform" id="tlf" style="grid-template-columns:1fr 2fr 2fr auto"><input type="date" id="tldate" aria-label="날짜" required><input id="tlwhat" maxlength="80" placeholder="한 일 (예: 효소 실험 발표)" aria-label="한 일" required><input id="tlmemo" maxlength="160" placeholder="메모 (선택)" aria-label="메모"><button class="go" type="submit" style="padding:0 20px">기록</button></form>
+  <details class="imp" id="imp">
+    <summary><b>기존 활동 가져오기</b> <span class="note">파일 · 붙여넣기 · 내 AI 기록</span></summary>
+    <div class="impbody">
+      <label class="consent"><input type="checkbox" id="impok"><span>가져온 내용은 <b>이 기기</b>(로그인하면 <b>내 Claude 계정</b>)에만 저장된다는 데 동의해요. 'AI로 정리하기'를 누를 때만 내가 연결한 AI로 보내져요.</span></label>
+      <div class="impsteps">
+        <div class="impcard"><b>1. 파일 올리기</b><p class="note">.txt .md .csv .docx (한글 문서·PDF는 내용을 복사해 아래에 붙여넣기)</p><input type="file" id="impfile" accept=".txt,.md,.csv,.tsv,.json,.docx" disabled></div>
+        <div class="impcard"><b>2. 내 AI 기록에서 가져오기</b><p class="note">ChatGPT·Claude·Gemini 같은 내 AI에 이 질문을 붙여넣고, 받은 답을 아래 칸에 붙여넣으세요.</p><button type="button" class="sbtn" id="impprompt" disabled>AI에게 보낼 질문 복사</button></div>
+      </div>
+      <label class="note" style="display:grid;gap:6px">붙여넣기 (생기부 내용, 메모, AI 답 등)<textarea id="imptext" rows="6" placeholder="예:&#10;2025학년도 1학기&#10;4/12 물리 수행평가 - 자유낙하 실험 보고서&#10;2025-09-03 | 동아리 | 아밀레이스 온도 실험 | 37도에서 가장 빠름" disabled></textarea></label>
+      <div class="tbtns"><button type="button" class="go" id="impparse" disabled style="padding:0 18px">정리해서 미리 보기</button><button type="button" class="sbtn" id="impai" hidden disabled>AI로 정리하기</button></div>
+      <p class="note" id="impmsg" aria-live="polite"></p>
+      <div id="impprev"></div>
+    </div>
+  </details>
   <div class="bxjump" id="tlfilter" role="group" aria-label="종류 거르기"></div>
   <div id="tlout"></div>
   <div class="tbtns" style="margin-top:16px"><button type="button" class="sbtn" id="tlcopy">전체 기록 텍스트로 복사</button></div>
@@ -1810,7 +1837,7 @@ function tlItems(){
   SAVED.forEach(x=>a.push({k:'link',d:x.d||'',t:x.t,m:x.m||''}));
   DDAY.filter(x=>x.done).forEach(x=>a.push({k:'dday',d:x.done,t:x.n,m:'마감 '+x.date}));
   DRAFTS.forEach(x=>a.push({k:'draft',d:x.d,t:x.topic||'활동 요약',m:x.sub||''}));
-  MYLOG.forEach(x=>a.push({k:'me',d:x.d,t:x.t,m:x.m||'',id:x.id}));
+  MYLOG.forEach(x=>a.push({k:'me',d:x.d,t:x.t,m:x.m||'',id:x.id,c:x.c}));
   return a.sort((p,q)=>p.d<q.d?1:p.d>q.d?-1:0);
 }
 function drawTimeline(){
@@ -1821,14 +1848,14 @@ function drawTimeline(){
   if(!list.length){out.innerHTML='<p class="empty2" style="margin-top:16px">아직 기록이 없어요. 주제를 고르거나, 자료를 모으거나, 위에서 직접 기록해 보세요.</p>';return}
   let html='',cur='';
   for(const x of list){const s=semOf(x.d);if(s!==cur){if(cur)html+='</div>';html+=`<h3 class="tlsem">${s}</h3><div class="tl">`;cur=s}
-    html+=`<div class="tli k-${x.k}"><span><span class="k">${TLKIND[x.k]}</span><br><small>${esc(x.d||'')}</small></span><span>${esc(x.t)}${x.m?`<br><small>${esc(x.m)}</small>`:''}</span>${x.id?`<button type="button" class="rm tldel" data-id="${esc(x.id)}">삭제</button>`:'<span></span>'}</div>`}
+    html+=`<div class="tli k-${x.k}"><span><span class="k">${x.c?esc(x.c):TLKIND[x.k]}</span><br><small>${esc(x.d||'')}</small></span><span>${esc(x.t)}${x.m?`<br><small>${esc(x.m)}</small>`:''}</span>${x.id?`<button type="button" class="rm tldel" data-id="${esc(x.id)}">삭제</button>`:'<span></span>'}</div>`}
   out.innerHTML=html+'</div>';
 }
 $('#tlfilter').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;TLK=b.dataset.k;drawTimeline()});
 $('#tlout').addEventListener('click',e=>{const b=e.target.closest('.tldel');if(!b)return;MYLOG=MYLOG.filter(x=>x.id!==b.dataset.id);saveList('goru-log-v1','log',MYLOG);drawTimeline()});
 $('#tldate').value=todayS();
-$('#tlf').addEventListener('submit',e=>{e.preventDefault();const d=$('#tldate').value,t=$('#tlwhat').value.trim();if(!t||!/^\d{4}-\d{2}-\d{2}$/.test(d))return;MYLOG=[{id:'l'+Date.now().toString(36),d,t:t.slice(0,80),m:$('#tlmemo').value.trim().slice(0,160)},...MYLOG].slice(0,300);saveList('goru-log-v1','log',MYLOG);$('#tlwhat').value='';$('#tlmemo').value='';drawTimeline()});
-$('#tlcopy').addEventListener('click',e=>{const all=tlItems();let t='[고루 · 내 활동 기록]\n',cur='';for(const x of [...all].reverse()){const s=semOf(x.d);if(s!==cur){t+=`\n■ ${s}\n`;cur=s}t+=`- ${x.d} [${TLKIND[x.k]}] ${x.t}${x.m?' ('+x.m+')':''}\n`}
+$('#tlf').addEventListener('submit',e=>{e.preventDefault();const d=$('#tldate').value,t=$('#tlwhat').value.trim();if(!t||!/^\d{4}-\d{2}-\d{2}$/.test(d))return;MYLOG=[{id:'l'+Date.now().toString(36),d,t:t.slice(0,80),m:$('#tlmemo').value.trim().slice(0,160),c:kindOf(t)},...MYLOG].slice(0,300);saveList('goru-log-v1','log',MYLOG);$('#tlwhat').value='';$('#tlmemo').value='';drawTimeline()});
+$('#tlcopy').addEventListener('click',e=>{const all=tlItems();let t='[고루 · 내 활동 기록]\n',cur='';for(const x of [...all].reverse()){const s=semOf(x.d);if(s!==cur){t+=`\n■ ${s}\n`;cur=s}t+=`- ${x.d} [${x.c||TLKIND[x.k]}] ${x.t}${x.m?' ('+x.m+')':''}\n`}
   try{navigator.clipboard.writeText(t).then(()=>{e.target.textContent='복사했어요'}).catch(()=>{e.target.textContent='복사 실패'})}catch(_){}});
 syncList('goru-log-v1','log',()=>MYLOG,v=>{MYLOG=v.filter(x=>x&&x.id&&x.t&&x.d)},drawTimeline);
 window.addEventListener('goru-saved',()=>drawTimeline());
@@ -1836,6 +1863,97 @@ window.addEventListener('hashchange',()=>{const h=(location.hash||'').slice(1).s
 fillPicks();drawDrafts();drawTimeline();
 
 
+
+/* ---------- 기존 활동 가져오기 ---------- */
+const ACTK=['수행평가','탐구','동아리','발표','대회','봉사','독서','기타'];
+const kindOf=t=>/수행|평가/.test(t)?'수행평가':/대회|경진|올림피아드|공모|경시/.test(t)?'대회':/동아리/.test(t)?'동아리':/봉사/.test(t)?'봉사':/탐구|실험|보고서|연구/.test(t)?'탐구':/독서|읽[고은었]|책/.test(t)?'독서':/발표|토론|프레젠/.test(t)?'발표':'기타';
+const pad2=n=>String(n).padStart(2,'0');
+const okDate=(y,m,d)=>{const t=new Date(y,m-1,d);return t.getFullYear()===y&&t.getMonth()===m-1&&t.getDate()===d};
+function parseActs(text,csv){
+  const out=[];let Y=null,sem=null;const lines=String(text||'').replace(/\r/g,'').split('\n');
+  let cols=null;
+  for(let raw of lines){
+    const line=raw.trim().replace(/^[-•·*◦▪>]+\s*/,'');
+    if(!line)continue;
+    if(csv){const cells=line.split(csv==='tsv'?'\t':/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(c=>c.replace(/^"|"$/g,'').trim());
+      if(!cols&&cells.some(c=>/날짜|일자|date/i.test(c))){cols={d:cells.findIndex(c=>/날짜|일자|date/i.test(c)),t:cells.findIndex(c=>/활동|내용|제목|이름|title/i.test(c)),c:cells.findIndex(c=>/종류|구분|분류|kind/i.test(c)),m:cells.findIndex(c=>/메모|비고|설명|memo|note/i.test(c))};continue}
+      if(cols){const t=cells[cols.t>=0?cols.t:1]||'';if(t)out.push(mk(cells[cols.d]||'',t,cols.c>=0?cells[cols.c]:'',cols.m>=0?cells[cols.m]:''));continue}}
+    const hy=/(20\d\d)\s*(학년도|년도?)(?!\s*\d{1,2}\s*월)/.exec(line),hs=/([12])\s*학기/.exec(line);
+    if(hy)Y=+hy[1];if(hs)sem=+hs[1];
+    if((hy||hs)&&line.replace(/(20\d\d)\s*(학년도|년도?)|[12]\s*학기|[\s:·\-()]/g,'').length<3)continue;
+    if(line.includes('|')){const p=line.split('|').map(x=>x.trim());if(p.length>=3){out.push(mk(p[0],p[2],p[1],p[3]||''));continue}}
+    out.push(mk('',line,'',''));
+  }
+  return out.filter(x=>x.t.length>=3).slice(0,150);
+  function mk(ds,t,c,m){
+    let d='',approx=false,src=(ds+' '+t);let r;
+    if((r=/(20\d\d)\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})\s*일?/.exec(src))&&okDate(+r[1],+r[2],+r[3])){d=`${r[1]}-${pad2(r[2])}-${pad2(r[3])}`}
+    else if((r=/(?:^|[^\d])(\d{1,2})\s*[./월]\s*(\d{1,2})\s*일?(?!\d)/.exec(src))){const mo=+r[1],da=+r[2];let y=Y?(mo>=3?Y:Y+1):null;
+      if(!y){const now=new Date();y=now.getFullYear();if(new Date(y,mo-1,da)>now)y--}if(okDate(y,mo,da))d=`${y}-${pad2(mo)}-${pad2(da)}`}
+    if(!d&&Y){d=sem===2?`${Y}-10-01`:`${Y}-04-01`;approx=true}
+    if(r&&d&&!approx){const k=r[0].replace(/^[^\d]/,'');t=t.replace(k,' ')}
+    t=t.replace(/^[\s|:·\-–—,]+|[\s|:·\-–—,]+$/g,'').replace(/\s{2,}/g,' ').slice(0,80);
+    c=ACTK.includes((c||'').trim())?c.trim():kindOf(t+' '+(c||''));
+    return {d,approx,t,c,m:String(m||'').trim().slice(0,160),on:true};
+  }
+}
+let IMP=[];
+function drawImp(){
+  const box=$('#impprev');if(!IMP.length){box.innerHTML='';return}
+  const n=IMP.filter(x=>x.on).length,noDate=IMP.filter(x=>x.on&&!x.d).length;
+  box.innerHTML=`<p class="note" style="margin:8px 0 0">날짜·종류·내용을 고친 뒤 추가하세요.${IMP.some(x=>x.approx)?' <b style="color:#d9480f">테두리가 주황색인 날짜</b>는 학기만 보고 어림한 날짜예요.':''}</p>
+  <table class="ptab"><thead><tr><th class="ck"></th><th class="dt">날짜</th><th class="kd">종류</th><th>활동</th><th>메모</th></tr></thead><tbody>${IMP.map((x,i)=>`<tr class="${x.approx?'approx':''}" data-i="${i}"><td class="ck"><input type="checkbox" class="ion" ${x.on?'checked':''} aria-label="추가"></td><td class="dt"><input type="date" class="idt" value="${esc(x.d)}" aria-label="날짜"></td><td class="kd"><select class="ikd" aria-label="종류">${ACTK.map(k=>`<option${k===x.c?' selected':''}>${k}</option>`).join('')}</select></td><td class="tt"><input type="text" class="itt" value="${esc(x.t)}" maxlength="80" aria-label="활동"></td><td class="mm"><input type="text" class="imm" value="${esc(x.m)}" maxlength="160" aria-label="메모"></td></tr>`).join('')}</tbody></table>
+  <div class="tbtns" style="margin-top:10px"><button type="button" class="go" id="impadd" style="padding:0 18px">선택한 ${n}개 기록에 추가</button><button type="button" class="rm" id="impclear">취소</button></div>
+  ${noDate?`<p class="note" style="color:#d9480f">날짜가 없는 ${noDate}개는 날짜를 넣어야 추가돼요.</p>`:''}`;
+}
+$('#impprev').addEventListener('change',e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const x=IMP[+tr.dataset.i];
+  if(e.target.classList.contains('ion'))x.on=e.target.checked;if(e.target.classList.contains('idt')){x.d=e.target.value;x.approx=false}if(e.target.classList.contains('ikd'))x.c=e.target.value;
+  if(e.target.classList.contains('itt'))x.t=e.target.value.trim();if(e.target.classList.contains('imm'))x.m=e.target.value.trim();drawImp()});
+$('#impprev').addEventListener('click',e=>{
+  if(e.target.id==='impclear'){IMP=[];drawImp();$('#impmsg').textContent='';return}
+  if(e.target.id!=='impadd')return;
+  const pick=IMP.filter(x=>x.on&&x.t&&/^\d{4}-\d{2}-\d{2}$/.test(x.d));let added=0,dup=0;
+  for(const x of pick){if(MYLOG.some(y=>y.d===x.d&&y.t===x.t)){dup++;continue}MYLOG.push({id:'l'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),d:x.d,t:x.t.slice(0,80),m:x.m.slice(0,160),c:x.c});added++}
+  MYLOG.sort((a,b)=>a.d<b.d?1:-1);MYLOG=MYLOG.slice(0,500);saveList('goru-log-v1','log',MYLOG);
+  IMP=IMP.filter(x=>!(x.on&&x.t&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)));drawImp();drawTimeline();
+  $('#impmsg').textContent=`${added}개를 추가했어요.${dup?' 이미 있는 '+dup+'개는 건너뛰었어요.':''}${IMP.length?' 남은 항목은 날짜를 넣고 다시 추가하세요.':''}`});
+function setImpEnabled(on){['impfile','impprompt','imptext','impparse','impai'].forEach(id=>{const el=$('#'+id);if(el)el.disabled=!on})}
+$('#impok').addEventListener('change',e=>setImpEnabled(e.target.checked));
+const IMPPROMPT='너와 지금까지 나눈 대화와 네가 기억하는 내용을 바탕으로, 내가 학교에서 한 활동(수행평가, 탐구·실험, 동아리, 발표, 대회, 봉사, 독서)을 정리해 줘.\n- 확실하지 않은 건 빼고, 날짜를 모르면 비워 둬. 지어내지 마.\n- 한 줄에 하나씩, 아래 형식으로만 답해 줘.\nYYYY-MM-DD | 종류 | 활동 이름 | 한 줄 메모';
+$('#impprompt').addEventListener('click',e=>{try{navigator.clipboard.writeText(IMPPROMPT).then(()=>{e.target.textContent='복사했어요. 내 AI에 붙여넣으세요'}).catch(()=>{$('#imptext').value=IMPPROMPT;$('#impmsg').textContent='복사가 안 돼서 아래 칸에 질문을 넣어 뒀어요. 직접 복사해 주세요.'})}catch(_){}});
+async function readDocx(buf){
+  const u=new Uint8Array(buf),dv=new DataView(buf);let e=-1;for(let i=u.length-22;i>=Math.max(0,u.length-66000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw new Error('docx 파일을 읽지 못했어요');
+  let p=dv.getUint32(e+16,true);const n=dv.getUint16(e+10,true);const td=new TextDecoder();
+  for(let k=0;k<n;k++){const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=td.decode(u.subarray(p+46,p+46+nl));
+    if(name==='word/document.xml'){const start=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),data=u.subarray(start,start+csz);
+      let xml;if(meth===0)xml=td.decode(data);else{if(typeof DecompressionStream==='undefined')throw new Error('이 브라우저는 docx를 못 읽어요');const s=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));xml=await new Response(s).text()}
+      return xml.replace(/<w:tab\/>/g,' ').replace(/<\/w:p>/g,'\n').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&')}
+    p+=46+nl+xl+cl}
+  throw new Error('docx 안에서 본문을 찾지 못했어요');
+}
+$('#impfile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(f.size>5e6){$('#impmsg').textContent='5MB보다 작은 파일만 올릴 수 있어요.';return}
+  try{const ext=(f.name.split('.').pop()||'').toLowerCase();let text;
+    if(ext==='docx')text=await readDocx(await f.arrayBuffer());else text=await f.text();
+    if(ext==='json'){try{const j=JSON.parse(text);const arr=Array.isArray(j)?j:(j.items||[]);IMP=arr.filter(x=>x&&(x.t||x.title)).map(x=>({d:/^\d{4}-\d{2}-\d{2}$/.test(x.d||x.date||'')?(x.d||x.date):'',approx:false,t:String(x.t||x.title).slice(0,80),c:ACTK.includes(x.c)?x.c:kindOf(String(x.t||x.title)),m:String(x.m||x.memo||'').slice(0,160),on:true}));drawImp();$('#impmsg').textContent=f.name+'에서 '+IMP.length+'개를 찾았어요.';return}catch(_){}}
+    $('#imptext').value=text.slice(0,20000);IMP=parseActs(text,ext==='csv'?'csv':ext==='tsv'?'tsv':null);drawImp();
+    $('#impmsg').textContent=IMP.length?`${f.name}에서 ${IMP.length}개를 찾았어요. 아래에서 확인하세요.`:'활동으로 보이는 줄을 찾지 못했어요. 내용을 손보고 "정리해서 미리 보기"를 눌러 보세요.'}
+  catch(err){$('#impmsg').textContent=(err&&err.message)||'파일을 읽지 못했어요.'}
+  e.target.value=''});
+$('#impparse').addEventListener('click',()=>{const v=$('#imptext').value,f1=v.split('\n')[0]||'';IMP=parseActs(v,/(날짜|일자|date)/i.test(f1)?(f1.includes('\t')?'tsv':f1.includes(',')?'csv':null):null);drawImp();$('#impmsg').textContent=IMP.length?`${IMP.length}개를 찾았어요.`:'활동으로 보이는 줄을 찾지 못했어요.'});
+function aiReady(){return typeof AI!=='undefined'&&AI.mode!=='basic'}
+$('#impai').addEventListener('click',async e=>{const t=$('#imptext').value.trim();if(!t){$('#impmsg').textContent='먼저 내용을 붙여넣거나 파일을 올려 주세요.';return}
+  const b=e.target;b.disabled=true;b.textContent='AI가 정리하는 중…';
+  const sys='너는 학생의 활동 기록 정리 도우미야. 입력에서 학교 활동만 뽑아 JSON 배열로만 답해. 형식: [{"d":"YYYY-MM-DD 또는 빈 문자열","c":"수행평가|탐구|동아리|발표|대회|봉사|독서|기타","t":"활동 이름 40자 이내","m":"한 줄 메모"}]. 입력에 없는 날짜·내용·결과는 절대 지어내지 마. 날짜가 없으면 빈 문자열. 설명 없이 JSON만.';
+  try{const out=await callLLM(sys,[{role:'user',content:t.slice(0,12000)}],()=>{});const m=/\[[\s\S]*\]/.exec(out||'');const arr=m?JSON.parse(m[0]):[];
+    IMP=arr.filter(x=>x&&x.t).slice(0,150).map(x=>({d:/^\d{4}-\d{2}-\d{2}$/.test(x.d||'')?x.d:'',approx:false,t:String(x.t).slice(0,80),c:ACTK.includes(x.c)?x.c:kindOf(String(x.t)),m:String(x.m||'').slice(0,160),on:true}));
+    drawImp();$('#impmsg').textContent=IMP.length?`AI가 ${IMP.length}개로 정리했어요. 원래 내용과 맞는지 꼭 확인하세요.`:'AI가 활동을 찾지 못했어요.'}
+  catch(err){$('#impmsg').textContent='AI 연결에 실패했어요: '+(err&&err.message||'오류')}
+  b.disabled=!$('#impok').checked;b.textContent='AI로 정리하기'});
+$('#impai').hidden=!aiReady();
+if(!aiReady())$('#impmsg').textContent='';
+document.getElementById('imp').addEventListener('toggle',()=>{$('#impai').hidden=!aiReady()});
 
 /* ---------- 최신 도구 데이터 불러오기 (검수 에이전트가 data.json을 갱신) ---------- */
 (async()=>{try{
