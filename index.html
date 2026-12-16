@@ -42,9 +42,15 @@ details.more summary::-webkit-details-marker{display:none}details.more[open] sum
 .burger{flex:none;width:44px;height:44px;border:0;background:transparent;border-radius:8px;cursor:pointer;display:grid;place-content:center;gap:5px;margin-left:4px}
 .burger span{display:block;width:22px;height:2px;background:var(--bg);border-radius:2px}
 .burger:hover{background:color-mix(in srgb,var(--bg) 15%,transparent)}
-.drawer{display:flex;flex-direction:column;position:fixed;right:max(5vw,16px);top:60px;width:260px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:2px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:20}
+.drawer{display:flex;flex-direction:column;position:fixed;right:max(5vw,16px);top:60px;width:260px;max-height:calc(100vh - 80px);background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:20;overflow:hidden}
+.drawer .dlist{display:grid;gap:1px;overflow-y:auto;overscroll-behavior:contain;min-height:0;flex:1 1 auto;padding-bottom:4px}
+.drawer .dlist.more{-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.drawer .dacct{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);margin-top:4px;padding:8px 6px 2px;font-size:13px;color:var(--mute)}
+.drawer .dacct span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drawer .dacct button{flex:none;min-height:34px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.drawer .dacct button.in{background:var(--teal);border-color:var(--teal);color:#fff}
 .drawer[hidden]{display:none!important}.drawer .dh{margin:4px 10px;font-size:12px;color:var(--mute)}
-.drawer a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
+.drawer a{color:var(--ink);text-decoration:none;padding:9px 12px;border-radius:8px;font-size:15px}
 .drawer a:hover,.drawer a[aria-current=page]{background:var(--tealbg);color:var(--teal);font-weight:700}
 .drawer hr{border:0;border-top:1px solid var(--line);margin:6px 0;width:100%}
 .curtab{display:none;color:var(--bg);font-weight:700;font-size:15px;margin-left:auto}
@@ -62,9 +68,10 @@ details.more summary::-webkit-details-marker{display:none}details.more[open] sum
 </div>
 <nav class="drawer" id="drawer" aria-label="전체 메뉴" hidden>
   <p class="dh">메뉴</p>
-  <a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로별 시작 가이드</a><a href="#interview">면접 준비</a><a href="#record">세특 초안 도우미</a><a href="#csat">수능 대비</a>
-  <hr><a href="#box">내 보관함</a><a href="#timeline">내 활동 기록</a><a href="#dday">D-day·마감 알림</a><a href="#browse">정보 목록</a><a href="#myinfo">내 학년·과목 설정</a><a href="#how">업데이트 구조·신고</a><a href="#pricing">요금제·내 데이터</a><a href="#submit">정보 등록</a>
-<hr><a href="#" id="installApp">홈 화면에 추가 (앱처럼 쓰기)</a></nav></header>
+  <div class="dlist" id="dlist"><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로별 시작 가이드</a><a href="#interview">면접 준비</a><a href="#record">세특 초안 도우미</a><a href="#csat">수능 대비</a>
+  <hr><a href="#box">내 보관함</a><a href="#timeline">내 활동 기록</a><a href="#dday">D-day·마감 알림</a><a href="#browse">정보 목록</a><a href="#myinfo">내 학년·과목 설정</a><a href="#how">업데이트 구조·신고</a><a href="#pricing">요금제·내 데이터</a><a href="#submit">정보 등록</a><hr><a href="#" id="installApp">홈 화면에 추가 (앱처럼 쓰기)</a></div>
+  <div class="dacct" id="dacct"></div>
+</nav></header>
 
 <style>
 .hero h1{font-size:clamp(32px,4.6vw,50px);max-width:20ch}
@@ -135,6 +142,9 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 #aimodel{min-width:200px}
 .who{display:flex;align-items:center;gap:8px;margin-left:8px;font-size:13px;position:relative;flex:none}
 .who .me{opacity:.85;white-space:nowrap}
+.lockmsg{background:var(--tealbg);color:var(--ink);border-radius:8px;padding:10px 12px}
+.who .logout{min-height:32px;padding:2px 10px;border-radius:6px;border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);background:transparent;color:var(--bg);cursor:pointer;white-space:nowrap;font-size:12px}
+@media(max-width:560px){.who .me{display:none}}
 .who .login{min-height:36px;padding:4px 12px;border-radius:6px;border:1px solid color-mix(in srgb,var(--bg) 40%,transparent);background:transparent;color:var(--bg);cursor:pointer;white-space:nowrap}
 #loginnote{position:absolute;right:0;top:44px;width:260px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;z-index:9}
 @media(max-width:700px){.chat{grid-template-columns:minmax(0,1fr)}.cside{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;flex-wrap:nowrap;overflow-x:auto;align-items:center}.clist{flex-direction:row;max-height:none;overflow:visible}.copen{max-width:140px}.cnew{flex:none;padding:0 12px}.cstore{display:none}.who .me{display:none}}
@@ -348,6 +358,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
       <p class="wide note" id="wsplan" style="margin:0"></p>
       <div class="wide tbtns" style="margin:0"><button class="go" type="submit" style="padding:0 20px">문제지 만들기</button><button type="button" class="sbtn" id="wsstop" hidden>그만 만들기</button><button type="button" class="sbtn" id="wsbankbtn">내 기출함 (<span id="wsbankn">0</span>)</button><button type="button" class="sbtn" id="wshistbtn">시험 기록</button></div>
     </form>
+    <p class="note lockmsg" id="wslock" hidden>🔒 로그아웃 상태예요. 고루 문제은행과 AI 문제지는 로그인하면 무료로 쓸 수 있어요. (내 기출함 문제지는 로그인 없이 돼요)</p>
     <p class="note" id="wsmsg" aria-live="polite"></p>
     <div id="wshist" hidden></div>
     <div id="wsbank" hidden>
@@ -668,7 +679,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 
 <section class="band panel" id="tab-pricing"><div class="wrap">
   <h2>요금제</h2>
-  <p class="lead2">지금 고루에 있는 기능은 모두 무료예요. AI가 직접 만들어 주는 기능은 '고루 플러스'로 준비하고 있어요.</p>
+  <p class="lead2">지금 고루에 있는 기능은 모두 무료예요. AI가 직접 만들어 주는 기능은 '고루 플러스'로 준비하고 있어요. 고루 문제은행과 플러스 기능은 <b>로그인해야</b> 쓸 수 있어요.</p>
   <div class="plans">
     <article class="plan"><h3>무료</h3><div class="price">0원</div>
       <ul><li><a href="#recommend">예산·목적별 도구 조합 추천</a></li><li><a href="#topics">탐구 주제 추천</a>과 <a href="#roadmap">진로별 로드맵</a></li><li><a href="#interview">면접 예상 질문</a>과 답변 뼈대</li><li><a href="#record">세특 초안 도우미</a> (학생부 문체로 정리)</li><li><a href="#box">내 보관함</a>, <a href="#timeline">활동 기록</a>, <a href="#dday">D-day·마감 알림</a></li><li>실제 대회·진로 프로그램 정보 (주 2회 확인)</li><li>채팅 도우미(베타), 친구에게 공유, 앱처럼 설치</li><li>내 AI 계정을 연결하면 AI 기능도 내 계정으로 사용</li></ul>
@@ -787,7 +798,10 @@ function showTab(){const h=(location.hash||'').slice(1).split('?')[0];const id=T
   const ct=document.getElementById('curtab');if(ct)ct.textContent=TABNAME[id];const dr=document.getElementById('drawer');if(dr){dr.hidden=true;document.getElementById('burger').setAttribute('aria-expanded','false')}
   try{window.scrollTo(0,0);setTimeout(()=>window.scrollTo(0,0),0)}catch(_){}}
 window.addEventListener('hashchange',showTab);showTab();
-function placeDrawer(){const d=document.getElementById('drawer'),r=document.getElementById('burger').getBoundingClientRect(),w=Math.min(260,innerWidth-16);let left=r.right-w;if(left<8)left=8;if(left+w>innerWidth-8)left=innerWidth-8-w;d.style.position='fixed';d.style.width=w+'px';d.style.left=left+'px';d.style.right='auto';d.style.top=(r.bottom+6)+'px'}
+function placeDrawer(){const d=document.getElementById('drawer'),r=document.getElementById('burger').getBoundingClientRect(),w=Math.min(260,innerWidth-16);let left=r.right-w;if(left<8)left=8;if(left+w>innerWidth-8)left=innerWidth-8-w;d.style.position='fixed';d.style.width=w+'px';d.style.left=left+'px';d.style.right='auto';d.style.top=(r.bottom+6)+'px';d.style.maxHeight=Math.max(240,innerHeight-(r.bottom+6)-12)+'px';dMore()}
+function closeDrawer(){const d=document.getElementById('drawer');d.hidden=true;document.getElementById('burger').setAttribute('aria-expanded','false')}
+function dMore(){const l=document.getElementById('dlist');if(l)l.classList.toggle('more',l.scrollTop+l.clientHeight<l.scrollHeight-4)}
+document.getElementById('dlist').addEventListener('scroll',dMore,{passive:true});
 document.getElementById('burger').addEventListener('click',e=>{const d=document.getElementById('drawer');d.hidden=!d.hidden;if(!d.hidden)placeDrawer();e.currentTarget.setAttribute('aria-expanded',!d.hidden)});
 window.addEventListener('resize',()=>{const d=document.getElementById('drawer');if(!d.hidden)placeDrawer()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const d=document.getElementById('drawer');if(!d.hidden){d.hidden=true;document.getElementById('burger').setAttribute('aria-expanded','false');document.getElementById('burger').focus()}}});
@@ -1301,13 +1315,25 @@ $('#aisave').addEventListener('click',()=>{
   saveAI();$('#aipanel').hidden=true;});
 $('#aioff').addEventListener('click',()=>{AI={mode:'basic'};try{localStorage.removeItem(AIKEY)}catch(_){}saveAI();aiSel='basic';$('#aikey').value='';drawAI();$('#aimsg').textContent='연결을 끊고 키를 지웠어요. 기본 챗봇으로 답해요.'});
 
-/* 로그인: Claude 안에서는 Claude 계정으로 자동 로그인, 대화는 내 계정에만 저장 */
-(async()=>{try{
-  if(!window.claude||!claude.use){return}
+/* 로그인: Claude 안에서는 Claude 계정으로 로그인, 로그아웃하면 이 기기에만 저장하고 문제은행·AI 기능은 잠겨요 */
+const AUTH={can:IN_CLAUDE(),on:false,name:''},LOKEY='goru-loggedout';
+const LNOTE_C='로그인하면 고루 문제은행과 AI 문제지를 쓸 수 있고, 대화·보관함이 내 Claude 계정에 저장돼서 다른 기기에서도 이어져요.';
+const LNOTE_G='이 주소(GitHub)의 로그인은 준비 중이에요. 지금은 대화와 보관함이 이 기기에만 저장돼요. Claude 안에서 고루를 열면 Claude 계정으로 로그인할 수 있어요.';
+function drawWho(){const w=$('#who'),da=$('#dacct');w.innerHTML='';da.innerHTML='';
+  const sp=document.createElement('span');
+  if(AUTH.on){const me=document.createElement('span');me.className='me';me.textContent=(AUTH.name||'내 계정')+' · 로그인됨';const b=document.createElement('button');b.type='button';b.className='logout';b.textContent='로그아웃';w.append(me,b);
+    sp.textContent=(AUTH.name||'내 계정')+' 로그인됨';const b2=document.createElement('button');b2.type='button';b2.className='logout';b2.textContent='로그아웃';da.append(sp,b2)}
+  else{const b=document.createElement('button');b.type='button';b.className='login';b.textContent='로그인';const n=document.createElement('div');n.id='loginnote';n.hidden=true;n.textContent=AUTH.can?LNOTE_C:LNOTE_G;w.append(b,n);
+    sp.textContent='로그인 안 됨';const b2=document.createElement('button');b2.type='button';b2.className='login in';b2.textContent='로그인';da.append(sp,b2)}
+  window.dispatchEvent(new Event('goru-auth'))}
+function doLogout(){try{localStorage.setItem(LOKEY,'1')}catch(_){}AUTH.on=false;AUTH.name='';UID=null;UDB=null;
+  $('#cstore').textContent='대화는 이 기기에 저장돼요.';drawWho()}
+async function doLogin(){try{
+  if(!AUTH.can)return;
   const u=await claude.use('user');if(!u)return;
   const id=await u.id();if(!id)return;
   let name='';try{const ps=await u.profiles([id]);name=(ps&&ps[id]&&ps[id].name)||''}catch(_){}
-  $('#who').innerHTML='';const w=document.createElement('span');w.className='me';w.textContent=(name||'내 계정')+' · 로그인됨';$('#who').appendChild(w);
+  AUTH.on=true;AUTH.name=name;drawWho();
   $('#cstore').textContent='대화는 내 Claude 계정에 저장돼서 다른 기기에서도 이어져요. 나만 볼 수 있어요.';
   const d=await claude.use('db');if(!d)return;
   UID=id;UDB=d;
@@ -1318,8 +1344,14 @@ $('#aioff').addEventListener('click',()=>{AI={mode:'basic'};try{localStorage.rem
   try{const pf=await d.doc(`data/users/${id}/lists/profile/main`).get();if(pf.exists){PROFILE={...PROFILE,...pf.data()};drawProfile();$('#tgrade').value=PROFILE.grade;topics(false)}else if((PROFILE.subjects||[]).length)saveProfile()}catch(_){}
   try{const sv=await d.doc(`data/users/${id}/lists/csat/main`).get();if(sv.exists&&Array.isArray(sv.data().items)){const it=sv.data().items;SAVED=[...it,...SAVED.filter(x=>!it.some(y=>y.t===x.t&&y.u===x.u))].slice(0,100);try{localStorage.setItem(SVKEY,JSON.stringify(SAVED))}catch(_){}window.dispatchEvent(new Event('goru-saved'))}}catch(_){}
   try{const ps=await d.collection(`data/users/${id}/lists/picks`).get();const rp=ps.docs.map(x=>x.data()).filter(p=>p&&p.id&&p.q);if(rp.length){PICKS=[...rp,...PICKS.filter(p=>!rp.some(r=>r.id===p.id))].slice(0,30);PICKS.forEach(p=>{if(!rp.some(r=>r.id===p.id))d.doc(`data/users/${id}/lists/picks/${p.id}`).set(p).catch(()=>{})});drawRecords()}else PICKS.forEach(p=>d.doc(`data/users/${id}/lists/picks/${p.id}`).set(p).catch(()=>{}))}catch(_){}
-}catch(_){}})();
-$('#who').addEventListener('click',e=>{if(e.target.closest('.login')){$('#loginnote').hidden=!$('#loginnote').hidden}});
+}catch(_){}}
+drawWho();
+(()=>{let out=false;try{out=localStorage.getItem(LOKEY)==='1'}catch(_){}if(AUTH.can&&!out)doLogin()})();
+function authClick(e){const lo=e.target.closest('.logout'),li=e.target.closest('.login');if(!lo&&!li)return;
+  if(lo){doLogout();return}
+  if(AUTH.can){try{localStorage.removeItem(LOKEY)}catch(_){}doLogin();return}
+  const n=$('#loginnote');if(n)n.hidden=!n.hidden;if(e.currentTarget.id==='dacct'&&n){n.hidden=false;closeDrawer()}}
+$('#who').addEventListener('click',authClick);$('#dacct').addEventListener('click',authClick);
 
 
 /* ---------- 주제 추천 ---------- */
@@ -2155,7 +2187,9 @@ if(document.getElementById('wsf')){
   function planText(){const sub=$('#wssub').value,m=modeV();if(m==='drill'){$('#wsplan').textContent='단원 연습은 고른 문항 수만 만들어요. 시험 볼 때 문항당 2분 30초로 타이머를 맞춰요.'+(wsType()==='bank'?` 고루 문제은행: ${sub} ${GBANK.filter(x=>x.sub===sub).length}문항`:'');return}
     const lis=lisV(),bp=applyLevel(blueprint(sub,m,lis),$('#wslv').value,sub,m),S=SUBJ[sub],FM=fullMin(sub,lis),tot=bp.reduce((a,x)=>a+x.pts,0),by={};bp.forEach(x=>by[x.a]=(by[x.a]||0)+1);
     $('#wsplan').innerHTML=`<b>${esc(sub)} ${m==='full'?'실모':'하프모'}</b>: ${bp.length}문항 · ${m==='full'?FM:Math.round(FM/2)}분 · ${tot}점 만점 · ${Object.entries(by).map(([a,n])=>esc(a)+' '+n).join(', ')}${sub==='수학'?` · 단답형 ${bp.filter(x=>x.type==='short').length}`:''}${sub==='영어'?' · 듣기 제외, 독해만 (시간은 듣기 약 25분을 뺀 추정)':''}${wsType()==='bank'?`<br>고루 문제은행: ${esc(sub)} ${GBANK.filter(x=>x.sub===sub).length}문항 (주 2회 늘어나요)`:''}<br><span style="font-size:12px">문항 수·시간은 교육부 2028 수능 발표 기준이고, 영역별 문항 수와 배점 배치는 현행 수능 구조를 바탕으로 한 추정이에요.</span>`}
-  const syncForm=()=>{const d=modeV()==='drill';document.querySelectorAll('#wsf .drill').forEach(e=>e.hidden=!d);$('#wssrcw').hidden=wsType()!=='var';planText();drawBank()};
+  const bankLocked=()=>AUTH.can&&!AUTH.on&&wsType()!=='past';
+  window.addEventListener('goru-auth',()=>syncForm());
+  const syncForm=()=>{const lk=bankLocked(),gb=$('#wsf button.go');if(gb&&!gb.disabled)gb.textContent=lk?'로그인하고 만들기':'문제지 만들기';const lm=$('#wslock');if(lm)lm.hidden=!lk;const d=modeV()==='drill';document.querySelectorAll('#wsf .drill').forEach(e=>e.hidden=!d);$('#wssrcw').hidden=wsType()!=='var';planText();drawBank()};
   document.querySelectorAll('input[name=wsm],input[name=wst]').forEach(r=>r.addEventListener('change',syncForm));$('#wssub').addEventListener('change',syncForm);$('#wslv').addEventListener('change',syncForm);
 
   /* 고루 문제은행 (bank.json, 검수 에이전트가 주 2회 늘려요) */
@@ -2401,6 +2435,7 @@ JSON으로만 답해: {"passage":"세트 지문(세트가 아니면 빈 문자�
     S.note=STOP?`멈춰서 ${S.items.length}문항까지만 만들었어요. 시험 시간도 문항 수에 맞춰 ${S.min}분으로 줄였어요.`:S.items.length<S.bp.length?`${S.bp.length}문항 중 ${S.items.length}문항을 만들었어요. 일부는 형식이 맞지 않아 뺐어요.`:`${S.items.length}문항을 만들었어요. 정답이 맞는지 해설로 한 번 더 확인하세요.`;
     return S}
   $('#wsf').addEventListener('submit',async e=>{e.preventDefault();if(EXAM&&!EXAM.done){$('#wsmsg').textContent='시험 중에는 새 문제지를 만들 수 없어요.';return}
+    if(bankLocked()){$('#wsmsg').innerHTML='고루 문제은행과 AI 문제지는 <b>로그인</b>하면 쓸 수 있어요. 내 기출함으로 만드는 문제지는 로그인 없이도 돼요.';try{localStorage.removeItem(LOKEY)}catch(_){}await doLogin();return}
     const o={mode:modeV(),sub:$('#wssub').value,unit:$('#wsunit').value.trim().slice(0,60),lv:$('#wslv').value,n:+$('#wsn').value,type:wsType(),src:$('#wssrc').value.trim().slice(0,12000),lis:lisV()};
     const btn=e.target.querySelector('button.go');btn.disabled=true;btn.textContent='만드는 중…';STOP=false;$('#wsstop').hidden=o.type==='past'||o.type==='bank';EXAM=null;
     try{const S=await generate(o);S.id='w'+Date.now().toString(36);delete S.bp;showSheet(S,'');$('#wsmsg').textContent=S.note||'';}
@@ -2434,7 +2469,7 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
   if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){a.previousElementSibling&&a.previousElementSibling.remove();a.remove();return}
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});
   addEventListener('appinstalled',()=>a.remove());
-  a.addEventListener('click',async e=>{e.preventDefault();const dr=document.getElementById('drawer');dr.hidden=true;document.getElementById('burger').setAttribute('aria-expanded','false');
+  a.addEventListener('click',async e=>{e.preventDefault();closeDrawer();
     if(ev){ev.prompt();try{await ev.userChoice}catch(_){}ev=null;return}
     const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent),box=document.getElementById('sharebox');
     document.getElementById('sharemsg').innerHTML=ios?'<b>Safari</b> 아래쪽의 <b>공유 버튼</b>을 누르고 <b>홈 화면에 추가</b>를 고르세요.':'브라우저 메뉴(⋮)에서 <b>홈 화면에 추가</b>나 <b>앱 설치</b>를 누르세요. 삼성 인터넷은 메뉴(≡) → <b>현재 페이지 추가</b> → <b>홈 화면</b>이에요.';
