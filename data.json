@@ -1,41 +1,56 @@
 {
  "fun": {
   "updated": "2026-12-16",
-  "src": "2026년 12월 기사·배급사 발표 기준 (박스오피스 순위는 다음 검수부터 반영)",
+  "src": "영화진흥위원회 영화관입장권 통합전산망 12월 15일(화) 일간 박스오피스 기준(이코노믹리뷰 12월 16일 보도 인용), 개봉 예정작·관람등급은 기사 기준",
   "movies": [
+   {
+    "n": "폭설",
+    "open": "2026-11-18",
+    "rank": 1,
+    "aud": "135만 명",
+    "note": "김윤석·구교환 주연 미스터리. 눈에 갇힌 시골 기차역이 무대 (15세 이상, 89분)"
+   },
+   {
+    "n": "극장판 짱구는 못말려: 기기괴괴! 나의 요괴 바캉스",
+    "open": "",
+    "rank": 2,
+    "aud": "36만 명",
+    "note": "'짱구는 못말려' 극장판 애니메이션"
+   },
+   {
+    "n": "오늘 밤, 세계에서 이 사랑이 사라진다 해도",
+    "open": "",
+    "rank": 3,
+    "aud": "133만 명",
+    "note": "2022년 개봉작의 재개봉. 누적 관객은 첫 개봉 때부터 합친 수"
+   },
+   {
+    "n": "헥스: 마녀왕국",
+    "open": "2026-11-25",
+    "rank": 5,
+    "aud": "35만 명",
+    "note": "디즈니 애니메이션. 헤일리 스타인펠드·조디 포스터 목소리 출연"
+   },
+   {
+    "n": "극장판 치이카와: 인어 섬의 비밀",
+    "open": "",
+    "rank": 6,
+    "aud": "330만 명",
+    "note": "캐릭터 '치이카와'의 극장판 애니메이션"
+   },
    {
     "n": "어벤져스: 둠스데이",
     "open": "2026-12-16",
-    "note": "마블 신작. 북미보다 이틀 먼저 국내 개봉"
+    "note": "루소 형제 연출 마블 신작. 로버트 다우니 주니어가 닥터 둠 역 (12세 이상, 150분)"
    },
    {
     "n": "듄: 파트 3",
     "open": "2026-12-16",
-    "note": "드니 빌뇌브 감독의 듄 3부작 마지막 편. 한국에서 전 세계 최초 개봉"
-   },
-   {
-    "n": "베헤모스!",
-    "open": "2026-12-02",
-    "note": "토니 길로이 연출, 페드로 파스칼 주연"
-   },
-   {
-    "n": "극장판 짱구는 못말려: 기기괴괴! 나의 요괴 바캉스",
-    "open": "2026-12-03",
-    "note": "가볍게 웃고 싶을 때"
-   },
-   {
-    "n": "뉘른베르크",
-    "open": "",
-    "note": "12월 개봉작"
-   },
-   {
-    "n": "실연당한 사람들을 위한 일곱 시 조찬모임",
-    "open": "",
-    "note": "12월 개봉작"
+    "note": "드니 빌뇌브 감독의 듄 3부작 마지막 편. 티모시 샬라메·젠데이아 주연 (12세 이상)"
    }
   ]
  },
- "updated": "2026-12-11",
+ "updated": "2026-12-16",
  "note": "고루 실제 도구 데이터. 검수 에이전트가 공식 페이지로 확인해 고친다. c=한 달 가격(원), 0이면 무료.",
  "tools": [
   {
@@ -51,7 +66,7 @@
    "url": "https://www.perplexity.ai",
    "app": "Perplexity",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "NotebookLM",
@@ -66,7 +81,7 @@
    "url": "https://notebooklm.google.com",
    "app": "NotebookLM",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "ChatGPT",
@@ -84,7 +99,7 @@
    "url": "https://chatgpt.com",
    "app": "ChatGPT",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "Claude",
@@ -102,7 +117,7 @@
    "url": "https://claude.ai",
    "app": "Claude",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "라이너 (Liner)",
@@ -117,7 +132,7 @@
    "url": "https://liner.com/ko",
    "app": "Liner",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "라이너 Pro",
@@ -130,7 +145,7 @@
    "d": "AI 모델 300개 넘게 사용, 파일 업로드 하루 20회. 연간 결제 기준 월 가격 (월간 결제는 23,900원)",
    "url": "https://liner.com/ko/pricing",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "Gamma",
@@ -145,7 +160,7 @@
    "paid": "Pro 월 $25 (연간 결제 시 월 $18)",
    "url": "https://gamma.app/ko",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "Canva",
@@ -161,7 +176,7 @@
    "url": "https://www.canva.com/ko_kr/education/students/",
    "app": "Canva",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "미리캔버스",
@@ -176,7 +191,7 @@
    "paid": "Pro 월 14,900원",
    "url": "https://www.miricanvas.com",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "미리캔버스 Pro",
@@ -190,7 +205,7 @@
    "d": "유료 템플릿·기능 전체 사용",
    "url": "https://www.miricanvas.com",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "Google 스프레드시트",
@@ -234,7 +249,7 @@
    "url": "https://www.deepl.com/translator",
    "app": "DeepL",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "네이버 맞춤법 검사기",
@@ -261,7 +276,7 @@
    "d": "물리·화학·생명 실험을 시뮬레이션으로 무료 체험",
    "url": "https://phet.colorado.edu/ko/",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "GeoGebra",
@@ -277,7 +292,7 @@
    "url": "https://www.geogebra.org",
    "app": "GeoGebra",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "Desmos",
@@ -292,7 +307,7 @@
    "url": "https://www.desmos.com/calculator?lang=ko",
    "app": "Desmos",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "콴다",
@@ -307,7 +322,7 @@
    "url": "https://qanda.ai",
    "app": "콴다",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "콴다 프리미엄",
@@ -321,7 +336,7 @@
    "url": "https://qanda.ai",
    "app": "콴다",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "Anki",
@@ -335,7 +350,7 @@
    "url": "https://apps.ankiweb.net",
    "app": "AnkiDroid",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "열품타",
@@ -363,7 +378,7 @@
    "d": "국내 학위논문 원문 무료, 학술지 논문은 유료·무료 섞임",
    "url": "https://www.riss.kr",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "ScienceON",
@@ -376,7 +391,7 @@
    "d": "과학기술 논문·보고서 2억여 건 검색",
    "url": "https://scienceon.kisti.re.kr",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "Google Scholar",
@@ -389,7 +404,7 @@
    "d": "전 세계 논문 검색",
    "url": "https://scholar.google.com",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "EBSi",
@@ -403,7 +418,7 @@
    "url": "https://www.ebsi.co.kr",
    "app": "EBSi",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "칸아카데미",
@@ -418,7 +433,7 @@
    "url": "https://ko.khanacademy.org",
    "app": "Khan Academy",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "진로진학실록",
@@ -431,7 +446,7 @@
    "d": "칼럼·도서·논문으로 탐구 주제를 찾는 무료 교육 사이트. 학과·교과별 탐구 질문 예시와 활동지 예시가 있어요",
    "url": "https://jinrosillok.kr/",
    "checked": "2026-12-11",
-   "chk": true
+   "chk": false
   },
   {
    "n": "K-MOOC",
