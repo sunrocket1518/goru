@@ -703,11 +703,19 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
         <label>문제당 목표 <select id="swgoal"><option value="0">없음</option><option value="60">1분</option><option value="90">1분 30초</option><option value="120" selected>2분</option><option value="180">3분</option><option value="300">5분</option><option value="600">10분</option></select></label></div>
       <div class="swtime" id="swtime" aria-live="off">00:00.0</div>
       <div class="swlap" id="swcur">1번 푸는 중 · 00:00</div>
-      <div class="swbtns"><button type="button" class="go" id="swgo">시작</button><button type="button" class="sbtn swbig" id="swlapb" disabled>문제 끝 (랩)</button><button type="button" class="sbtn" id="swsave" disabled>기록 저장</button><button type="button" class="sbtn" id="swreset" disabled>초기화</button></div>
-      <p class="note">공부 중엔 "문제 끝"을 누를 때마다 그 문제에 걸린 시간이 남아요. 키보드는 스페이스 = 시작/멈춤, 엔터 = 문제 끝. 다른 탭에 가거나 새로고침해도 시간은 계속 흘러요.</p>
+      <div class="swbtns"><button type="button" class="go" id="swgo">시작</button><button type="button" class="sbtn swbig" id="swlapb" disabled>랩</button><button type="button" class="sbtn" id="swsave" disabled>기록 저장</button><button type="button" class="sbtn" id="swreset" disabled>초기화</button></div>
+      <p class="note">문제를 하나 풀 때마다 "랩"을 누르면 그 문제에 걸린 시간이 남아요. 키보드는 스페이스 = 시작/멈춤, 엔터 = 랩. 다른 탭에 가거나 새로고침해도 시간은 계속 흘러요.</p>
       <label class="sw"><input type="checkbox" id="swwake"><span>재는 동안 화면 꺼짐 막기</span></label>
     </div>
     <div id="swlaps"></div>
+    <div class="swbox" style="margin-top:18px">
+      <h3 style="margin:0 0 8px">타이머</h3>
+      <div class="seg" id="tmpre" role="group" aria-label="타이머 시간 고르기"><button type="button" data-tm="10">10분</button><button type="button" data-tm="25">25분</button><button type="button" data-tm="50">50분</button><button type="button" data-tm="80">국어 80분</button><button type="button" data-tm="100">수학 100분</button><button type="button" data-tm="70">영어 70분</button><button type="button" data-tm="30">탐구 30분</button></div>
+      <div class="swtop" style="margin-top:8px"><label>직접 (분) <input id="tmmin" type="number" min="1" max="600" value="25" style="width:72px"></label><label class="sw"><input type="checkbox" id="tmsave" checked><span>끝나면 공부 시간에 기록 (위 과목·구분으로)</span></label></div>
+      <div class="swtime" id="tmtime" aria-live="off">25:00</div>
+      <div class="swbtns"><button type="button" class="go" id="tmgo">시작</button><button type="button" class="sbtn" id="tmreset" disabled>초기화</button></div>
+      <p class="note" id="tmmsg" aria-live="polite">시간이 끝나면 소리와 진동으로 알려줘요. 다른 탭에 가도 계속 줄어들어요.</p>
+    </div>
     <h3 style="margin-top:26px">공부하면서 음악 듣기</h3>
     <p class="note">Spotify나 YouTube 플레이리스트 주소를 붙여 넣고 "플레이어 띄우기"를 누르세요. 화면 아래에 작은 플레이어가 떠서 다른 탭으로 가도 계속 들을 수 있어요. Spotify는 브라우저에서 Spotify에 로그인돼 있으면 전곡, 아니면 미리듣기만 나와요.</p>
     <form class="form" id="mf" style="grid-template-columns:1fr auto"><label>플레이리스트 주소<input id="mlink" placeholder="https://open.spotify.com/playlist/..." maxlength="300"></label><button class="go" style="padding:0 18px">플레이어 띄우기</button></form>
@@ -2441,7 +2449,7 @@ const fmin=m=>m<1?`${Math.round(m*60)}초`:m>=60?`${Math.floor(m/60)}시간${m%6
 const SWKEY='goru-sw-v1';let SW={run:false,base:0,t0:0,laps:[],sub:'국어',cat:'js',no:1,goal:120};try{const v=JSON.parse(localStorage.getItem(SWKEY)||'null');if(v)SW={...SW,...v}}catch(_){}
 const swNow=()=>SW.base+(SW.run?Date.now()-SW.t0:0),swPersist=()=>{try{localStorage.setItem(SWKEY,JSON.stringify(SW))}catch(_){}};
 let SWT=null,WAKE=null;
-async function wake(on){try{if(on&&$('#swwake').checked&&navigator.wakeLock&&!WAKE){WAKE=await navigator.wakeLock.request('screen');WAKE.addEventListener('release',()=>{WAKE=null})}else if(!on&&WAKE){await WAKE.release();WAKE=null}}catch(_){}}
+async function wake(on){try{if(on&&$('#swwake').checked&&navigator.wakeLock&&!WAKE){WAKE=await navigator.wakeLock.request('screen');WAKE.addEventListener('release',()=>{WAKE=null})}else if(!on&&WAKE&&!SW.run&&!(typeof TM!=='undefined'&&TM.run)){await WAKE.release();WAKE=null}}catch(_){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SW.run)wake(true)});
 function swTick(){const t=swNow(),lapSum=SW.laps.reduce((a,b)=>a+b,0),cur=t-lapSum;$('#swtime').textContent=fmt(t,1);const g=SW.goal*1000;$('#swcur').textContent=`${SW.no+SW.laps.length}번 푸는 중 · ${fmt(cur)}${g?` / 목표 ${fmt(g)}`:''}`;$('#swcur').style.color=g&&cur>g?'var(--claret)':''}
 function swDraw(){$('#swsub').value=SW.sub;$('#swcat').value=SW.cat;$('#swno').value=SW.no;$('#swgoal').value=String(SW.goal);
@@ -2527,6 +2535,22 @@ function stShow(k){document.querySelectorAll('[data-st]').forEach(b=>b.setAttrib
   if(k==='stat')drawStat();if(k==='mock')drawMock();if(k==='min'){drawMock();drawMin()}if(k==='wrong')wLoad();if(k==='sw')swDraw()}
 document.querySelector('.subtabs').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)stShow(b.dataset.st)});
 function drawStudy(){const k=(document.querySelector('[data-st][aria-selected=true]')||{}).dataset;stShow(k&&k.st||'sw')}
+
+/* 타이머 */
+const TMKEY='goru-tm-v1';let TM={min:25,end:0,left:0,run:false};try{const v=JSON.parse(localStorage.getItem(TMKEY)||'null');if(v)TM={...TM,...v}}catch(_){}
+let TMT=null;const tmPersist=()=>{try{localStorage.setItem(TMKEY,JSON.stringify(TM))}catch(_){}};
+const tmLeft=()=>TM.run?Math.max(0,TM.end-Date.now()):(TM.left||TM.min*60000);
+function beep(){try{const A=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=A.createOscillator(),g=A.createGain();o.frequency.value=880;o.connect(g);g.connect(A.destination);g.gain.setValueAtTime(.25,A.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+t+.3);o.start(A.currentTime+t);o.stop(A.currentTime+t+.3)})}catch(_){}try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(_){}}
+function tmTick(){const l=tmLeft();$('#tmtime').textContent=fmt(Math.ceil(l/1000)*1000);if(TM.run&&l<=0){TM.run=false;TM.left=0;clearInterval(TMT);wake(false);beep();
+  if($('#tmsave').checked){SD.sess.push({id:'s'+Date.now().toString(36),d:todayS(),sub:$('#swsub').value,cat:$('#swcat').value,ms:TM.min*60000,laps:[]});SD.sess=SD.sess.slice(-400);sdSave()}
+  $('#tmmsg').textContent=`${TM.min}분 끝! ${$('#tmsave').checked?'공부 시간에 기록했어요.':''}`;TM.left=0;tmPersist();tmDraw()}}
+function tmDraw(){document.querySelectorAll('[data-tm]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.tm===TM.min));$('#tmmin').value=TM.min;const started=TM.run||(TM.left>0&&TM.left<TM.min*60000);
+  $('#tmgo').textContent=TM.run?'멈춤':started?'계속':'시작';$('#tmreset').disabled=!started;$('#tmmin').disabled=started;document.querySelectorAll('[data-tm]').forEach(b=>b.disabled=started);clearInterval(TMT);if(TM.run)TMT=setInterval(tmTick,250);tmTick()}
+function tmSet(m){m=Math.min(600,Math.max(1,Math.round(+m||25)));TM={min:m,end:0,left:0,run:false};tmPersist();tmDraw()}
+$('#tmpre').addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(b)tmSet(b.dataset.tm)});$('#tmmin').addEventListener('change',()=>tmSet($('#tmmin').value));
+$('#tmgo').addEventListener('click',()=>{if(TM.run){TM.left=tmLeft();TM.run=false;wake(false)}else{const l=TM.left>0?TM.left:TM.min*60000;TM.end=Date.now()+l;TM.run=true;wake(true);$('#tmmsg').textContent='시간이 끝나면 소리와 진동으로 알려줘요. 다른 탭에 가도 계속 줄어들어요.'}tmPersist();tmDraw()});
+$('#tmreset').addEventListener('click',()=>tmSet(TM.min));
+tmDraw();
 swDraw();wLoad();if(SD.music&&SW.run)showMusic();
 window.drawStudy=drawStudy;})();
 
