@@ -68,7 +68,7 @@ details.more summary::-webkit-details-marker{display:none}details.more[open] sum
 </div>
 <nav class="drawer" id="drawer" aria-label="전체 메뉴" hidden>
   <p class="dh">메뉴</p>
-  <div class="dlist" id="dlist"><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로별 시작 가이드</a><a href="#interview">면접 준비</a><a href="#record">세특 초안 도우미</a><a href="#csat">수능 대비</a>
+  <div class="dlist" id="dlist"><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로별 시작 가이드</a><a href="#interview">면접 준비</a><a href="#record">세특 초안 도우미</a><a href="#csat">수능 대비</a><a href="#naesin">내신 대비</a>
   <hr><a href="#box">내 보관함</a><a href="#timeline">내 활동 기록</a><a href="#dday">D-day·마감 알림</a><a href="#browse">정보 목록</a><a href="#myinfo">내 학년·과목 설정</a><a href="#how">업데이트 구조·신고</a><a href="#pricing">요금제·내 데이터</a><a href="#submit">정보 등록</a><hr><a href="#" id="installApp">홈 화면에 추가 (앱처럼 쓰기)</a></div>
   <div class="dacct" id="dacct"></div>
 </nav></header>
@@ -157,6 +157,13 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 .sugs{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 14px}
 .sug{min-height:40px;padding:6px 12px;border:1px solid var(--teal);color:var(--teal);background:transparent;border-radius:999px;cursor:pointer;font-size:14px;text-align:left}
 .cf{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.catt{flex:none;width:44px;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:18px;cursor:pointer}
+.attbar{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 0}.attchip{display:inline-flex;align-items:center;gap:4px;background:var(--tealbg);color:var(--ink);border-radius:999px;padding:4px 6px 4px 10px;font-size:13px;max-width:100%}.attchip button{border:0;background:transparent;font-size:16px;cursor:pointer;color:inherit;min-width:28px;min-height:28px}
+.attpick{margin:8px 12px 0;border:1px solid var(--line);border-radius:10px;max-height:260px;overflow:auto;padding:6px;background:var(--paper)}.attpick .aph{margin:8px 8px 4px;font-size:12px;color:var(--mute)}.attpick .apit{display:block;width:100%;text-align:left;border:0;background:transparent;padding:9px 10px;border-radius:8px;font:inherit;color:var(--ink);cursor:pointer}.attpick .apit:hover{background:var(--tealbg)}.attpick small{color:var(--mute)}
+.nsgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:16px}.nsgrid .news{margin:0}.nsh{margin:16px 0 8px;font-size:15px}.nspriv{background:var(--tealbg);border-radius:8px;padding:10px 12px;color:var(--ink)}
+.ana{margin-top:8px;border-left:3px solid var(--teal);padding:4px 0 4px 12px;font-size:14px}.ana p{margin:0 0 6px}.ana dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}.ana dt{font-weight:700;color:var(--mute);font-size:13px}.ana dd{margin:0}.ana ul{margin:0;padding-left:18px}
+@media(max-width:560px){.ana dl{grid-template-columns:1fr}.ana dt{margin-top:6px}}
+.ein{width:100%;min-height:70px;font:inherit;border:1px solid #999;border-radius:4px;padding:6px}
 .cf input{flex:1;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 .cf .go{padding:0 22px}
 @media(max-width:700px){.combos{grid-template-columns:minmax(0,1fr)}}
@@ -213,7 +220,8 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
       </div>
       <div class="log" id="log" aria-live="polite"></div>
       <div class="sugs" id="sugs"></div>
-      <form class="cf" id="cf"><input id="ci" autocomplete="off" placeholder="예: 의학계열 희망 고2, 탐구 주제랑 무료 도구 추천해줘" aria-label="메시지"><button class="go" id="csend" type="submit">보내기</button></form>
+      <div class="attbar" id="attbar" hidden></div><div class="attpick" id="attpick" hidden></div>
+      <form class="cf" id="cf"><button type="button" class="catt" id="catt" aria-label="보관함 자료 첨부" title="보관함 자료 첨부">📎</button><input id="ci" autocomplete="off" placeholder="예: 의학계열 희망 고2, 탐구 주제랑 무료 도구 추천해줘" aria-label="메시지"><button class="go" id="csend" type="submit">보내기</button></form>
     </div>
   </div>
   <p class="note" style="margin-top:14px">학생용 도구는 직접 확인한 실제 정보예요(이름 옆 ↗를 누르면 바로 열려요). 대회·진로체험·메이커 공간 일부도 공식 페이지로 확인한 실제 정보이고, '예시' 표시가 붙은 지원사업·공간은 가상의 예시예요. 채팅은 기본 챗봇(베타)이 답하고, 원하면 내 AI 계정을 연결할 수 있어요.</p>
@@ -405,6 +413,59 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
     </div>
   </div>
 </div></section>
+<section class="band panel" id="tab-naesin"><div class="wrap">
+  <h2>내신 대비 <span class="beta">베타</span></h2>
+  <p class="lead2">우리 학교 시험지를 올리면 출제 선생님별 스타일과 경향을 정리하고, 중간고사를 바탕으로 기말 예상 문제와 변형 문제를 만들어요.</p>
+  <p class="note nspriv">🔒 올린 시험지와 분석은 <b>나만</b> 볼 수 있어요. 원본 파일은 이 기기에만 저장되고, 시험 정보와 분석은 이 기기와 (로그인하면) 내 계정에만 저장돼요. 학교 시험지의 저작권은 학교와 출제 선생님에게 있으니 개인 학습용으로만 쓰고 다른 사람에게 퍼뜨리지 마세요.</p>
+  <p class="note lockmsg" id="nslock" hidden>🔒 로그아웃 상태예요. 시험지 분석과 문제 만들기는 로그인하면 쓸 수 있어요.</p>
+  <div class="nsgrid">
+    <div class="news"><h3>1. 시험지 올리기</h3>
+      <form class="wsform" id="nsf">
+        <label>과목<input id="nssub" maxlength="30" placeholder="예: 수학Ⅰ, 화학Ⅰ, 문학" list="nssubs" required></label>
+        <datalist id="nssubs"><option>국어</option><option>문학</option><option>독서와 작문</option><option>수학</option><option>대수</option><option>미적분Ⅰ</option><option>확률과 통계</option><option>기하</option><option>영어</option><option>영어Ⅰ</option><option>통합사회</option><option>통합과학</option><option>물리학</option><option>화학</option><option>생명과학</option><option>지구과학</option><option>한국사</option></datalist>
+        <label>학년<select id="nsgrade"><option>1</option><option selected>2</option><option>3</option></select></label>
+        <label>시험<select id="nsterm"><option>1학기 중간</option><option>1학기 기말</option><option selected>2학기 중간</option><option>2학기 기말</option><option>수행·쪽지시험</option><option>기타</option></select></label>
+        <label>연도<input id="nsyear" inputmode="numeric" maxlength="4"></label>
+        <label>출제 선생님 (선택)<input id="nsteacher" maxlength="20" placeholder="예: 김OO"></label>
+        <label class="wide">시험지 파일 (PDF·사진·글, 여러 개 가능)<input type="file" id="nsfile" multiple accept=".pdf,image/*,.txt,.md"></label>
+        <label class="wide"><select id="nsfpick" aria-label="보관함 파일에서 고르기"></select></label>
+        <label class="wide">또는 문제 붙여넣기<textarea id="nstext" rows="4" maxlength="20000" placeholder="시험 문제를 붙여넣어도 돼요."></textarea></label>
+        <div class="wide tbtns" style="margin:0"><button class="go" type="submit" style="padding:0 20px">시험지 저장</button></div>
+      </form>
+      <p class="note">올린 파일은 내 보관함 → 내 자료 파일에도 들어가요. 한글(.hwp) 파일은 PDF로 저장해서 올려 주세요. 사진·스캔 시험지는 Claude 안에서 열었을 때 그림으로 읽어요.</p>
+    </div>
+    <div class="news"><h3>2. 내 시험지와 출제 경향</h3>
+      <div class="plist" id="nslist"></div>
+      <h4 class="nsh">출제 선생님별 경향</h4>
+      <div class="tbtns" style="margin:0"><select id="nsteach" aria-label="출제 선생님"></select><button type="button" class="sbtn" id="nstbtn">이 선생님 경향 정리</button></div>
+      <div id="nstout"></div>
+    </div>
+    <div class="news"><h3>3. 기말 예상 문제지</h3>
+      <form class="wsform" id="nsff">
+        <label class="wide">바탕 시험지 (중간고사)<select id="nsbase"></select></label>
+        <label class="wide">기말고사 범위<textarea id="nsrange" rows="2" maxlength="800" placeholder="예: 삼각함수의 그래프 ~ 수열의 합 (교과서 120~178쪽, 학습지 5~8)"></textarea></label>
+        <div class="wide"><b style="font-size:14px">난이도</b><div class="seg" role="radiogroup" aria-label="난이도 변화"><label><input type="radio" name="nslv" value="-2"> 훨씬 쉽게</label><label><input type="radio" name="nslv" value="-1"> 조금 쉽게</label><label><input type="radio" name="nslv" value="0" checked> 중간과 비슷하게</label><label><input type="radio" name="nslv" value="1"> 조금 어렵게</label><label><input type="radio" name="nslv" value="2"> 훨씬 어렵게</label></div></div>
+        <label>객관식 문항 수<input id="nsmc" type="number" min="0" max="30" value="20"></label>
+        <label>서술형 문항 수<input id="nses" type="number" min="0" max="10" value="4"></label>
+        <label>시험 시간 (분)<input id="nsmin" type="number" min="10" max="120" value="50"></label>
+        <div class="wide tbtns" style="margin:0"><button class="go" type="submit" style="padding:0 20px">기말 예상 문제지 만들기</button></div>
+      </form>
+    </div>
+    <div class="news"><h3>4. 변형 문제 만들기</h3>
+      <form class="wsform" id="nsvf">
+        <label class="wide">원본<select id="nsvsrc"></select></label>
+        <label class="wide">원본 문제 붙여넣기 (위에서 고르지 않았을 때)<textarea id="nsvtext" rows="3" maxlength="12000"></textarea></label>
+        <label>과목 (붙여넣을 때)<input id="nsvsub" maxlength="30" placeholder="예: 수학Ⅰ"></label>
+        <label>만들 문제 수<select id="nsvn"><option>3</option><option selected>5</option><option>10</option><option>15</option></select></label>
+        <label class="wide">변형 방법<select id="nsvhow"><option>숫자와 조건만 바꾸기 (같은 풀이)</option><option selected>같은 개념, 새로운 상황</option><option>한 단계 더 어렵게 (조건 추가)</option><option>서술형으로 바꾸기</option></select></label>
+        <div class="wide tbtns" style="margin:0"><button class="go" type="submit" style="padding:0 20px">변형 문제 만들기</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="tbtns" style="margin-top:10px"><button type="button" class="sbtn" id="nsstop" hidden>그만 만들기</button></div>
+  <p class="note" id="nsmsg" aria-live="polite"></p>
+  <div id="nshost"></div>
+</div></section>
 
 <section class="band panel" id="tab-myinfo"><div class="wrap">
   <h2>내 학년·과목 설정</h2>
@@ -591,12 +652,16 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 <section class="band panel" id="tab-box"><div class="wrap">
   <h2>내 보관함</h2>
   <p class="lead2">저장한 도구, 고른 탐구 주제, 모아둔 자료, 다가오는 일정을 한곳에서 봐요. <span id="bxstore"></span></p>
-  <nav class="bxjump" aria-label="보관함 바로가기"><a href="#box" data-go="bx-tools">도구 <b id="bxn-tools">0</b></a><a href="#box" data-go="bx-topics">주제 <b id="bxn-topics">0</b></a><a href="#box" data-go="bx-links">자료 <b id="bxn-links">0</b></a><a href="#box" data-go="bx-sheets">문제지 <b id="bxn-sheets">0</b></a><a href="#box" data-go="bx-dday">일정</a></nav>
+  <nav class="bxjump" aria-label="보관함 바로가기"><a href="#box" data-go="bx-tools">도구 <b id="bxn-tools">0</b></a><a href="#box" data-go="bx-topics">주제 <b id="bxn-topics">0</b></a><a href="#box" data-go="bx-files">파일 <b id="bxn-files">0</b></a><a href="#box" data-go="bx-links">자료 <b id="bxn-links">0</b></a><a href="#box" data-go="bx-sheets">문제지 <b id="bxn-sheets">0</b></a><a href="#box" data-go="bx-dday">일정</a></nav>
   <h3 class="bxh" id="bx-tools">저장한 도구</h3>
   <div class="grid" id="bxtools"></div>
   <h3 class="bxh" id="bx-topics">고른 탐구 주제 <small class="note">두세 개를 체크하면 나란히 비교해요</small></h3>
   <div class="plist" id="mtlist"></div>
   <div class="cmp" id="mtcmp"></div>
+  <h3 class="bxh" id="bx-files">내 자료 파일 <small class="note">학습지·노트·시험지 PDF나 사진 · 원본은 이 기기에만 저장돼요</small></h3>
+  <div class="tbtns" style="margin:0 0 8px"><label class="sbtn" style="display:inline-flex;align-items:center;cursor:pointer">파일 올리기 (PDF·사진·글)<input type="file" id="bxfin" multiple accept=".pdf,image/*,.txt,.md,.csv,.json" hidden></label></div>
+  <p class="note" id="bxfmsg" aria-live="polite"></p>
+  <div class="plist" id="bxfiles"></div>
   <h3 class="bxh" id="bx-links">모아둔 자료</h3>
   <div class="plist" id="bxlinks"></div>
   <form class="dform" id="bxf" style="grid-template-columns:2fr 2fr 1fr auto"><input id="bxt" placeholder="제목 (예: 6월 모평 수학 해설)" aria-label="제목" maxlength="80"><input id="bxu" type="url" placeholder="https:// (선택)" aria-label="링크"><input id="bxm" placeholder="메모 (선택)" aria-label="메모" maxlength="120"><button class="go" type="submit" style="padding:0 20px">저장</button></form>
@@ -700,6 +765,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
   <ul class="privacy"><li>고루에는 따로 서버가 없어요. 보관함·활동 기록·일정·초안은 <b>이 기기의 브라우저</b>에 저장돼요. Claude 안에서 로그인해 쓰면 <b>내 Claude 계정</b>에 저장돼서 다른 기기에서도 보여요.</li>
     <li>'AI로 정리하기'처럼 AI 버튼을 누를 때만, 그 내용이 <b>내가 연결한 AI</b>로 보내져요.</li>
     <li>개인 AI의 API 키는 이 기기에만 저장되고, 백업 파일에도 들어가지 않아요.</li>
+    <li>내 보관함·내신 대비에 올린 <b>파일 원본</b>은 이 기기의 브라우저에만 저장되고, 백업 파일과 내 계정에는 들어가지 않아요. 내신 시험지 정보와 분석은 나만 볼 수 있어요.</li>
     <li>브라우저 기록을 지우면 이 기기에 저장된 고루 데이터도 지워질 수 있어요. 아래에서 미리 백업해 두세요.</li></ul>
   <div class="tbtns"><button type="button" class="sbtn" id="bkexport">내 데이터 백업 (파일 저장)</button><label class="sbtn" style="display:inline-flex;align-items:center;cursor:pointer">백업 파일로 복원<input type="file" id="bkimport" accept=".json" hidden></label><button type="button" class="rm" id="bkwipe">이 기기의 고루 데이터 전부 지우기</button></div>
   <p class="note" id="bkmsg" aria-live="polite"></p>
@@ -790,7 +856,7 @@ footer{padding:24px max(5vw,16px);font-size:13px;color:var(--mute)}
 <script>
 {
 /* ---------- 탭 ---------- */
-const TABS=['pricing','recommend','topics','roadmap','interview','record','timeline','csat','box','dday','browse','myinfo','how','submit'];
+const TABS=['pricing','recommend','topics','roadmap','interview','record','timeline','csat','naesin','box','dday','browse','myinfo','how','submit'];
 const TABNAME={pricing:'요금제',fun:'시험 끝나고',record:'세특 도우미',timeline:'내 활동 기록',roadmap:'진로 가이드',box:'내 보관함',dday:'D-day·마감',stats:'이용 통계',recommend:'도구 추천',topics:'주제 추천',interview:'면접 준비',csat:'수능 대비',browse:'정보 목록',myinfo:'내 학년·과목',how:'업데이트 구조',submit:'정보 등록'};
 function showTab(){const h=(location.hash||'').slice(1).split('?')[0];const id=TABS.includes(h)?h:'recommend';
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='tab-'+id));
@@ -1065,11 +1131,12 @@ async function listModels(p,key){
   if(p==='gemini'){const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?key='+encodeURIComponent(key));if(!r.ok)throw new Error(r.status);const j=await r.json();return (j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace(/^models\//,''))}
   return [];
 }
-async function callLLM(system,msgs,onText){
-  if(AI.mode==='claude'){
+async function callLLM(system,msgs,onText,opt={}){
+  if((opt.mode||AI.mode)==='claude'){
     const sm=SAMPLE||(IN_CLAUDE()?await claude.use('sample'):null);if(!sm)throw {message:'Claude 연결을 쓸 수 없어요'};
     const h=msgs.map(m=>({role:m.role,content:m.content}));h[0]={role:'user',content:system+'\n\n'+h[0].content};
-    const r=await sm(h,{cache:false,onText:({text})=>onText(text)});return r.text;
+    let im=opt.images&&opt.images.length?opt.images:null;if(im){try{const L=sm.limits?await sm.limits():null;if(!L||!L.images)im=null}catch(_){im=null}}
+    const r=await sm(h,{cache:false,onText:({text})=>onText(text),...(im?{images:im.slice(0,8)}:{})});return r.text;
   }
   const key=AI.key,model=AI.model;if(!key||!model)throw {message:'API 키와 모델을 먼저 설정해 주세요'};
   if(AI.mode==='openai'){const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({model,messages:[{role:'system',content:system},...msgs]})});if(!r.ok)throw {message:'OpenAI 오류 '+r.status};const j=await r.json();return j.choices[0].message.content}
@@ -1260,20 +1327,27 @@ function dataContext(S){
   return items.join('\n');
 }
 function mergeRoles(ms){const out=[];for(const m of ms){if(out.length&&out[out.length-1].role===m.role)out[out.length-1].content+='\n\n'+m.content;else out.push({...m})}while(out.length&&out[0].role!=='user')out.shift();return out}
-async function llmAnswer(c,rule,bubble){
+async function llmAnswer(c,rule,bubble,extra){
   const cards=rule.map(m=>[m.combos?'조합 카드: '+build(m.combos.B,m.combos.P,m.combos.R,m.combos.T).filter(x=>x.it.length).map(x=>x.t+'('+x.it.map(i=>i.n).join(', ')+')').join(' / '):'',m.topics?'주제 카드: '+m.topics.map(t=>t.q).join(' / '):''].filter(Boolean).join('\n')).filter(Boolean).join('\n');
   const system=`${SYS}\n\n[학생 상태] 목적: ${c.S.P?PL[c.S.P]:'모름'}, 예산: ${c.S.B===undefined?'모름':money(c.S.B)}, 지역: ${c.S.R||'모름'}, 진로 분야: ${c.S.F||'모름'}, 대회 정보: ${CONTEST===false?'제외':'포함'}\n\n[고루 데이터]\n${dataContext(c.S)}\n\n[화면 카드]\n${cards||'(이번에는 카드 없음. 기본 챗봇의 질문: '+rule.map(m=>m.text).join(' ')+')'}`;
   const hist=mergeRoles(c.msgs.slice(-14).map(m=>({role:m.role,content:m.text||''})));
-  return await callLLM(system,hist,t=>{bubble.innerHTML=fmt(t);log.scrollTop=log.scrollHeight});
+  if(extra&&extra.ctx&&hist.length)hist[hist.length-1].content+=`\n\n[학생이 보관함에서 첨부한 자료]${extra.ctx}`;
+  return await callLLM(system,hist,t=>{bubble.innerHTML=fmt(t);log.scrollTop=log.scrollHeight},extra||{});
 }
 let busy=false;
 async function send(t){
-  t=t.trim();if(!t||busy)return;busy=true;$('#csend').disabled=true;
-  const c=cur;c.msgs.push({role:'user',text:t});if(c.title==='새 대화')c.title=t.slice(0,24);
+  t=t.trim();if((!t&&!ATT.length)||busy)return;busy=true;$('#csend').disabled=true;
+  const att=ATT.slice();ATT=[];drawAtt();$('#attpick').hidden=true;if(!t)t='첨부한 자료를 보고 정리해 줘';
+  const c=cur;c.msgs.push({role:'user',text:t+(att.length?'\n📎 '+att.map(a=>a.title).join(', '):'')});if(c.title==='새 대화')c.title=t.slice(0,24);
   persist(c);renderSide();renderLog();
   const bubble=document.createElement('div');bubble.className='msg b typing';bubble.textContent=AI.mode==='basic'?'찾는 중…':'내 AI가 생각하는 중…';log.appendChild(bubble);log.scrollTop=log.scrollHeight;
   const rule=ruleAnswer(c,t);let res=rule;
-  if(AI.mode!=='basic'){
+  const amode=att.length&&AI.mode==='basic'&&AUTH.can&&AUTH.on&&SAMPLE?'claude':AI.mode;
+  if(att.length&&amode==='basic'){res=[{role:'assistant',text:`첨부한 자료(${att.map(a=>a.title).join(', ')})를 읽으려면 AI가 필요해요. ${AUTH.can?'로그인하면 Claude가 바로 읽어요.':'위의 "개인 AI 연결"에서 내 AI를 연결해 주세요.'}`}]}
+  else if(att.length){bubble.textContent='첨부한 자료를 읽는 중…';
+    try{const ctx=await attContext(att,amode==='claude');const text=await llmAnswer(c,rule,bubble,{ctx:ctx.txt,images:ctx.imgs,mode:amode});if(text&&text.trim())res=[{role:'assistant',text}]}
+    catch(e){res=[{role:'assistant',text:`첨부한 자료를 읽지 못했어요: ${e&&e.message||'오류'}`}]}}
+  else if(AI.mode!=='basic'){
     try{const text=await llmAnswer(c,rule,bubble);if(text&&text.trim())res=[{role:'assistant',text,combos:(rule.find(m=>m.combos)||{}).combos||null,topics:(rule.find(m=>m.topics)||{}).topics||null,quick:(rule.find(m=>m.quick)||{}).quick||null,links:(rule.find(m=>m.links)||{}).links||null}]}
     catch(e){res=rule.map((m,i)=>i?m:{...m,text:`(${aiName()} 연결에 실패해서 기본 챗봇이 답했어요: ${e&&e.message||'오류'})\n`+m.text})}
   }else await new Promise(r=>setTimeout(r,250));
@@ -2140,11 +2214,73 @@ $('#bkimport').addEventListener('change',async e=>{const f=e.target.files[0];e.t
     $('#bkmsg').textContent=`${keys.length}개 항목을 복원했어요. 잠시 뒤 새로 고칠게요.`;setTimeout(()=>location.reload(),1200)}
   catch(_){$('#bkmsg').textContent='고루 백업 파일이 아니거나 내용이 깨졌어요.'}});
 $('#bkwipe').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='정말 지울까요? 한 번 더 누르면 지워져요';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='이 기기의 고루 데이터 전부 지우기'}},4000);return}
-  Object.keys(localStorage).filter(k=>k.startsWith('goru-')).forEach(k=>localStorage.removeItem(k));
+  Object.keys(localStorage).filter(k=>k.startsWith('goru-')).forEach(k=>localStorage.removeItem(k));try{indexedDB.deleteDatabase('goru-files')}catch(_){}
   $('#bkmsg').textContent=(UDB&&UID?'이 기기의 데이터를 지웠어요. 내 Claude 계정에 저장된 기록은 그대로예요. ':'이 기기의 데이터를 지웠어요. ')+'잠시 뒤 새로 고칠게요.';setTimeout(()=>location.reload(),1500)});
+
+/* ---------- 내 자료 파일: 원본은 이 기기(IndexedDB)에, 뽑은 글자도 함께 저장 ---------- */
+const FDB=(()=>{let p=null;const open=()=>p||(p=new Promise((res,rej)=>{try{const r=indexedDB.open('goru-files',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
+  const run=async(mode,fn)=>{const db=await open();return new Promise((res,rej)=>{const t=db.transaction('f',mode),r=fn(t.objectStore('f'));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})};
+  return {put:o=>run('readwrite',s=>s.put(o)),all:()=>run('readonly',s=>s.getAll()),del:id=>run('readwrite',s=>s.delete(id))}})();
+let MYFILES=[];window.GORU_FILES=()=>MYFILES;window.GORU_PDFIMG=(b,n)=>pdfImages(b,n);
+const fkind=f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)?'pdf':/^image\//.test(f.type)?'image':/^text\/|json|csv/.test(f.type)||/\.(txt|md|csv|json|tex)$/i.test(f.name)?'text':'other';
+const fsize=n=>n<1024?n+'B':n<1048576?Math.round(n/1024)+'KB':(n/1048576).toFixed(1)+'MB';
+let PDFJS=null;
+async function pdfLib(){if(PDFJS)return PDFJS;const base=new URL('lib/pdfjs/',location.href).href;const m=await import(base+'pdf.min.mjs');m.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.mjs';PDFJS={m,base};return PDFJS}
+async function pdfOpen(blob){const {m,base}=await pdfLib();if(!PDFJS.CM){let map=null;const load=async()=>map||(map=await (await fetch(base+'cmaps-ko.json')).json());PDFJS.CM=class{constructor(){}async fetch({name}){const mp=await load();const b=mp[name];if(!b)throw new Error('cmap '+name);const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return {cMapData:u,isCompressed:true}}}}
+  return await m.getDocument({data:new Uint8Array(await blob.arrayBuffer()),CMapReaderFactory:PDFJS.CM,cMapUrl:base,cMapPacked:true,standardFontDataUrl:base+'standard_fonts/',useSystemFonts:true}).promise}
+async function pdfText(blob,maxPages=30){const doc=await pdfOpen(blob);let out='';for(let i=1;i<=Math.min(doc.numPages,maxPages);i++){const pg=await doc.getPage(i);const tc=await pg.getTextContent();out+=tc.items.map(it=>(it.str||'')+(it.hasEOL?'\n':'')).join('')+'\n\n'}return {text:out.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim(),pages:doc.numPages}}
+async function pdfImages(blob,maxPages=6){const doc=await pdfOpen(blob);const out=[];for(let i=1;i<=Math.min(doc.numPages,maxPages);i++){const pg=await doc.getPage(i);const vp=pg.getViewport({scale:1.6});const c=document.createElement('canvas');c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;out.push(await new Promise(r=>c.toBlob(r,'image/jpeg',.85)))}return out.filter(Boolean)}
+async function addFiles(list){const added=[];for(const f of list){if(f.size>20*1048576){added.push({err:f.name+': 20MB보다 커요'});continue}
+  const kind=fkind(f);let text='',pages=0;try{if(kind==='text')text=(await f.text()).slice(0,60000);else if(kind==='pdf'){const r=await pdfText(f);text=r.text.slice(0,60000);pages=r.pages}}catch(_){}
+  const rec={id:'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:String(f.name||'파일').slice(0,120),type:f.type||'',size:f.size,kind,added:todayS(),text,pages,blob:f};
+  try{await FDB.put(rec);MYFILES.unshift(rec);added.push(rec)}catch(_){added.push({err:f.name+': 이 브라우저에 저장하지 못했어요'})}}
+  drawFiles();return added}
+async function loadFiles(){try{MYFILES=((await FDB.all())||[]).sort((a,b)=>a.id<b.id?1:-1)}catch(_){MYFILES=[]}drawFiles()}
+/* AI에 보낼 내용: 글자 + 사진(사진 파일, PDF 쪽 그림) */
+async function fileForAI(rec,{images=true,maxPages=6}={}){const out={text:rec.text||'',images:[]};
+  if(images&&rec.kind==='image')out.images=[rec.blob];
+  else if(images&&rec.kind==='pdf'){try{out.images=await pdfImages(rec.blob,maxPages)}catch(_){}}
+  return out}
+function drawFiles(){const n=document.getElementById('bxn-files');if(n)n.textContent=MYFILES.length;const box=document.getElementById('bxfiles');
+  if(box)box.innerHTML=MYFILES.length?MYFILES.map(x=>`<div class="prow"><div class="t"><b>${esc(x.name)}</b><br><small class="note">${x.kind==='pdf'?'PDF'+(x.pages?' '+x.pages+'쪽':''):x.kind==='image'?'사진':x.kind==='text'?'글':'파일'} · ${fsize(x.size)} · ${esc(x.added)}${x.kind==='pdf'&&!x.text?' · 글자가 없는 스캔본이에요 (Claude 안에서는 그림으로 읽어요)':''}${x.kind==='other'?' · 이 형식은 AI가 못 읽어요. PDF나 사진으로 올려 주세요':''}</small></div><div class="acts"><button type="button" class="sbtn fchat" data-id="${x.id}">채팅에 첨부</button><button type="button" class="sbtn fexam" data-id="${x.id}">시험지로 등록</button><button type="button" class="sbtn fvar" data-id="${x.id}">변형 문제</button><button type="button" class="sbtn fget" data-id="${x.id}">받기</button><button type="button" class="sbtn fdel" data-id="${x.id}">삭제</button></div></div>`).join(''):'<p class="empty2">아직 올린 파일이 없어요. 학습지, 정리 노트, 시험지 PDF나 사진을 올려 두면 채팅과 내신 대비에서 바로 쓸 수 있어요.</p>';
+  window.dispatchEvent(new Event('goru-files'))}
+async function saveBlob(blob,name){try{const dl=IN_CLAUDE()?await claude.use('downloads'):null;if(dl){await dl.save({filename:name,data:blob});return}}catch(_){}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+const openChat=()=>{const b=document.querySelector('.mode[data-m="chat"]');if(b)b.click()};
+$('#bxfin').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;$('#bxfmsg').textContent='올리는 중… (PDF는 글자를 뽑느라 조금 걸려요)';const r=await addFiles(fs);const bad=r.filter(x=>x.err);$('#bxfmsg').textContent=`${r.length-bad.length}개를 올렸어요.`+(bad.length?' '+bad.map(x=>x.err).join(', '):'')});
+$('#bxfiles').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!b.dataset.id)return;const x=MYFILES.find(y=>y.id===b.dataset.id);if(!x)return;
+  if(b.classList.contains('fdel')){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='정말 삭제?';return}await FDB.del(x.id).catch(()=>{});MYFILES=MYFILES.filter(y=>y.id!==x.id);drawFiles();return}
+  if(b.classList.contains('fget')){await saveBlob(x.blob,x.name);return}
+  if(b.classList.contains('fchat')){addAttach({kind:'file',id:x.id,title:x.name});location.hash='#recommend';setTimeout(()=>{openChat();try{$('#cf').scrollIntoView({behavior:'smooth',block:'center'})}catch(_){}},80);return}
+  const to=b.classList.contains('fexam')?'exam':b.classList.contains('fvar')?'var':'';if(!to)return;
+  location.hash='#naesin';setTimeout(()=>window.dispatchEvent(new CustomEvent('goru-nsfile',{detail:{id:x.id,to}})),80)});
+
+/* 채팅에 보관함 자료 첨부 */
+let ATT=[];
+function addAttach(a){if(!ATT.some(x=>x.kind===a.kind&&x.id===a.id))ATT.push(a);ATT=ATT.slice(0,5);drawAtt()}
+function drawAtt(){const b=$('#attbar');b.hidden=!ATT.length;b.innerHTML=ATT.map((a,i)=>`<span class="attchip">📎 ${esc(a.title)}<button type="button" data-i="${i}" aria-label="${esc(a.title)} 첨부 빼기">×</button></span>`).join('')}
+$('#attbar').addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;ATT.splice(+x.dataset.i,1);drawAtt()});
+$('#catt').addEventListener('click',()=>{const p=$('#attpick');if(!p.hidden){p.hidden=true;return}
+  const tools=STOOLS.map(n=>D.find(x=>x.n===n)).filter(Boolean),sheets=window.GORU_SHEETS?window.GORU_SHEETS():[];
+  const grp=(t,arr)=>arr.length?`<p class="aph">${t}</p>`+arr.join(''):'';
+  const it=(kind,id,title,sub)=>`<button type="button" class="apit" data-kind="${kind}" data-id="${esc(String(id))}" data-title="${esc(String(title).slice(0,60))}">${esc(String(title).slice(0,60))}${sub?`<small> · ${esc(sub)}</small>`:''}</button>`;
+  p.innerHTML=(grp('내 자료 파일',MYFILES.map(x=>it('file',x.id,x.name,x.kind==='pdf'?'PDF':x.kind==='image'?'사진':'글')))+grp('모아둔 자료',SAVED.map((x,i)=>it('link',i,x.t,x.m)))+grp('저장한 도구',tools.map(x=>it('tool',x.n,x.n,'')))+grp('고른 탐구 주제',PICKS.map(x=>it('topic',x.id,x.q,'')))+grp('저장한 문제지',sheets.map(x=>it('sheet',x.id,x.title||'문제지',''))))||'<p class="empty2">보관함이 비어 있어요. 내 보관함에서 파일을 올리거나 자료를 저장해 보세요.</p>';
+  p.hidden=false});
+$('#attpick').addEventListener('click',e=>{const b=e.target.closest('.apit');if(!b)return;addAttach({kind:b.dataset.kind,id:b.dataset.id,title:b.dataset.title});$('#attpick').hidden=true;$('#ci').focus()});
+async function attContext(list,withImages){let txt='';const imgs=[];for(const a of list){
+  if(a.kind==='file'){const r=MYFILES.find(x=>x.id===a.id);if(!r)continue;const f=await fileForAI(r,{images:withImages,maxPages:4});txt+=`\n[첨부 파일: ${r.name}]\n${(f.text||(f.images.length?'(글자 없음, 그림으로 첨부)':'(읽을 수 있는 글자가 없음)')).slice(0,8000)}\n`;imgs.push(...f.images)}
+  else if(a.kind==='link'){const x=SAVED[+a.id];if(x)txt+=`\n[모아둔 자료: ${x.t}] ${x.u||''} ${x.m||''}\n`}
+  else if(a.kind==='tool'){const x=D.find(y=>y.n===a.id);if(x)txt+=`\n[저장한 도구: ${x.n}] ${x.d} (${price(x)})\n`}
+  else if(a.kind==='topic'){const x=PICKS.find(y=>y.id===a.id);if(x)txt+=`\n[고른 탐구 주제] ${x.q}\n`}
+  else if(a.kind==='sheet'){const x=(window.GORU_SHEETS?window.GORU_SHEETS():[]).find(y=>y.id===a.id);if(x)txt+=`\n[저장한 문제지: ${x.title||''}]\n`+x.items.slice(0,30).map(i=>`${i.no}. ${String(i.q).slice(0,300)} (정답 ${i.answer})`).join('\n')+'\n'}}
+  return {txt:txt.slice(0,24000),imgs:imgs.slice(0,8)}}
+loadFiles();
 
 /* ---------- 수능 대비 문제지·시험 ---------- */
 if(document.getElementById('wsf')){
+  const WSANCHOR=document.createComment('wsout');document.getElementById('wsout').before(WSANCHOR);
+  const wmsg=t=>{const o=document.getElementById('wsout');(o&&o.closest('#tab-naesin')?document.getElementById('nsmsg'):document.getElementById('wsmsg')).textContent=t};
+  const mlab=S=>S.kind==='naesin'?(S.head||'내신'):S.mode==='full'?'실모':S.mode==='half'?'하프모':'단원 연습';
   /* 과목별 구성: 문항 수·시간·만점은 교육부 2028 수능 발표 기준, 영역별 문항 수와 배점 배치는 현행 수능 구조를 바탕으로 한 추정 */
   const rng=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return r};
   const cyc=(arr,n)=>Array.from({length:n},(_,i)=>arr[i%arr.length]);
@@ -2275,7 +2411,7 @@ if(document.getElementById('wsf')){
         return [...w].map(ch=>`<i>${ch}</i>`).join('')}
       i++;return esc(c)}
     return seq(undefined)}
-  const MATHY=sub=>sub==='수학'||sub==='통합과학';
+  const MATHY=sub=>/수학|대수|미적분|확률|통계|기하|과학|물리|화학/.test(String(sub||''));
   const fl=(t,S)=>MATHY(S.sub)?tex(t):esc(t).replace(/\$/g,'');
   function fq(t,S,isQ){let L=String(t||'').replace(/\r/g,'').split('\n');const J=[];
     for(let i=0;i<L.length;i++){let l=L[i];while(/\\begin\{/.test(l)&&!/\\end\{/.test(l)&&i+1<L.length){l+=' '+L[++i]}J.push(l)}
@@ -2290,20 +2426,21 @@ if(document.getElementById('wsf')){
   let CUR=null,EXAM=null,TMR=null;
   function itemHTML(S,x,k,mode,forFile){
     const ex=forFile?null:EXAM,ans=ex?ex.ans[k]:'',graded=ex&&ex.done;let cls='it',mark='';
-    if(graded){const ok=normAns(ans)===normAns(x.answer)&&ans!=='';cls+=ok?' ok':' no';mark=`<span class="mark">${ok?'○':'✕ 정답 '+esc(x.type==='short'?normAns(x.answer):CIRC[+normAns(x.answer)-1]||x.answer)}${ans?'':' (미응답)'}</span>`}
+    if(graded&&x.type==='essay'){mark=`<span class="mark">서술형 · 모범 답안으로 직접 채점</span>`}
+    else if(graded){const ok=normAns(ans)===normAns(x.answer)&&ans!=='';cls+=ok?' ok':' no';mark=`<span class="mark">${ok?'○':'✕ 정답 '+esc(x.type==='short'?normAns(x.answer):CIRC[+normAns(x.answer)-1]||x.answer)}${ans?'':' (미응답)'}</span>`}
     const ch=x.type==='mc'&&x.choices&&x.choices.length?x.choices.slice(0,5):null;
     const short=ch&&ch.every(c=>String(c).replace(/\\[a-z]+|[{}^_$]/g,'').length<=8);
     return `<div class="${cls}" data-k="${k}"><div class="qt"><b class="qn">${x.no}.</b> ${(()=>{const h=fq(x.q,S,1),pt=` <span class="pt">[${x.pts}점]</span>`,k=h.lastIndexOf('?</span>');return k>=0?h.slice(0,k+1)+pt+h.slice(k+1):h+pt})()}${mark}</div>
       ${ch?`<div class="ch${short?' c5':''}">${ch.map((c,j)=>`<span><span class="cn">${CIRC[j]}</span> ${fc(c,S)}</span>`).join('')}</div>`:''}
       ${x.src?`<div class="src">출처: ${esc(x.src)}</div>`:''}
-      ${ex&&!graded?`<div class="ansx">${x.type==='short'?`답 <input class="sin" data-k="${k}" inputmode="numeric" value="${esc(ans||'')}" aria-label="${x.no}번 답">`:CIRC.map((c,j)=>`<button type="button" class="bub" data-k="${k}" data-v="${j+1}" aria-pressed="${ans===String(j+1)}" aria-label="${x.no}번 ${j+1}번">${c}</button>`).join('')}</div>`:''}
-      ${graded&&x.explanation?`<div class="exp">${x.concept?'['+esc(x.concept)+'] ':''}${fq(x.explanation,S)}</div>`:''}</div>`}
-  function blocks(S,mode,forFile){const its=S.items,out=[];let i=0,lastType='';const isMath=S.sub==='수학';
+      ${ex&&!graded?`<div class="ansx">${x.type==='essay'?`<textarea class="ein" data-k="${k}" aria-label="${x.no}번 서술형 답" placeholder="서술형 답 (제출 뒤 모범 답안으로 직접 채점)">${esc(ans||'')}</textarea>`:x.type==='short'?`답 <input class="sin" data-k="${k}" inputmode="${S.kind==='naesin'?'text':'numeric'}" value="${esc(ans||'')}" aria-label="${x.no}번 답">`:CIRC.map((c,j)=>`<button type="button" class="bub" data-k="${k}" data-v="${j+1}" aria-pressed="${ans===String(j+1)}" aria-label="${x.no}번 ${j+1}번">${c}</button>`).join('')}</div>`:''}
+      ${graded&&x.type==='essay'?`<div class="exp"><b>모범 답안</b> ${fq(x.answer,S)}</div>`:''}${graded&&x.explanation?`<div class="exp">${x.concept?'['+esc(x.concept)+'] ':''}${fq(x.explanation,S)}</div>`:''}</div>`}
+  function blocks(S,mode,forFile){const its=S.items,out=[];let i=0,lastType='';const isMath=S.sub==='수학'||S.kind==='naesin';
     while(i<its.length){const x=its[i];let j=i+1;
       if(x.passage&&x.pg){while(j<its.length&&its[j].pg===x.pg)j++;const a=its[i].no,b=its[j-1].no;
         const lis=S.sub==='영어'&&x.a==='듣기',showScr=!lis||forFile||mode==='key'||(EXAM&&EXAM.done);
         out.push({h:lis?`<div class="psg"><p class="psgh">[${a}${b!==a?'～'+b:''}] 다음을 듣고 물음에 답하시오.</p>${showScr?`<div class="psgb">${fq(x.passage,S)}</div>`:''}</div>`:`<div class="psg"><p class="psgh">[${a}${b!==a?'～'+b:''}] 다음 글을 읽고 물음에 답하시오.</p><div class="psgb">${fq(x.passage,S)}</div></div>`,kind:'psg'})}
-      for(let k=i;k<j;k++){const it=its[k];let pre='';if(isMath&&it.type!==lastType){pre=`<p class="tlab">${it.type==='short'?'단답형':'5지선다형'}</p>`;lastType=it.type}
+      for(let k=i;k<j;k++){const it=its[k];let pre='';if(isMath&&it.type!==lastType){pre=`<p class="tlab">${it.type==='essay'?'서술형':it.type==='short'?'단답형':'5지선다형'}</p>`;lastType=it.type}
         out.push({h:pre+itemHTML(S,it,k,mode,forFile),kind:'item'})}
       i=j}
     if(false)out.push({h:`<div class="anskey"><p class="psgh">정답</p><p>${its.map(x=>`${x.no}. ${esc(x.type==='short'?normAns(x.answer):(CIRC[+normAns(x.answer)-1]||x.answer||'?'))}`).join('&nbsp;&nbsp; ')}</p></div>`,kind:'key'});
@@ -2323,46 +2460,48 @@ if(document.getElementById('wsf')){
       if(used>0&&used+h>cap()){col++;used=0;if(col>1)newPage()}
       pg.cols[col].push(b);used+=h+14});
     return pages}
-  function head(S,first,n,tot){const sub=SUBJ[S.sub]||SUBJ['수학'],nm=S.sub==='통합사회'||S.sub==='통합과학'?S.sub:sub.name.replace(/\s*\(.*\)/,'');
+  function head(S,first,n,tot){if(S.kind==='naesin'){if(!first)return `<div class="ph2"><span>${esc(S.sub)}</span><span class="odd2">고루 내신</span></div>`;
+    return `<div class="ph"><p class="ptop">${esc(S.top||'내신 대비')} · 고루 예상 문제지</p><div class="phr"><span class="gyo">${esc(S.sub)}</span><b class="ttl">${esc(S.head||'예상 문제')}</b><span class="odd">내신</span></div><div class="who"><span>학번</span><span class="wbox"></span><span>이름</span><span class="wbox wide"></span></div><p class="pinfo">${S.items.length}문항 · ${S.min}분 · ${Math.round(S.items.reduce((a,x)=>a+(+x.pts||0),0))}점 만점 · ${esc(S.lvName||'')} · AI가 만든 문항</p></div>`}
+    const sub=SUBJ[S.sub]||SUBJ['수학'],nm=S.sub==='통합사회'||S.sub==='통합과학'?S.sub:sub.name.replace(/\s*\(.*\)/,'');
     if(!first)return `<div class="ph2"><span>${esc(nm)}</span><span class="odd2">홀수형</span></div>`;
     return `<div class="ph"><p class="ptop">2028학년도 대학수학능력시험 대비 · 고루 ${S.mode==='full'?'실전 모의고사':S.mode==='half'?'하프 모의고사':'단원 연습'} 문제지</p>
       <div class="phr"><span class="gyo">${esc(sub.gyo)}</span><b class="ttl">${[...nm].join(' ')}</b><span class="odd">홀수형</span></div>
       <div class="who"><span>성명</span><span class="wbox"></span><span>수험 번호</span><span class="wbox wide"></span></div>
       <p class="pinfo">${S.items.length}문항 · ${S.min}분 · ${S.items.reduce((a,x)=>a+(+x.pts||0),0)}점 만점 · ${esc(S.lvName||S.lv)} · ${S.type==='bank'?'고루 문제은행':S.type==='own'?'AI 새 문항':S.type==='var'?'유사 변형':'기출 문제'}</p></div>`}
-  function copyNote(S){return S.type==='past'?'기출 문항의 저작권은 각 출제 기관에 있습니다. 개인 학습용으로만 사용하세요.':S.type==='var'?'이 문제지에 관한 저작권은 고루에 있으며, 원본 문항의 저작권은 원저작자에게 있습니다. 무단 복제·배포를 금합니다.':'이 문제지에 관한 저작권은 고루에 있습니다. 무단 복제·배포를 금합니다.'}
+  function copyNote(S){return S.kind==='naesin'?'원본 시험지의 저작권은 학교와 출제 선생님에게 있습니다. 이 문제지는 개인 학습용으로만 쓰고 다른 사람에게 배포하지 마세요.':S.type==='past'?'기출 문항의 저작권은 각 출제 기관에 있습니다. 개인 학습용으로만 사용하세요.':S.type==='var'?'이 문제지에 관한 저작권은 고루에 있으며, 원본 문항의 저작권은 원저작자에게 있습니다. 무단 복제·배포를 금합니다.':'이 문제지에 관한 저작권은 고루에 있습니다. 무단 복제·배포를 금합니다.'}
   function pagesHTML(S,mode,forFile){const P=paginate(S,blocks(S,mode,forFile));
     return P.map((p,n)=>`<section class="pg ex-pg">${head(S,n===0,n,P.length)}<div class="pcols"><div class="pcol">${p.cols[0].map(b=>b.minh?`<div style="min-height:${b.minh}px">${b.h}</div>`:b.h).join('')}</div><div class="pcol">${p.cols[1].map(b=>b.minh?`<div style="min-height:${b.minh}px">${b.h}</div>`:b.h).join('')}</div></div>
       <div class="pf"><p class="cp">${n===0?copyNote(S):''}</p><span class="pnw"><span class="pno">${n+1}</span><span class="pof">${P.length}</span></span><span></span></div></section>`).join('')}
   function ansPagesHTML(S,total){const its=S.items,bl=[];
     const ch=a=>{const n=normAns(a);return CIRC[+n-1]||n||'?'};
-    bl.push({kind:'key',h:`<table class="akey"><tr><th>번호</th><th>정답</th><th>배점</th><th>번호</th><th>정답</th><th>배점</th></tr>${Array.from({length:Math.ceil(its.length/2)},(_,r)=>{const L=its[r],R=its[r+Math.ceil(its.length/2)];const td=x=>x?`<td>${x.no}</td><td>${esc(x.type==='short'?normAns(x.answer):ch(x.answer))}</td><td>${x.pts}</td>`:'<td></td><td></td><td></td>';return `<tr>${td(L)}${td(R)}</tr>`}).join('')}</table>`});
-    its.forEach(x=>bl.push({kind:'xp',h:`<div class="xp"><p class="xph"><b>${x.no}.</b> 정답 ${esc(x.type==='short'?normAns(x.answer):ch(x.answer))} <span>[${x.pts}점]</span>${x.concept?` · ${esc(x.concept)}`:''}</p><div>${x.explanation?fq(x.explanation,S):'해설이 없어요.'}</div></div>`}));
+    bl.push({kind:'key',h:`<table class="akey"><tr><th>번호</th><th>정답</th><th>배점</th><th>번호</th><th>정답</th><th>배점</th></tr>${Array.from({length:Math.ceil(its.length/2)},(_,r)=>{const L=its[r],R=its[r+Math.ceil(its.length/2)];const td=x=>x?`<td>${x.no}</td><td>${esc(x.type==='essay'?'서술형':x.type==='short'?(S.kind==='naesin'?String(x.answer).slice(0,14):normAns(x.answer)):ch(x.answer))}</td><td>${x.pts}</td>`:'<td></td><td></td><td></td>';return `<tr>${td(L)}${td(R)}</tr>`}).join('')}</table>`});
+    its.forEach(x=>bl.push({kind:'xp',h:`<div class="xp"><p class="xph"><b>${x.no}.</b> 정답 ${x.type==='essay'?'(서술형)':esc(x.type==='short'?(S.kind==='naesin'?String(x.answer).slice(0,40):normAns(x.answer)):ch(x.answer))} <span>[${x.pts}점]</span>${x.concept?` · ${esc(x.concept)}`:''}</p><div>${x.type==='essay'?`<p><b>모범 답안</b> ${fq(x.answer,S)}</p>`:''}${x.explanation?fq(x.explanation,S):'해설이 없어요.'}</div></div>`}));
     const P=paginate({...S,sub:'_',_small:1},bl);
     return P.map((p,n)=>`<section class="pg ans-pg"><div class="ph2"><span>정답 및 해설 · ${esc(S.sub)}</span><span class="odd2">${esc(S.d)}</span></div><div class="pcols"><div class="pcol">${p.cols[0].map(b=>b.h).join('')}</div><div class="pcol">${p.cols[1].map(b=>b.h).join('')}</div></div><div class="pf"><p class="cp"></p><span class="pnw"><span class="pno">${n+1}</span><span class="pof">${P.length}</span></span><span></span></div></section>`).join('')}
   function fitZoom(){const w=$('#pgw');if(!w)return;const z=Math.min(1,($('#wsout').clientWidth-4)/(PW+2));w.style.zoom=z}
   window.addEventListener('resize',fitZoom);
   let MODE='';
-  const sheetTitle=S=>`${S.sub} ${S.mode==='full'?'실모':S.mode==='half'?'하프모':'단원 연습'} · ${S.lvName||S.lv} · ${S.d}`;
-  function showSheet(S,mode){CUR=S;MODE=mode||'';const saved=SHEETS.some(x=>x.id===S.id);
-    $('#wsout').innerHTML=(EXAM?`<div class="exbar" id="exbar"><span>${esc(S.sub)} ${S.mode==='full'?'실모':S.mode==='half'?'하프모':'연습'} · <span id="exdone">${EXAM.ans.filter(Boolean).length}</span>/${S.items.length} 응답</span><span class="tm" id="extm"></span><span>${EXAM.done?'':'<button type="button" id="exsub">제출하고 채점</button> '}<button type="button" id="exquit" style="background:transparent;color:inherit;border:1px solid currentColor">${EXAM.done?'문제지로 돌아가기':'그만두기'}</button></span></div>`:'')
+  const sheetTitle=S=>S.kind==='naesin'?`${S.title||S.sub+' 내신'} · ${S.d}`:`${S.sub} ${S.mode==='full'?'실모':S.mode==='half'?'하프모':'단원 연습'} · ${S.lvName||S.lv} · ${S.d}`;
+  function showSheet(S,mode){CUR=S;MODE=mode||'';{const o=$('#wsout');if(S.kind==='naesin'){const h=$('#nshost');if(o.parentElement!==h)h.appendChild(o)}else if(o.previousSibling!==WSANCHOR)WSANCHOR.after(o)}const saved=SHEETS.some(x=>x.id===S.id);
+    $('#wsout').innerHTML=(EXAM?`<div class="exbar" id="exbar"><span>${esc(S.sub)} ${mlab(S)} · <span id="exdone">${EXAM.ans.filter(Boolean).length}</span>/${S.items.length} 응답</span><span class="tm" id="extm"></span><span>${EXAM.done?'':'<button type="button" id="exsub">제출하고 채점</button> '}<button type="button" id="exquit" style="background:transparent;color:inherit;border:1px solid currentColor">${EXAM.done?'문제지로 돌아가기':'그만두기'}</button></span></div>`:'')
       +(EXAM&&EXAM.done?resultHTML():'')
       +(!EXAM?`<div class="tbtns noprint" style="margin-top:12px"><button type="button" class="go" id="wsexam" style="padding:0 18px">타이머 켜고 시험 보기 (${S.min}분)</button><button type="button" class="sbtn" id="wskey">${MODE==='key'?'정답 숨기기':'정답·해설 보기'}</button><button type="button" class="sbtn" id="wsfile">파일 받기 (문제지+답지 · 인쇄·PDF)</button><button type="button" class="sbtn" id="wssave"${saved?' disabled':''}>${saved?'보관함에 저장됨':'보관함에 저장'}</button></div>`:'')
       +`<div class="pgw" id="pgw">${pagesHTML(S,MODE)}${MODE==='key'?ansPagesHTML(S):''}</div>`;
     fitZoom();bindSheet()}
   function fileHTML(S,mode){const t=sheetTitle(S);
     return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(t)}</title><style>body{margin:0;background:#8a8a8a}.pgw{display:grid;gap:18px;justify-content:center;padding:18px}${PCSS}.bar{position:sticky;top:0;z-index:9;background:#1a1817;color:#fff;padding:10px 14px;text-align:center;font:14px system-ui,sans-serif}.bar button{margin-left:10px;font-size:15px;padding:8px 18px;border-radius:8px;border:0;cursor:pointer;font-weight:700}@page{size:A4;margin:0}@media print{body.only-ex .ans-pg,body.only-ans .ex-pg{display:none!important}body{background:#fff}.bar{display:none}.pgw{padding:0;gap:0;display:block}.pg{box-shadow:none;height:290mm;min-height:0;overflow:hidden;break-after:page;page-break-after:always;margin:0 auto}.pg:last-child{break-after:auto;page-break-after:auto}}</style></head><body><div class="bar">인쇄 창의 '대상'에서 'PDF로 저장'을 고르면 PDF가 돼요.<button onclick="document.body.className='only-ex';print()">문제지 인쇄·PDF</button><button onclick="document.body.className='only-ans';print()">답지 인쇄·PDF</button><button onclick="document.body.className='';print()">모두</button></div><div class="pgw">${pagesHTML(S,'',true)}${ansPagesHTML(S)}</div></body></html>`}
-  async function saveFile(S,mode){const name=`고루_${S.sub}_${S.mode==='full'?'실모':S.mode==='half'?'하프모':'단원연습'}_문제지와답지_${S.d}.html`;
+  async function saveFile(S,mode){const name=`고루_${S.sub}_${S.kind==='naesin'?'내신'+(S.type==='var'?'변형':'예상'):S.mode==='full'?'실모':S.mode==='half'?'하프모':'단원연습'}_문제지와답지_${S.d}.html`.replace(/[^\w가-힣ⅠⅡ._-]/g,'_');
     try{const dl=IN_CLAUDE()?await claude.use('downloads'):null;const data=fileHTML(S,mode);
-      if(dl){await dl.save({filename:name,data});$('#wsmsg').textContent='문제지와 답지를 한 파일로 저장했어요. 파일을 열고 위의 "문제지 인쇄·PDF" 또는 "답지 인쇄·PDF"를 누르면 A4로 인쇄하거나 PDF로 저장할 수 있어요.';return}
-      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/html'}));a.download=name;document.body.appendChild(a);a.click();a.remove();$('#wsmsg').textContent='파일을 저장했어요.'}
-    catch(_){$('#wsmsg').textContent='파일 저장이 취소됐거나 이 화면에서 쓸 수 없어요.'}}
+      if(dl){await dl.save({filename:name,data});wmsg('문제지와 답지를 한 파일로 저장했어요. 파일을 열고 위의 "문제지 인쇄·PDF" 또는 "답지 인쇄·PDF"를 누르면 A4로 인쇄하거나 PDF로 저장할 수 있어요.');return}
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/html'}));a.download=name;document.body.appendChild(a);a.click();a.remove();wmsg('파일을 저장했어요.')}
+    catch(_){wmsg('파일 저장이 취소됐거나 이 화면에서 쓸 수 없어요.')}}
   function drawSheetsBox(){const box=document.getElementById('bxsheets');if(!box)return;const n=document.getElementById('bxn-sheets');if(n)n.textContent=SHEETS.length;
-    box.innerHTML=SHEETS.length?SHEETS.map(x=>`<div class="prow"><div class="t"><b>${esc(x.title||sheetTitle(x))}</b><br><small class="note">${x.items.length}문항 · ${x.min}분 · ${x.type==='bank'?'고루 문제은행':x.type==='own'?'AI 새 문항':x.type==='var'?'유사 변형':'기출 문제'}</small></div><div class="acts"><button type="button" class="sbtn shopen" data-id="${esc(x.id)}">문제지</button><button type="button" class="sbtn shopen" data-id="${esc(x.id)}" data-key="1">답지</button><button type="button" class="rm shdel" data-id="${esc(x.id)}">삭제</button></div></div>`).join(''):'<p class="empty2">아직 저장한 문제지가 없어요. 수능 대비 탭에서 만든 문제지를 저장해 보세요.</p>'}
-  document.addEventListener('click',e=>{const o=e.target.closest('.shopen');if(o){const x=SHEETS.find(y=>y.id===o.dataset.id);if(!x)return;EXAM=null;location.hash='#csat';setTimeout(()=>{showSheet(x,o.dataset.key?'key':'');try{$('#wsout').scrollIntoView({behavior:'smooth'})}catch(_){}},60);return}
+    box.innerHTML=SHEETS.length?SHEETS.map(x=>`<div class="prow"><div class="t"><b>${esc(x.title||sheetTitle(x))}</b><br><small class="note">${x.items.length}문항 · ${x.min}분 · ${x.kind==='naesin'?'내신 '+(x.type==='var'?'변형 문제':'예상 문제'):x.type==='bank'?'고루 문제은행':x.type==='own'?'AI 새 문항':x.type==='var'?'유사 변형':'기출 문제'}</small></div><div class="acts"><button type="button" class="sbtn shopen" data-id="${esc(x.id)}">문제지</button><button type="button" class="sbtn shopen" data-id="${esc(x.id)}" data-key="1">답지</button><button type="button" class="rm shdel" data-id="${esc(x.id)}">삭제</button></div></div>`).join(''):'<p class="empty2">아직 저장한 문제지가 없어요. 수능 대비 탭에서 만든 문제지를 저장해 보세요.</p>'}
+  document.addEventListener('click',e=>{const o=e.target.closest('.shopen');if(o){const x=SHEETS.find(y=>y.id===o.dataset.id);if(!x)return;EXAM=null;location.hash=x.kind==='naesin'?'#naesin':'#csat';setTimeout(()=>{showSheet(x,o.dataset.key?'key':'');try{$('#wsout').scrollIntoView({behavior:'smooth'})}catch(_){}},60);return}
     const d=e.target.closest('.shdel');if(!d)return;if(!d.dataset.sure){d.dataset.sure='1';d.textContent='정말 삭제?';return}SHEETS=SHEETS.filter(x=>x.id!==d.dataset.id);saveList('goru-sheets-v1','sheets',SHEETS);drawSheetsBox()});
   function bindSheet(){
     const f1=$('#wsfile');if(f1)f1.onclick=()=>saveFile(CUR,'');
-    const sv=$('#wssave');if(sv)sv.onclick=()=>{if(!CUR.id)CUR.id='w'+Date.now().toString(36);if(!SHEETS.some(x=>x.id===CUR.id)){SHEETS=[{...CUR,title:sheetTitle(CUR)},...SHEETS].slice(0,30);saveList('goru-sheets-v1','sheets',SHEETS)}sv.disabled=true;sv.textContent='보관함에 저장됨';drawSheetsBox();$('#wsmsg').textContent='문제지와 답지를 함께 보관함에 저장했어요. 내 보관함 → 저장한 문제지에서 문제지·답지를 따로 열 수 있어요.'};
+    const sv=$('#wssave');if(sv)sv.onclick=()=>{if(!CUR.id)CUR.id='w'+Date.now().toString(36);if(!SHEETS.some(x=>x.id===CUR.id)){SHEETS=[{...CUR,title:sheetTitle(CUR)},...SHEETS].slice(0,30);saveList('goru-sheets-v1','sheets',SHEETS)}sv.disabled=true;sv.textContent='보관함에 저장됨';drawSheetsBox();wmsg('문제지와 답지를 함께 보관함에 저장했어요. 내 보관함 → 저장한 문제지에서 문제지·답지를 따로 열 수 있어요.')};
     const k=$('#wskey');if(k)k.onclick=()=>showSheet(CUR,k.textContent==='정답 숨기기'?'':'key');
     const ex=$('#wsexam');if(ex)ex.onclick=startExam;
     const sb=$('#exsub');if(sb)sb.onclick=()=>{if(!sb.dataset.sure&&EXAM.ans.filter(Boolean).length<CUR.items.length){sb.dataset.sure='1';sb.textContent='안 푼 문항이 있어요. 그래도 제출';return}finishExam(false)};
@@ -2370,18 +2509,18 @@ if(document.getElementById('wsf')){
     tick()}
   $('#wsout').addEventListener('click',e=>{const b=e.target.closest('.bub');if(!b||!EXAM||EXAM.done)return;const k=+b.dataset.k,v=b.dataset.v;EXAM.ans[k]=EXAM.ans[k]===v?'':v;
     b.parentElement.querySelectorAll('.bub').forEach(x=>x.setAttribute('aria-pressed',EXAM.ans[k]===x.dataset.v));$('#exdone').textContent=EXAM.ans.filter(Boolean).length});
-  $('#wsout').addEventListener('input',e=>{const i=e.target.closest('.sin');if(!i||!EXAM)return;EXAM.ans[+i.dataset.k]=i.value.replace(/[^\d-]/g,'').slice(0,4);$('#exdone').textContent=EXAM.ans.filter(Boolean).length});
+  $('#wsout').addEventListener('input',e=>{const t=e.target.closest('.ein');if(t&&EXAM){EXAM.ans[+t.dataset.k]=t.value.slice(0,1500);$('#exdone').textContent=EXAM.ans.filter(Boolean).length;return}const i=e.target.closest('.sin');if(!i||!EXAM)return;EXAM.ans[+i.dataset.k]=CUR&&CUR.kind==='naesin'?i.value.slice(0,60):i.value.replace(/[^\d-]/g,'').slice(0,4);$('#exdone').textContent=EXAM.ans.filter(Boolean).length});
   function startExam(){EXAM={start:Date.now(),limit:CUR.min*60,ans:CUR.items.map(()=>''),done:false};showSheet(CUR,'');clearInterval(TMR);TMR=setInterval(tick,1000);try{$('#exbar').scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}}
   function tick(){const t=$('#extm');if(!t||!EXAM)return;if(EXAM.done){t.textContent='채점 완료';return}const left=Math.max(0,EXAM.limit-Math.floor((Date.now()-EXAM.start)/1000));
     t.textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;t.classList.toggle('low',left<=300);if(left===0)finishExam(true)}
   function finishExam(timeout){clearInterval(TMR);EXAM.done=true;EXAM.used=Math.min(EXAM.limit,Math.floor((Date.now()-EXAM.start)/1000));EXAM.timeout=timeout;
-    const its=CUR.items;let sc=0,tot=0,ok=0;const by={};its.forEach((x,k)=>{const r=normAns(EXAM.ans[k])===normAns(x.answer)&&EXAM.ans[k]!=='';tot+=+x.pts;if(r){sc+=+x.pts;ok++}const g=by[x.a]=by[x.a]||{n:0,ok:0};g.n++;if(r)g.ok++});
+    const its=CUR.items;let sc=0,tot=0,ok=0;const by={};its.forEach((x,k)=>{if(x.type==='essay')return;const r=normAns(EXAM.ans[k])===normAns(x.answer)&&EXAM.ans[k]!=='';tot+=+x.pts;if(r){sc+=+x.pts;ok++}const g=by[x.a]=by[x.a]||{n:0,ok:0};g.n++;if(r)g.ok++});
     EXAM.sc=sc;EXAM.tot=tot;EXAM.ok=ok;EXAM.by=by;
-    RESULTS=[{id:'x'+Date.now().toString(36),d:todayS(),sub:CUR.sub,mode:CUR.mode,lv:CUR.lvName||CUR.lv,sc,tot,ok,n:its.length,used:EXAM.used,limit:EXAM.limit,wrong:its.filter((x,k)=>normAns(EXAM.ans[k])!==normAns(x.answer)).map(x=>x.no)},...RESULTS].slice(0,100);
+    RESULTS=[{id:'x'+Date.now().toString(36),d:todayS(),sub:CUR.sub,mode:CUR.mode,lv:CUR.lvName||CUR.lv,sc,tot,ok,n:its.length,used:EXAM.used,limit:EXAM.limit,wrong:its.filter((x,k)=>x.type!=='essay'&&normAns(EXAM.ans[k])!==normAns(x.answer)).map(x=>x.no)},...RESULTS].slice(0,100);
     saveList('goru-results-v1','results',RESULTS);showSheet(CUR,'');try{$('#exbar').scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}
-    if(typeof MYLOG!=='undefined'){MYLOG=[{id:'l'+Date.now().toString(36),d:todayS(),t:`${CUR.sub} ${CUR.mode==='full'?'실모':CUR.mode==='half'?'하프모':'단원 연습'} ${sc}/${tot}점`,m:`${ok}/${its.length}문항 정답 · ${Math.round(EXAM.used/60)}분`,c:'기타'},...MYLOG];saveList('goru-log-v1','log',MYLOG);try{drawTimeline()}catch(_){}}}
+    if(typeof MYLOG!=='undefined'){MYLOG=[{id:'l'+Date.now().toString(36),d:todayS(),t:`${CUR.sub} ${mlab(CUR)} ${sc}/${tot}점`,m:`${ok}/${its.length}문항 정답 · ${Math.round(EXAM.used/60)}분`,c:'기타'},...MYLOG];saveList('goru-log-v1','log',MYLOG);try{drawTimeline()}catch(_){}}}
   function resultHTML(){const E=EXAM,m=Math.floor(E.used/60),s=E.used%60;
-    return `<div class="result"><span>${E.timeout?'⏰ 시간이 끝나서 자동으로 채점했어요.':'채점 결과'}</span><span class="sc">${E.sc} / ${E.tot}점</span>${E.tot!==100&&E.tot!==50?`<span>100점으로 환산하면 ${Math.round(E.sc/E.tot*100)}점</span>`:''}<span>${E.ok}/${CUR.items.length}문항 정답 · 걸린 시간 ${m}분 ${s}초 (제한 ${CUR.min}분)</span>
+    return `<div class="result"><span>${E.timeout?'⏰ 시간이 끝나서 자동으로 채점했어요.':'채점 결과'}</span><span class="sc">${E.sc} / ${E.tot}점</span>${CUR.items.some(x=>x.type==='essay')?`<span>서술형 ${CUR.items.filter(x=>x.type==='essay').length}문항은 점수에서 빼고 채점했어요. 모범 답안을 보고 직접 채점하세요.</span>`:''}${E.tot!==100&&E.tot!==50&&E.tot>0?`<span>100점으로 환산하면 ${Math.round(E.sc/E.tot*100)}점</span>`:''}<span>${E.ok}/${CUR.items.filter(x=>x.type!=='essay').length}문항 정답 · 걸린 시간 ${m}분 ${s}초 (제한 ${CUR.min}분)</span>
     <table><tr><th>영역</th><th>정답률</th></tr>${Object.entries(E.by).map(([a,g])=>`<tr><td>${esc(a)}</td><td>${g.ok}/${g.n} (${Math.round(g.ok/g.n*100)}%)</td></tr>`).join('')}</table>
     <span class="note">틀린 문항은 아래 문제지에 빨간색으로 표시되고 해설이 열려 있어요. 시험 기록은 '내 활동 기록'에도 남아요.</span></div>`}
   function drawHist(){$('#wshist').innerHTML=RESULTS.length?`<div class="plist">${RESULTS.slice(0,15).map(r=>`<div class="prow"><div class="t"><b>${esc(r.sub)} ${r.mode==='full'?'실모':r.mode==='half'?'하프모':'단원 연습'} · ${r.sc}/${r.tot}점</b> <small class="note">${esc(r.d)} · ${esc(r.lv)} · ${r.ok}/${r.n}문항 · ${Math.round(r.used/60)}분${r.wrong&&r.wrong.length?' · 틀린 번호 '+r.wrong.slice(0,12).join(', '):''}</small></div></div>`).join('')}</div>`:'<p class="empty2">아직 본 시험이 없어요.</p>'}
@@ -2447,6 +2586,139 @@ JSON으로만 답해: {"passage":"세트 지문(세트가 아니면 빈 문자�
   syncList('goru-sheets-v1','sheets',()=>SHEETS,v=>{SHEETS=v.filter(x=>x&&x.id&&Array.isArray(x.items))},drawSheetsBox);
   drawSheetsBox();window.addEventListener('hashchange',()=>{if((location.hash||'').startsWith('#box'))drawSheetsBox()});
   syncList('goru-results-v1','results',()=>RESULTS,v=>{RESULTS=v.filter(x=>x&&x.id)},drawHist);
+  /* ---------- 내신 대비: 내 시험지 · 출제 경향 · 기말 예상 · 변형 문제 (올린 사람만 보기) ---------- */
+  window.GORU_SHEETS=()=>SHEETS;
+  let EXAMS=[],TEACH=[],NSSTOP=false;
+  const nsLocked=()=>AUTH.can&&!AUTH.on;
+  const exName=x=>`${x.year?x.year+'년 ':''}${x.grade?x.grade+'학년 ':''}${x.term||''} ${x.sub||''}`.replace(/\s+/g,' ').trim();
+  const nsmsg=t=>{$('#nsmsg').textContent=t};
+  const arr=(v,n=8)=>Array.isArray(v)?v.map(s=>String(s).slice(0,240)).filter(Boolean).slice(0,n):[];
+  const LVN={'-2':'중간보다 훨씬 쉽게','-1':'중간보다 조금 쉽게','0':'중간과 비슷하게','1':'중간보다 조금 어렵게','2':'중간보다 훨씬 어렵게'};
+  function anaHTML(a){if(!a)return '';const li=v=>arr(v).map(s=>`<li>${esc(s)}</li>`).join('');
+    return `<div class="ana"><p>${esc(String(a.summary||'').slice(0,600))}</p><dl>
+      ${a.mc!=null||a.essay!=null?`<dt>문항 구성</dt><dd>객관식 ${esc(String(a.mc??'?'))} · 서술형·단답형 ${esc(String(a.essay??'?'))}</dd>`:''}
+      ${a.difficulty?`<dt>난이도</dt><dd>${esc(String(a.difficulty).slice(0,200))}</dd>`:''}
+      ${Array.isArray(a.units)&&a.units.length?`<dt>단원별 문항</dt><dd>${a.units.slice(0,12).map(u=>`${esc(String(u.unit||'').slice(0,40))} ${esc(String(u.n??''))}`).join(' · ')}</dd>`:''}
+      ${arr(a.types).length?`<dt>자주 나온 유형</dt><dd><ul>${li(a.types)}</ul></dd>`:''}
+      ${arr(a.sources).length?`<dt>문항 출처 (추정)</dt><dd><ul>${li(a.sources)}</ul></dd>`:''}
+      ${arr(a.style).length?`<dt>출제 스타일</dt><dd><ul>${li(a.style)}</ul></dd>`:''}
+      ${arr(a.killer).length?`<dt>변별 문항</dt><dd><ul>${li(a.killer)}</ul></dd>`:''}
+      ${arr(a.consistent).length?`<dt>매번 비슷한 점</dt><dd><ul>${li(a.consistent)}</ul></dd>`:''}
+      ${arr(a.changes).length?`<dt>시험마다 달라진 점</dt><dd><ul>${li(a.changes)}</ul></dd>`:''}
+      ${arr(a.predict).length?`<dt>다음 시험 예상</dt><dd><ul>${li(a.predict)}</ul></dd>`:''}
+      ${arr(a.tips).length?`<dt>대비 팁</dt><dd><ul>${li(a.tips)}</ul></dd>`:''}</dl></div>`}
+  function drawExams(){const L=$('#nslist');if(!L)return;
+    L.innerHTML=EXAMS.length?EXAMS.map(x=>`<div class="prow nsrow"><div class="t"><b>${esc(exName(x))}</b><br><small class="note">${x.teacher?'출제: '+esc(x.teacher)+' 선생님 · ':''}${x.fileIds&&x.fileIds.length?'파일 '+x.fileIds.length+'개':'붙여넣은 글'} · ${esc(x.added)}</small>${x.ana?anaHTML(x.ana):''}</div><div class="acts"><button type="button" class="sbtn nsana" data-id="${x.id}">${x.ana?'다시 분석':'경향 분석'}</button><button type="button" class="sbtn nsvar" data-id="${x.id}">변형 문제</button><button type="button" class="sbtn nsdel" data-id="${x.id}">삭제</button></div></div>`).join(''):'<p class="empty2">아직 올린 시험지가 없어요.</p>';
+    const ts=[...new Set(EXAMS.map(x=>x.teacher).filter(Boolean))];
+    $('#nsteach').innerHTML=ts.length?ts.map(t=>`<option>${esc(t)}</option>`).join(''):'<option value="">출제 선생님을 적은 시험지가 없어요</option>';
+    const tv=$('#nsteach').value,ta=TEACH.find(x=>x.t===tv);$('#nstout').innerHTML=ta?`<p class="note">${esc(ta.d)} 분석 · 시험지 ${ta.n}개 바탕</p>`+anaHTML(ta.ana):'';
+    $('#nsbase').innerHTML=EXAMS.length?EXAMS.map(x=>`<option value="${x.id}">${esc(exName(x))}${x.teacher?' · '+esc(x.teacher):''}</option>`).join(''):'<option value="">먼저 시험지를 올려 주세요</option>';
+    const vs=$('#nsvsrc'),keep=vs.value;vs.innerHTML='<option value="">붙여넣은 문제 쓰기</option>'+(EXAMS.length?'<optgroup label="내 시험지">'+EXAMS.map(x=>`<option value="e:${x.id}">${esc(exName(x))}</option>`).join('')+'</optgroup>':'')+(MYFILES.length?'<optgroup label="보관함 파일">'+MYFILES.map(x=>`<option value="f:${x.id}">${esc(x.name)}</option>`).join('')+'</optgroup>':'');if([...vs.options].some(o=>o.value===keep))vs.value=keep;
+    const fp=$('#nsfpick'),k2=fp.value;fp.innerHTML='<option value="">보관함 파일에서 고르기 (선택)</option>'+MYFILES.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');if([...fp.options].some(o=>o.value===k2))fp.value=k2;
+    $('#nslock').hidden=!nsLocked()}
+  window.addEventListener('goru-files',drawExams);window.addEventListener('goru-auth',drawExams);
+  $('#nsteach').addEventListener('change',drawExams);
+  window.addEventListener('goru-nsfile',e=>{const d=e.detail||{};drawExams();
+    if(d.to==='exam'){$('#nsfpick').value=d.id;try{$('#nsf').scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}nsmsg('보관함 파일을 골라 뒀어요. 과목과 시험 정보를 적고 저장하세요.')}
+    if(d.to==='var'){$('#nsvsrc').value='f:'+d.id;try{$('#nsvf').scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}}});
+  $('#nsf').addEventListener('submit',async e=>{e.preventDefault();const sub=$('#nssub').value.trim();if(!sub){nsmsg('과목을 적어 주세요.');return}
+    const fs=[...$('#nsfile').files],pick=$('#nsfpick').value,paste=$('#nstext').value.trim();if(!fs.length&&!pick&&!paste){nsmsg('시험지 파일을 올리거나 문제를 붙여넣어 주세요.');return}
+    const btn=e.target.querySelector('button.go');btn.disabled=true;nsmsg('저장하는 중… (PDF는 글자를 뽑느라 조금 걸려요)');
+    const ids=[];if(fs.length){const r=await addFiles(fs);r.filter(x=>x.id).forEach(x=>ids.push(x.id))}if(pick&&!ids.includes(pick))ids.push(pick);
+    const txt=[...ids.map(id=>(MYFILES.find(x=>x.id===id)||{}).text||''),paste].filter(Boolean).join('\n\n');
+    EXAMS=[{id:'e'+Date.now().toString(36),sub:sub.slice(0,30),grade:$('#nsgrade').value,term:$('#nsterm').value,year:$('#nsyear').value.slice(0,4),teacher:$('#nsteacher').value.trim().slice(0,20),fileIds:ids,text:txt.slice(0,8000),added:todayS(),ana:null},...EXAMS].slice(0,30);
+    saveList('goru-exams-v1','exams',EXAMS);$('#nsfile').value='';$('#nstext').value='';$('#nsfpick').value='';btn.disabled=false;drawExams();nsmsg('시험지를 저장했어요. 아래 목록에서 "경향 분석"을 눌러 보세요.')});
+  async function examInput(x){let text='';const images=[];for(const id of x.fileIds||[]){const r=MYFILES.find(f=>f.id===id);if(!r)continue;const f=await fileForAI(r,{images:!!SAMPLE,maxPages:6});text+=(f.text?f.text+'\n\n':'');images.push(...f.images)}
+    if(!text)text=x.text||'';return {text:text.slice(0,20000),images:images.slice(0,8)}}
+  async function nsAI(prompt,images,tier){if(nsLocked())throw {message:'로그인하면 쓸 수 있어요.',login:1};
+    if(SAMPLE){let im=images&&images.length?images:null;if(im){try{const L=SAMPLE.limits?await SAMPLE.limits():null;if(!L||!L.images)im=null}catch(_){im=null}}
+      const o={modelTier:tier||'default'};if(im)o.images=im.slice(0,8);return await SAMPLE.json(prompt,o)}
+    return await askAI(prompt)}
+  const errMsg=err=>err&&err.code==='rate_limited'?'잠시 후 다시 시도해 주세요.':err&&err.code==='not_granted'?'AI 사용이 허용되지 않았어요.':(err&&err.message)||'만들지 못했어요.';
+  async function analyze(x){const inp=await examInput(x);if(!inp.text&&!inp.images.length)throw {message:'시험지에서 읽을 글자가 없어요. 사진 시험지는 Claude 안에서 열었을 때만 읽을 수 있어요. 문제를 붙여넣거나 글자가 있는 PDF로 올려 주세요.'};
+    const P=`너는 한국 고등학교 내신 시험을 분석하는 선생님이야. 아래는 학생이 올린 학교 시험지야.
+[정보] 과목: ${x.sub} / 시험: ${exName(x)} / 출제 선생님: ${x.teacher||'모름'}
+[시험지 글자]${inp.text?'\n'+inp.text:' (글자가 없어서 첨부한 그림을 읽어)'}${inp.text&&inp.images.length?'\n(수식·그림은 첨부한 시험지 그림을 함께 봐)':''}
+문항을 그대로 옮겨 적지 말고 출제 스타일과 경향만 정리해. 학생에게 말하듯 '~해요'체로, 항목마다 짧게 써.
+JSON만 출력: {"summary":"두세 문장 총평","mc":객관식 문항 수(숫자),"essay":서술형·단답형 문항 수(숫자),"difficulty":"쉬움/보통/어려움 중 하나와 이유 한 줄","units":[{"unit":"단원","n":문항 수}],"types":["자주 나온 문제 유형"],"sources":["교과서·학습지·모의고사 변형 등 문항 출처 추정"],"style":["출제 스타일 특징 (계산량, 함정, 서술형 채점 포인트 등)"],"killer":["변별 문항의 특징"],"tips":["다음 시험 대비 팁"]}`;
+    const a=await nsAI(P,inp.images,'complex');if(!a||typeof a!=='object')throw {message:'분석 결과를 읽지 못했어요. 다시 눌러 주세요.'};
+    x.ana={summary:String(a.summary||'').slice(0,600),mc:Number.isFinite(+a.mc)?+a.mc:null,essay:Number.isFinite(+a.essay)?+a.essay:null,difficulty:String(a.difficulty||'').slice(0,200),units:Array.isArray(a.units)?a.units.slice(0,12).map(u=>({unit:String(u&&u.unit||'').slice(0,40),n:+(u&&u.n)||0})):[],types:arr(a.types),sources:arr(a.sources),style:arr(a.style),killer:arr(a.killer),tips:arr(a.tips),d:todayS()};
+    saveList('goru-exams-v1','exams',EXAMS);drawExams();return x.ana}
+  const nsLogin=async err=>{if(err&&err.login){nsmsg('로그인하면 쓸 수 있어요. 로그인할게요.');try{localStorage.removeItem(LOKEY)}catch(_){}await doLogin();return true}return false};
+  $('#nslist').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!b.dataset.id)return;const x=EXAMS.find(y=>y.id===b.dataset.id);if(!x)return;
+    if(b.classList.contains('nsdel')){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='정말 삭제?';return}EXAMS=EXAMS.filter(y=>y.id!==x.id);saveList('goru-exams-v1','exams',EXAMS);drawExams();nsmsg('시험지 기록을 지웠어요. 원본 파일은 내 보관함 → 내 자료 파일에 남아 있어요.');return}
+    if(b.classList.contains('nsvar')){$('#nsvsrc').value='e:'+x.id;try{$('#nsvf').scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}return}
+    if(b.classList.contains('nsana')){b.disabled=true;b.textContent='분석 중…';nsmsg(`${exName(x)} 시험지를 분석하고 있어요. 30초~1분쯤 걸려요.`);
+      try{await analyze(x);nsmsg('분석했어요. 출제 선생님별 경향은 아래에서 볼 수 있어요.')}catch(err){if(!(await nsLogin(err)))nsmsg(errMsg(err))}finally{b.disabled=false;drawExams()}}});
+  $('#nstbtn').addEventListener('click',async e=>{const t=$('#nsteach').value;if(!t){nsmsg('시험지를 올릴 때 출제 선생님 이름을 적어 주세요.');return}const b=e.currentTarget;b.disabled=true;
+    try{const xs=EXAMS.filter(x=>x.teacher===t);for(const x of xs)if(!x.ana){nsmsg(`${exName(x)}부터 분석하는 중…`);await analyze(x)}
+      nsmsg(`${t} 선생님 시험 ${xs.length}개의 경향을 모으는 중…`);
+      const P=`너는 한국 고등학교 내신 시험 분석가야. 같은 선생님(${t})이 낸 시험 ${xs.length}개의 분석 결과야.
+${xs.map(x=>`[${exName(x)}]\n${JSON.stringify(x.ana)}`).join('\n\n')}
+이 선생님의 출제 경향을 학생에게 말하듯 '~해요'체로 정리해. 시험이 하나뿐이면 그 시험을 바탕으로 조심스럽게 예상해.
+JSON만 출력: {"summary":"두세 문장","consistent":["매번 비슷한 점"],"changes":["시험마다 달라진 점"],"predict":["다음 시험 예상"],"tips":["대비 팁"]}`;
+      const a=await nsAI(P,null,'complex');if(!a)throw {message:'분석 결과를 읽지 못했어요.'};
+      const ana={summary:String(a.summary||'').slice(0,600),consistent:arr(a.consistent),changes:arr(a.changes),predict:arr(a.predict),tips:arr(a.tips)};
+      TEACH=[{t,d:todayS(),n:xs.length,ana},...TEACH.filter(y=>y.t!==t)].slice(0,20);saveList('goru-nsteach-v1','nsteach',TEACH);drawExams();nsmsg(`${t} 선생님 경향을 정리했어요.`)}
+    catch(err){if(!(await nsLogin(err)))nsmsg(errMsg(err))}finally{b.disabled=false}});
+  /* 문항 정리 */
+  function nsItem(r,b){const mc=b.type==='mc';let ans=String(r&&r.answer!=null?r.answer:'').slice(0,1500);if(mc){ans=normAns(ans);if(!/^[1-5]$/.test(ans))ans=''}
+    return {no:b.no,a:String(r&&r.unit||b.a||'').slice(0,30)||b.a,type:b.type,pts:b.pts,q:String(r&&r.q||'').slice(0,3000),choices:mc&&r&&Array.isArray(r.choices)?r.choices.slice(0,5).map(c=>String(c).slice(0,300)):[],answer:ans,explanation:String(r&&r.explanation||'').slice(0,2500),concept:String(r&&r.concept||'').slice(0,80),passage:'',pg:'',sec:b.a}}
+  async function genChunks(bp,mk,label){const out=[];const per=5;
+    for(let i=0;i<bp.length;i+=per){if(NSSTOP)break;const ch=bp.slice(i,i+per);$('#nsmsg').innerHTML=`${esc(label)} 만드는 중… ${out.length}/${bp.length}<div class="genbar"><i style="width:${Math.round(out.length/bp.length*100)}%"></i></div>`;
+      let r=null;for(let t=0;t<2&&!r;t++){try{r=await nsAI(mk(ch,out),null)}catch(e){if(e&&(e.login||e.code==='not_granted'||e.code==='rate_limited')||t===1)throw e}}
+      const items=r&&Array.isArray(r.items)?r.items:[];ch.forEach((b,j)=>{const x=items.find(y=>+y.no===b.no)||items[j];if(x&&x.q)out.push(nsItem(x,b))})}
+    return out.map((x,i)=>({...x,no:i+1}))}
+  const RULES=`규칙: 원본 문항을 그대로 베끼지 말고 상황·수치·표현을 새로 만들어. 정답이 하나로 정해지게 하고 스스로 끝까지 검산해. 5지선다는 보기 5개, 정답은 1~5 숫자. 서술형은 answer에 모범 답안과 채점 기준을 짧게 써. 수식은 LaTeX 형식으로 쓰되 달러 기호는 쓰지 마. 조건은 줄을 바꿔 (가), (나)로 써.`;
+  $('#nsff').addEventListener('submit',async e=>{e.preventDefault();const x=EXAMS.find(y=>y.id===$('#nsbase').value);if(!x){nsmsg('바탕이 될 중간고사 시험지를 먼저 올려 주세요.');return}
+    const range=$('#nsrange').value.trim();if(!range){nsmsg('기말고사 범위를 적어 주세요.');return}
+    const lv=document.querySelector('input[name=nslv]:checked').value,lvt=LVN[lv],m=Math.max(0,Math.min(30,+$('#nsmc').value||0)),es=Math.max(0,Math.min(10,+$('#nses').value||0));if(!m&&!es){nsmsg('문항 수를 정해 주세요.');return}
+    const btn=e.target.querySelector('button.go');btn.disabled=true;NSSTOP=false;$('#nsstop').hidden=false;
+    try{if(!x.ana){nsmsg('중간고사부터 분석하는 중…');await analyze(x)}const inp=await examInput(x);
+      const esT=es?Math.min(40,es*6):0,esEach=es?Math.round(esT/es*10)/10:0,mcEach=m?Math.round((100-esT)/m*10)/10:0;
+      const bp=[...Array.from({length:m},(_,i)=>({no:i+1,type:'mc',pts:mcEach,a:x.sub})),...Array.from({length:es},(_,i)=>({no:m+i+1,type:'essay',pts:esEach,a:x.sub}))];
+      const mk=(ch,prev)=>`너는 ${x.sub} 내신 출제 선생님이야. 아래 중간고사 분석과 시험지를 참고해서, 같은 선생님 스타일로 기말고사 예상 문제를 만들어.
+[중간고사 분석] ${JSON.stringify(x.ana)}
+[중간고사 시험지 일부] ${(inp.text||x.text||'').slice(0,6000)}
+[기말고사 범위] ${range.slice(0,800)}
+[난이도] ${lvt}
+${prev.length?`[이미 만든 문항의 개념] ${prev.map(p=>p.concept).filter(Boolean).join(', ')} (겹치지 않게)`:''}
+${RULES}
+만들 문항:
+${ch.map(b=>`- ${b.no}번: ${b.type==='mc'?'5지선다':'서술형'} ${b.pts}점`).join('\n')}
+JSON만 출력: {"items":[{"no":번호,"q":"문제","choices":["보기 5개, 서술형이면 빈 배열"],"answer":"정답","explanation":"풀이","concept":"개념","unit":"단원"}]}`;
+      const items=await genChunks(bp,mk,'기말 예상 문제');if(!items.length)throw {message:'문항을 만들지 못했어요. 다시 시도해 주세요.'};
+      const nextT=x.term&&x.term.includes('중간')?x.term.replace('중간','기말'):'기말';
+      const S={kind:'naesin',sub:x.sub,head:'기말 예상 문제',top:`${x.grade?x.grade+'학년 ':''}${nextT}고사 대비`,title:`${x.sub} ${nextT} 예상 (${lvt})`,mode:'naesin',lv:lvt,lvName:lvt,type:'own',items,min:Math.max(10,+$('#nsmin').value||50),d:todayS()};
+      if(items.length<bp.length)S.min=Math.max(5,Math.round(S.min*items.length/bp.length));
+      EXAM=null;showSheet(S,'');nsmsg(items.length<bp.length?`${items.length}문항까지 만들고 멈췄어요. 시간은 ${S.min}분으로 맞췄어요.`:'기말 예상 문제지를 만들었어요. AI가 만든 문항이라 틀릴 수 있으니 풀이로 꼭 확인하세요.')}
+    catch(err){if(!(await nsLogin(err)))nsmsg(errMsg(err))}finally{btn.disabled=false;$('#nsstop').hidden=true}});
+  $('#nsvf').addEventListener('submit',async e=>{e.preventDefault();const src=$('#nsvsrc').value,paste=$('#nsvtext').value.trim();let name='붙여넣은 문제',inp={text:paste,images:[]},sub=$('#nsvsub').value.trim()||'과목';
+    const btn=e.target.querySelector('button.go');btn.disabled=true;NSSTOP=false;$('#nsstop').hidden=false;
+    try{if(src.startsWith('e:')){const x=EXAMS.find(y=>y.id===src.slice(2));if(x){inp=await examInput(x);name=exName(x);sub=x.sub}}
+      else if(src.startsWith('f:')){const r=MYFILES.find(y=>y.id===src.slice(2));if(r){inp=await fileForAI(r,{images:!!SAMPLE,maxPages:6});inp.text=(inp.text||'').slice(0,20000);name=r.name}}
+      if(!inp.text&&!(inp.images&&inp.images.length))throw {message:src?'고른 자료에서 읽을 글자가 없어요. 사진은 Claude 안에서 열었을 때만 읽어요. 문제를 붙여넣어 주세요.':'변형할 문제를 붙여넣거나 시험지를 골라 주세요.'};
+      const n=+$('#nsvn').value,how=$('#nsvhow').value;const bp=Array.from({length:n},(_,i)=>({no:i+1,type:'mc',pts:4,a:sub}));let firstImgs=inp.images||[];
+      const mk=(ch,prev)=>`너는 ${sub} 내신 문제를 만드는 선생님이야. 아래 원본 문제들로 변형 문제를 만들어.
+[원본]${inp.text?'\n'+inp.text.slice(0,12000):' (첨부한 그림을 읽어)'}
+[변형 방법] ${how}
+${prev.length?`[이미 변형한 개념] ${prev.map(p=>p.concept).filter(Boolean).join(', ')} (다른 원본 문항을 골라)`:''}
+${RULES}
+원본 문항의 형식(5지선다·단답형·서술형)을 따라. type은 "mc","short","essay" 중 하나.
+만들 문항 번호: ${ch.map(b=>b.no).join(', ')}
+JSON만 출력: {"items":[{"no":번호,"from":"원본 몇 번을 변형했는지","type":"mc","q":"문제","choices":["5지선다면 보기 5개, 아니면 빈 배열"],"answer":"정답","explanation":"풀이","concept":"개념","unit":"단원"}]}`;
+      const out=[];for(let i=0;i<bp.length;i+=5){if(NSSTOP)break;const ch=bp.slice(i,i+5);$('#nsmsg').innerHTML=`변형 문제 만드는 중… ${out.length}/${n}<div class="genbar"><i style="width:${Math.round(out.length/n*100)}%"></i></div>`;
+        let r=null;for(let t=0;t<2&&!r;t++){try{r=await nsAI(mk(ch,out),firstImgs)}catch(err){if(err&&(err.login||err.code==='not_granted'||err.code==='rate_limited')||t===1)throw err}}
+        (r&&Array.isArray(r.items)?r.items:[]).slice(0,ch.length).forEach((x,j)=>{if(!x||!x.q)return;const type=['mc','short','essay'].includes(x.type)?x.type:(Array.isArray(x.choices)&&x.choices.length===5?'mc':'short');const it=nsItem(x,{...ch[j],type,pts:type==='essay'?6:type==='short'?4:4});if(x.from)it.src='원본 '+String(x.from).slice(0,30);out.push(it)})}
+      if(!out.length)throw {message:'변형 문제를 만들지 못했어요. 다시 시도해 주세요.'};
+      const items=out.map((x,i)=>({...x,no:i+1}));
+      const S={kind:'naesin',sub,head:'변형 문제',top:name.slice(0,40)+' 변형',title:`${name.slice(0,30)} 변형 문제`,mode:'naesin',lv:how,lvName:how.replace(/\s*\(.*\)/,''),type:'var',items,min:Math.max(5,items.length*3),d:todayS()};
+      EXAM=null;showSheet(S,'');nsmsg(`변형 문제 ${items.length}개를 만들었어요. AI가 만든 문항이라 틀릴 수 있으니 풀이로 꼭 확인하세요.`)}
+    catch(err){if(!(await nsLogin(err)))nsmsg(errMsg(err))}finally{btn.disabled=false;$('#nsstop').hidden=true}});
+  $('#nsstop').addEventListener('click',()=>{NSSTOP=true;nsmsg('지금 만드는 묶음까지만 만들고 멈출게요.')});
+  syncList('goru-exams-v1','exams',()=>EXAMS,v=>{EXAMS=v.filter(x=>x&&x.id)},drawExams);
+  syncList('goru-nsteach-v1','nsteach',()=>TEACH,v=>{TEACH=v.filter(x=>x&&x.t)},drawExams);
+  $('#nsyear').value=String(new Date().getFullYear());drawExams();
   syncForm();
 }
 
