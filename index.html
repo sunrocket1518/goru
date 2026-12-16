@@ -61,14 +61,14 @@ details.more summary::-webkit-details-marker{display:none}details.more[open] sum
 </style>
 <header class="top"><div class="wrap">
   <a class="logo" href="#recommend" id="logo" aria-label="고루 홈으로">고루<span>정보를 골고루</span></a>
-  <nav class="tabs" aria-label="주요 메뉴"><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로 가이드</a><a href="#interview">면접 준비</a><a href="#csat">수능 대비</a><a href="#box">내 보관함</a></nav>
+  <nav class="tabs" aria-label="주요 메뉴"><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로 가이드</a><a href="#strategy">입시 전략</a><a href="#interview">면접 준비</a><a href="#csat">수능 대비</a><a href="#box">내 보관함</a></nav>
   <span class="curtab" id="curtab"></span>
   <button type="button" class="burger" id="burger" aria-label="전체 메뉴" aria-expanded="false"><span></span><span></span><span></span></button>
   <div class="who" id="who"><button type="button" class="login">로그인</button><div id="loginnote" hidden>Claude 안에서 고루를 열면 Claude 계정으로 자동 로그인돼서 대화가 내 계정에 저장돼요. 이 주소(GitHub)의 자체 로그인은 준비 중이라, 지금은 대화가 이 기기에만 저장돼요.</div></div>
 </div>
 <nav class="drawer" id="drawer" aria-label="전체 메뉴" hidden>
   <p class="dh">메뉴</p>
-  <div class="dlist" id="dlist"><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로별 시작 가이드</a><a href="#interview">면접 준비</a><a href="#record">세특 초안 도우미</a><a href="#csat">수능 대비</a><a href="#naesin">내신 대비</a>
+  <div class="dlist" id="dlist"><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로별 시작 가이드</a><a href="#strategy">정시·수시 전략</a><a href="#interview">면접 준비</a><a href="#record">세특 초안 도우미</a><a href="#csat">수능 대비</a><a href="#naesin">내신 대비</a>
   <hr><a href="#box">내 보관함</a><a href="#timeline">내 활동 기록</a><a href="#dday">D-day·마감 알림</a><a href="#browse">정보 목록</a><a href="#myinfo">내 학년·과목 설정</a><a href="#how">업데이트 구조·신고</a><a href="#pricing">요금제·내 데이터</a><a href="#submit">정보 등록</a><hr><a href="#" id="installApp">홈 화면에 추가 (앱처럼 쓰기)</a></div>
   <div class="dacct" id="dacct"></div>
 </nav></header>
@@ -518,6 +518,15 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 <style>
 .sbtn{min-height:36px;padding:4px 12px;font-size:13px;border:1px solid var(--teal);color:var(--teal);border-radius:6px;background:transparent;cursor:pointer;font-weight:700}
 .sbtn:hover{background:var(--tealbg)}
+.stg{display:grid;gap:14px;margin-top:18px}.strow{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.strow b{display:block}.strow small{color:var(--mute)}.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{min-height:38px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;font:inherit;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.stbar{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:10px 0 4px;font-size:13px;font-weight:700;color:#fff}.stbar span{display:flex;align-items:center;justify-content:center;min-width:0;white-space:nowrap;overflow:hidden}
+.stcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}.stcard{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper)}.stcard h4{margin:0 0 6px}.stcard ul{margin:6px 0 0;padding-left:18px}.stcard li{margin:4px 0}
+.allin{border:2px dashed var(--claret);border-radius:10px;padding:14px;margin-top:14px}.allin h4{margin:0 0 6px;color:var(--claret)}
+@media(max-width:560px){.strow{grid-template-columns:1fr}}
+.wpwrap{display:grid;grid-template-columns:minmax(240px,1fr) minmax(200px,320px);gap:18px;align-items:start;margin-top:12px}.wpwrap canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#000}
+@media(max-width:700px){.wpwrap{grid-template-columns:1fr}}
 .sharebar{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px}.sharebar[hidden]{display:none}
 .sharebox{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(520px,92vw);background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:14px;display:grid;gap:8px;z-index:50}
 .sharebox[hidden]{display:none}.sharebox p{margin:0;font-size:14px}
@@ -659,6 +668,16 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
   <p class="note">로드맵은 출발점이에요. 학교 수업과 내 질문에 맞춰 바꿔 쓰세요. 고2·고3 과목 연결은 ☰ 메뉴의 '내 학년·과목 설정'에서 고른 과목을 써요.</p>
 </div></section>
 
+<section class="band panel" id="tab-strategy"><div class="wrap">
+  <h2>정시·수시 어떻게 챙길까</h2>
+  <p class="lead2">수능(정시), 내신(학생부교과), 생기부(학생부종합)를 얼마나 챙길지 버튼으로 골라 보세요. 고르는 대로 시간 배분과 학년별 할 일을 맞춰 줘요. 아직 모르겠으면 그냥 두세요. 그러면 셋 다 챙기는 방향으로 짜 줘요.</p>
+  <div class="stg" id="stg"></div>
+  <div class="tbtns" style="margin-top:12px"><label>지금 학년 <select id="stgrade"><option value="1">고1</option><option value="2">고2</option><option value="3">고3</option></select></label><label>일주일 자습 시간 <select id="sthours"><option value="10">10시간</option><option value="20" selected>20시간</option><option value="30">30시간</option><option value="40">40시간</option></select></label><button type="button" class="sbtn" id="streset">다 모르겠음으로 되돌리기</button></div>
+  <div id="stout" aria-live="polite"></div>
+  <details style="margin-top:22px"><summary><b>한쪽에 몰빵하는 전략 3가지 (소개만)</b></summary><div id="stallin"></div></details>
+  <p class="note" style="margin-top:14px">2028학년도 대입 정보는 대교협 2028학년도 대학입학전형시행계획 보도(2026-04)와 주요대 정시 학생부 반영 보도(2026-11) 기준이에요. 지원할 대학의 모집요강을 꼭 직접 확인하세요. 고르신 내용은 이 기기에만 저장돼요.</p>
+</div></section>
+
 <section class="band panel" id="tab-box"><div class="wrap">
   <h2>내 보관함</h2>
   <p class="lead2">저장한 도구, 고른 탐구 주제, 모아둔 자료, 다가오는 일정을 한곳에서 봐요. <span id="bxstore"></span></p>
@@ -693,6 +712,19 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
   <div class="dlist" id="ddlist"></div>
   <h3 style="margin-top:28px">고루 정보 중 마감이 다가오는 것</h3>
   <div class="dlist" id="ddinfo"></div>
+  <h3 style="margin-top:32px" id="wallpaper">바탕화면 만들기</h3>
+  <p class="note">수능 D-day, 이번 주 할 일, 동기부여 한마디를 넣은 배경화면 이미지를 만들어요. 저장한 뒤 휴대폰·PC 설정에서 배경화면으로 지정하면 돼요.</p>
+  <div class="wpwrap"><div class="form" style="grid-template-columns:1fr;margin:0">
+    <label>크기<select id="wpsize"><option value="1080x2400">휴대폰 세로</option><option value="1920x1080">PC·노트북</option><option value="1640x2360">태블릿 세로</option></select></label>
+    <label>색<select id="wptheme"><option value="night">밤 (어두운 배경)</option><option value="teal">청록</option><option value="paper">밝은 종이</option></select></label>
+    <label class="sw"><input type="checkbox" id="wpdd" checked><span>내 수능 D-day</span></label>
+    <label class="sw"><input type="checkbox" id="wptodo" checked><span>7일 안 할 일 (D-day 목록에서, 최대 4개)</span></label>
+    <label class="sw"><input type="checkbox" id="wpst"><span>내 입시 전략 한 줄</span></label>
+    <label class="sw"><input type="checkbox" id="wpq" checked><span>동기부여 한마디</span></label>
+    <label>한마디 (직접 쓰거나 아래 버튼으로 바꾸기)<input id="wpquote" maxlength="40"></label>
+    <div class="tbtns"><button type="button" class="sbtn" id="wpnext">다른 한마디</button><button type="button" class="go" id="wpsave" style="padding:0 20px">이미지로 저장</button></div>
+    <p class="note" id="wpmsg" aria-live="polite"></p>
+  </div><canvas id="wpcv" width="1080" height="2400" aria-label="바탕화면 미리보기"></canvas></div>
 </div></section>
 
 
@@ -866,8 +898,8 @@ footer{padding:24px max(5vw,16px);font-size:13px;color:var(--mute)}
 <script>
 {
 /* ---------- 탭 ---------- */
-const TABS=['pricing','recommend','topics','roadmap','interview','record','timeline','csat','naesin','box','dday','browse','myinfo','how','submit'];
-const TABNAME={pricing:'요금제',fun:'시험 끝나고',record:'세특 도우미',timeline:'내 활동 기록',roadmap:'진로 가이드',box:'내 보관함',dday:'D-day·마감',stats:'이용 통계',recommend:'도구 추천',topics:'주제 추천',interview:'면접 준비',csat:'수능 대비',browse:'정보 목록',myinfo:'내 학년·과목',how:'업데이트 구조',submit:'정보 등록'};
+const TABS=['pricing','recommend','topics','roadmap','strategy','interview','record','timeline','csat','naesin','box','dday','browse','myinfo','how','submit'];
+const TABNAME={pricing:'요금제',fun:'시험 끝나고',record:'세특 도우미',timeline:'내 활동 기록',roadmap:'진로 가이드',strategy:'입시 전략',box:'내 보관함',dday:'D-day·마감',stats:'이용 통계',recommend:'도구 추천',topics:'주제 추천',interview:'면접 준비',csat:'수능 대비',browse:'정보 목록',myinfo:'내 학년·과목',how:'업데이트 구조',submit:'정보 등록'};
 function showTab(){const h=(location.hash||'').slice(1).split('?')[0];const id=TABS.includes(h)?h:'recommend';
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='tab-'+id));
   document.querySelectorAll('.tabs a,.drawer a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -1013,7 +1045,8 @@ const price=x=>x.c?won(x.c)+(x.u==='o'?' · 1회':'/월'):(x.pnote||'무료');
 const okR=(x,r)=>x.r==='전국'||x.r===r;
 const live=x=>x.dl===undefined||x.dl>=0;
 function build(B,P,R,T){
-  const pool=D.filter(x=>live(x)&&okR(x,R)&&x.p.includes(P)&&!(x.contest&&CONTEST===false));
+  let pool=D.filter(x=>live(x)&&okR(x,R)&&x.p.includes(P)&&!(x.contest&&CONTEST===false));
+  const realOnly=pool.filter(x=>x.real);if(realOnly.length>=4)pool=realOnly; // 실제 정보가 충분하면 예시 데이터는 빼요
   const local=x=>x.r!=='전국'?1:0;
   // 예산 종류와 결제 방식이 같은 항목을 먼저 고려
   const fit=x=>x.c===0?0:((T==='o')===(x.u==='o')?0:1);
@@ -2263,6 +2296,63 @@ function drawFiles(){const n=document.getElementById('bxn-files');if(n)n.textCon
   window.dispatchEvent(new Event('goru-files'))}
 async function saveBlob(blob,name){try{const dl=IN_CLAUDE()?await claude.use('downloads'):null;if(dl){await dl.save({filename:name,data:blob});return}}catch(_){}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+/* ---------- 정시·수시 전략 ---------- */
+const STKEY='goru-strategy-v1';let ST={v:{js:null,gg:null,jh:null},commit:null,grade:null,hours:20};try{const v=JSON.parse(localStorage.getItem(STKEY)||'null');if(v&&v.v)ST={...ST,...v}}catch(_){}
+const STK={js:{n:'수능 (정시)',s:'수능 점수로 가는 길',c:'#0d7680'},gg:{n:'내신 (학생부교과)',s:'내신 등급 중심 전형',c:'#990f3d'},jh:{n:'생기부 (학생부종합)',s:'세특·탐구·활동 중심 전형',c:'#b0701c'}};
+const STL=['거의 안 챙김','조금','보통','많이'];
+const STTODO={
+ js:{1:['국어·수학·영어 기본 개념을 학기마다 놓치지 않기','모의고사를 볼 때마다 약한 영역 하나씩 적어 두기'],2:['2028 수능 예시문항 형식(수학 1~21 객관식·22~30 단답형)으로 실전 연습','통합사회·통합과학 개념 정리 시작','한 달에 한 번 실전 모의고사로 시간 배분 연습'],3:['6월 모의평가, 8월 하반기 모의평가(2028학년도부터 8월) 결과로 약점 정리','일주일에 두 번 실모 + 오답 분석','수시 지원 대학의 수능 최저 기준 확인']},
+ gg:{1:['시험 4주 전부터 과목별 계획 세우기','수행평가 일정을 D-day에 바로 등록'],2:['선생님별 출제 경향 정리 (내신 대비 탭)','5등급제라 1등급이 상위 10%까지 — 한 과목도 버리지 않기','진로와 이어지는 선택 과목을 고르고 그 과목 성적 챙기기'],3:['3학년 1학기까지 반영되는 마지막 내신 집중','교과 전형 대부분 졸업예정자만 지원 가능 — 재수 때는 못 쓸 수 있음','수능 최저가 있는 전형이면 수능도 같이 챙기기']},
+ jh:{1:['커리어넷 등으로 진로 방향을 대략 잡기','수업 중 궁금했던 점을 메모해 두기 (탐구 씨앗)'],2:['진로와 이어지는 탐구 1~2개를 깊게 (진로 가이드·주제 추천)','수행평가·탐구를 할 때마다 세특 초안 정리 (세특 도우미)','활동 기록을 쌓아 두기 (내 활동 기록)'],3:['1학기 안에 탐구 마무리, 생기부 흐름 점검','면접 예상 질문으로 연습 (면접 준비)','내신도 학종 평가에 들어가니 성적 관리 계속']}};
+const STLINK={js:'<a href="#csat">수능 대비</a>',gg:'<a href="#naesin">내신 대비</a> · <a href="#dday">D-day</a>',jh:'<a href="#roadmap">진로 가이드</a> · <a href="#record">세특 도우미</a> · <a href="#interview">면접 준비</a>'};
+const ALLIN={
+ js:{t:'수능(정시) 올인',up:['수능 한 시험에 공부를 모을 수 있어요','내신이 이미 많이 떨어졌을 때 역전할 길이에요'],risk:['2028학년도 전체 모집의 80.8%가 수시예요 — 정시 자리는 적어요','재수생과 함께 경쟁해요','주요대 정시도 학생부 반영이 늘고 있어요 (예: 서울대 정시 교과평가 20%→40%)']},
+ gg:{t:'내신(교과) 올인',up:['학교 시험에 집중하면 결과가 비교적 분명해요','활동 부담이 적어요'],risk:['5등급제라 1등급(상위 10%) 안에서 차이를 두기 어려워요','수능 최저가 있는 전형이 많아요','서울 주요대 다수는 교과 전형을 졸업예정자만 받아요 — 재수하면 못 써요']},
+ jh:{t:'생기부(학종) 올인',up:['진로에 맞는 탐구와 활동이 강점이면 잘 맞아요','내신 숫자만으로 평가받지 않아요'],risk:['내신 성적도 학종 평가에 들어가요','결과 예측이 어렵고 면접이 있는 곳이 많아요','수능을 놓으면 다른 길이 거의 막혀요']}};
+function stPersist(){try{localStorage.setItem(STKEY,JSON.stringify(ST))}catch(_){}}
+function stWeights(){const k=['js','gg','jh'];if(ST.commit){return Object.fromEntries(k.map(x=>[x,x===ST.commit?70:15]))}
+  const raw=k.map(x=>ST.v[x]===null?2:ST.v[x]+0.5),sum=raw.reduce((a,b)=>a+b,0);let w=raw.map(r=>Math.max(15,Math.round(r/sum*100)));const d=100-w.reduce((a,b)=>a+b,0);w[w.indexOf(Math.max(...w))]+=d;return Object.fromEntries(k.map((x,i)=>[x,w[i]]))}
+function stAllinCand(){const k=['js','gg','jh'],top=k.filter(x=>ST.v[x]===3),low=k.filter(x=>ST.v[x]!==null&&ST.v[x]===0);return top.length===1&&low.length===2?top[0]:null}
+function stLine(){const w=stWeights();if(ST.commit)return `${ALLIN[ST.commit].t} (기본은 지키기)`;const k=['js','gg','jh'];if(k.every(x=>ST.v[x]===null))return '수능·내신·생기부 셋 다 챙기기';return k.map(x=>`${STK[x].n.split(' ')[0]} ${w[x]}%`).join(' · ')}
+function drawStrategy(){
+  const g=ST.grade||String(PROFILE&&PROFILE.grade||'2');$('#stgrade').value=g;$('#sthours').value=String(ST.hours||20);
+  $('#stg').innerHTML=['js','gg','jh'].map(k=>`<div class="strow"><div><b>${STK[k].n}</b><small>${STK[k].s}</small></div><div class="seg" role="group" aria-label="${STK[k].n} 챙기는 정도">${[null,0,1,2,3].map(v=>`<button type="button" data-k="${k}" data-v="${v===null?'':v}" aria-pressed="${ST.v[k]===v}">${v===null?'아직 모름':STL[v]}</button>`).join('')}</div></div>`).join('');
+  const w=stWeights(),cand=stAllinCand(),allUnknown=['js','gg','jh'].every(x=>ST.v[x]===null),h=+(ST.hours||20);
+  let head='';
+  if(ST.commit)head=`<p><b>${ALLIN[ST.commit].t} 전략</b>을 골랐어요. 그래도 나머지 두 쪽은 최소한(각 15%)은 지키도록 짰어요. <button type="button" class="sbtn" id="stuncommit">다 챙기는 쪽으로 돌아가기</button></p>`;
+  else if(cand)head=`<div class="allin"><h4>${ALLIN[cand].t} 전략에 가까워요</h4><p>이런 전략도 있어요. 장점과 위험을 보고 정말 이 길로 갈지 정해 주세요. 고르기 전까지는 셋 다 챙기는 계획(아래)을 보여줘요.</p><ul>${ALLIN[cand].up.map(x=>'<li>장점: '+x+'</li>').join('')}${ALLIN[cand].risk.map(x=>'<li>위험: '+x+'</li>').join('')}</ul><div class="tbtns"><button type="button" class="go" id="stcommit" data-k="${cand}" style="padding:0 18px">이 전략으로 갈게요</button><button type="button" class="sbtn" id="stbal">아니요, 다 챙길래요</button></div></div>`;
+  else if(allUnknown)head='<p>아직 고르지 않았으니 <b>셋 다 챙기는 계획</b>이에요. 2028학년도 대입은 전체 모집의 80.8%가 수시이고, 주요대 정시에서도 학생부 반영이 늘고 있어서 한쪽만 버리기 어려워요.</p>';
+  else head='<p>고른 정도에 맞춰 시간을 나눴어요. 어느 쪽도 15% 밑으로는 내리지 않았어요 — 한쪽을 완전히 놓으면 나중에 길이 좁아지기 때문이에요.</p>';
+  const bar=`<div class="stbar">${['js','gg','jh'].map(k=>`<span style="width:${w[k]}%;background:${STK[k].c}" title="${STK[k].n} ${w[k]}%">${w[k]>=12?STK[k].n.split(' ')[0]+' '+w[k]+'%':''}</span>`).join('')}</div><p class="note">일주일 ${h}시간이면 수능 약 ${Math.round(h*w.js/100)}시간 · 내신 약 ${Math.round(h*w.gg/100)}시간 · 생기부 약 ${Math.round(h*w.jh/100)}시간. 시험 4주 전에는 내신 비중을 잠깐 올리세요.</p>`;
+  const cards=`<div class="stcards">${['js','gg','jh'].sort((a,b)=>w[b]-w[a]).map(k=>`<div class="stcard" style="border-top:4px solid ${STK[k].c}"><h4>${STK[k].n} · ${w[k]}%</h4><small>고${g} 할 일</small><ul>${STTODO[k][g].map(x=>'<li>'+x+'</li>').join('')}</ul><p class="note" style="margin-top:8px">고루에서: ${STLINK[k]}</p></div>`).join('')}</div>`;
+  $('#stout').innerHTML=head+bar+cards+`<div class="tbtns" style="margin-top:10px"><button type="button" class="sbtn" id="stdd">이 계획 할 일을 D-day에 담기</button></div>`;
+  $('#stallin').innerHTML=['js','gg','jh'].map(k=>`<div class="allin"><h4>${ALLIN[k].t}</h4><ul>${ALLIN[k].up.map(x=>'<li>장점: '+x+'</li>').join('')}${ALLIN[k].risk.map(x=>'<li>위험: '+x+'</li>').join('')}</ul></div>`).join('')+'<p class="note">몰빵 전략은 소개만 해요. 위 버튼에서 한쪽만 "많이", 나머지를 "거의 안 챙김"으로 고르고 직접 "이 전략으로 갈게요"를 눌러야 적용돼요.</p>';
+}
+$('#stg').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;ST.v[b.dataset.k]=b.dataset.v===''?null:+b.dataset.v;if(ST.commit&&!stAllinCand())ST.commit=null;stPersist();drawStrategy()});
+$('#stout').addEventListener('click',e=>{const t=e.target;if(t.id==='stcommit'){ST.commit=t.dataset.k;stPersist();drawStrategy()}else if(t.id==='stbal'){const c=stAllinCand();if(c)['js','gg','jh'].forEach(k=>{if(ST.v[k]===0)ST.v[k]=1});stPersist();drawStrategy()}else if(t.id==='stuncommit'){ST.commit=null;['js','gg','jh'].forEach(k=>{if(ST.v[k]===0)ST.v[k]=1});stPersist();drawStrategy()}
+  else if(t.id==='stdd'){const w=stWeights(),g=$('#stgrade').value,d=new Date();d.setDate(d.getDate()+7);let n=0;['js','gg','jh'].sort((a,b)=>w[b]-w[a]).forEach(k=>{const x=STTODO[k][g][0].replace(/\s*\(.*\)$/,'');if(!DDAY.some(y=>y.n===x)){DDAY.push({id:'d'+Date.now().toString(36)+n,n:x,date:ymd(d)});n++}});persistDday();drawDday();t.textContent=n?`D-day에 ${n}개 담았어요 (일주일 뒤 마감)`:'이미 담겨 있어요'}});
+$('#stgrade').addEventListener('change',()=>{ST.grade=$('#stgrade').value;stPersist();drawStrategy()});
+$('#sthours').addEventListener('change',()=>{ST.hours=+$('#sthours').value;stPersist();drawStrategy()});
+$('#streset').addEventListener('click',()=>{ST={v:{js:null,gg:null,jh:null},commit:null,grade:ST.grade,hours:ST.hours};stPersist();drawStrategy()});
+drawStrategy();
+/* ---------- 바탕화면 만들기 ---------- */
+const WPQ=['완벽한 계획보다 오늘 끝낸 한 장','어제의 나보다 한 문제만 더','모르는 걸 알게 된 순간이 실력이 느는 순간','지치면 쉬고, 쉬었으면 다시','천천히 가도 매일 가면 된다','오답 노트는 내가 만든 가장 좋은 문제집','10분이라도, 오늘도','비교는 어제의 나와만','지금 버틴 시간이 나중에 고를 수 있는 길이 된다','작게 시작해서 끝까지 간다','오늘 할 일만 생각하기','잘하는 것보다 계속하는 것'];
+let wpi=Math.floor(Math.random()*WPQ.length);$('#wpquote').value=WPQ[wpi];
+const WPT={night:{bg:['#141b2d','#0d2a33'],ink:'#f4efe9',mute:'#9fb3bf',acc:'#4fc1c9',card:'rgba(255,255,255,.07)'},teal:{bg:['#0d7680','#0a4f57'],ink:'#ffffff',mute:'#cde9eb',acc:'#ffd27a',card:'rgba(255,255,255,.12)'},paper:{bg:['#fff4f0','#ffe3dc'],ink:'#1a1817',mute:'#5e5450',acc:'#990f3d',card:'rgba(0,0,0,.05)'}};
+function wpWrap(ctx,t,maxW){const out=[];let line='';for(const ch of t){const tl=line+ch;if(ctx.measureText(tl).width>maxW&&line){out.push(line);line=ch.trim()?ch:''}else line=tl}if(line)out.push(line);return out}
+function drawWP(){const cv=$('#wpcv');const [W,H]=$('#wpsize').value.split('x').map(Number);cv.width=W;cv.height=H;const c=cv.getContext('2d'),T=WPT[$('#wptheme').value],F=getComputedStyle(document.body).fontFamily,u=Math.min(W,H)/1080;
+  const gr=c.createLinearGradient(0,0,W,H);gr.addColorStop(0,T.bg[0]);gr.addColorStop(1,T.bg[1]);c.fillStyle=gr;c.fillRect(0,0,W,H);
+  const portrait=H>W,x0=Math.round(W*(portrait?0.09:0.08)),maxW=W*(portrait?0.82:0.5);let y=portrait?Math.round(H*0.30):Math.round(H*0.18);c.textBaseline='alphabetic';
+  if($('#wpdd').checked){const my=myExamYear(),e=EXAMS.find(z=>z.y===my&&dleft(z.date)>=0)||EXAMS.find(z=>dleft(z.date)>=0);if(e){c.fillStyle=T.mute;c.font=`600 ${Math.round(38*u)}px ${F}`;c.fillText(e.n,x0,y);y+=Math.round(130*u);c.fillStyle=T.acc;c.font=`800 ${Math.round(150*u)}px ${F}`;c.fillText(dlabel(dleft(e.date)),x0,y);y+=Math.round(90*u)}}
+  if($('#wpst').checked){c.fillStyle=T.mute;c.font=`600 ${Math.round(34*u)}px ${F}`;wpWrap(c,'내 전략 · '+stLine(),maxW).forEach(l=>{c.fillText(l,x0,y);y+=Math.round(48*u)});y+=Math.round(30*u)}
+  if($('#wptodo').checked){const todo=DDAY.filter(x=>!x.done&&dleft(x.date)>=0&&dleft(x.date)<=7).sort((a,b)=>a.date<b.date?-1:1).slice(0,4);c.fillStyle=T.ink;c.font=`700 ${Math.round(40*u)}px ${F}`;c.fillText(todo.length?'이번 주 할 일':'이번 주 할 일 없음 — 오늘 할 것 하나 정하기',x0,y);y+=Math.round(24*u);
+    todo.forEach(x=>{const h=Math.round(84*u);y+=Math.round(16*u);c.fillStyle=T.card;c.beginPath();c.roundRect?c.roundRect(x0,y,maxW,h,Math.round(18*u)):c.rect(x0,y,maxW,h);c.fill();c.fillStyle=T.acc;c.font=`800 ${Math.round(32*u)}px ${F}`;const dl=dlabel(dleft(x.date));c.fillText(dl,x0+Math.round(24*u),y+h*0.64);const off=x0+Math.round(24*u)+c.measureText(dl).width+Math.round(22*u);c.fillStyle=T.ink;c.font=`600 ${Math.round(32*u)}px ${F}`;const ln=wpWrap(c,x.n,maxW-(off-x0)-Math.round(20*u));c.fillText(ln[0]+(ln.length>1?'…':''),off,y+h*0.64);y+=h});y+=Math.round(60*u)}
+  if($('#wpq').checked){const q=($('#wpquote').value||'').trim();if(q){c.fillStyle=T.ink;c.font=`700 ${Math.round(56*u)}px ${F}`;const ln=wpWrap(c,q,maxW);let qy=portrait?Math.max(y+Math.round(40*u),Math.round(H*0.78)-ln.length*Math.round(76*u)):Math.max(y,Math.round(H*0.72));c.fillStyle=T.acc;c.fillRect(x0,qy-Math.round(60*u),Math.round(60*u),Math.round(8*u));c.fillStyle=T.ink;ln.forEach(l=>{qy+=Math.round(76*u);c.fillText(l,x0,qy)})}}
+  c.fillStyle=T.mute;c.font=`500 ${Math.round(24*u)}px ${F}`;c.fillText('고루 · '+ymd(new Date()),x0,H-Math.round((portrait?120:60)*u))}
+['wpsize','wptheme','wpdd','wptodo','wpst','wpq'].forEach(id=>$('#'+id).addEventListener('change',drawWP));$('#wpquote').addEventListener('input',drawWP);
+$('#wpnext').addEventListener('click',()=>{wpi=(wpi+1)%WPQ.length;$('#wpquote').value=WPQ[wpi];drawWP()});
+$('#wpsave').addEventListener('click',()=>{drawWP();$('#wpcv').toBlob(async b=>{if(!b){$('#wpmsg').textContent='이미지를 만들지 못했어요.';return}await saveBlob(b,`goru-wallpaper-${ymd(new Date())}.png`);$('#wpmsg').textContent='저장했어요. 휴대폰은 갤러리에서 "배경화면으로 설정"을 누르면 돼요.'},'image/png')});
+window.addEventListener('hashchange',()=>{if(location.hash==='#dday'||location.hash==='#strategy'){drawStrategy();setTimeout(drawWP,50)}});setTimeout(drawWP,300);
 const openChat=()=>{const b=document.querySelector('.mode[data-m="chat"]');if(b)b.click()};
 $('#bxfin').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;$('#bxfmsg').textContent='올리는 중… (PDF는 글자를 뽑느라 조금 걸려요)';const r=await addFiles(fs);const bad=r.filter(x=>x.err);$('#bxfmsg').textContent=`${r.length-bad.length}개를 올렸어요.`+(bad.length?' '+bad.map(x=>x.err).join(', '):'')});
 $('#bxfiles').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!b.dataset.id)return;const x=MYFILES.find(y=>y.id===b.dataset.id);if(!x)return;
