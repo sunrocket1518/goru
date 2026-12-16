@@ -189,7 +189,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
       <label>어디에 쓸 건가요?
         <select id="purpose">
           <option value="시험공부">시험·내신 공부</option><option value="수행평가">수행평가·탐구 보고서</option>
-          <option value="코딩">코딩·AI 배우기</option><option value="영상">영상 만들기</option><option value="창업">창업 준비</option>
+          <option value="진로">진로·대입 정보</option><option value="코딩">코딩·AI 배우기</option><option value="영상">영상 만들기</option><option value="창업">창업 준비</option>
           <option value="홍보">가게·브랜드 홍보</option><option value="온라인판매">온라인 판매 시작</option>
         </select></label>
       <label class="sw"><input type="checkbox" id="fcontest" checked><span>대회 정보도 추천하기</span></label>
@@ -992,7 +992,9 @@ const REAL=[
 ['AI 자료·논문 요약 도우미','발표 자료 AI 디자인 툴 (무료 플랜)','AI 오답노트 앱','공부 시간 기록 앱','공공 온라인 학습 방송'].forEach(n=>{const i=D.findIndex(y=>y.n===n);if(i>=0)D.splice(i,1)});
 D.push(...REAL);
 const SHOW_EX=false;if(!SHOW_EX){for(let i=D.length-1;i>=0;i--)if(!D[i].real)D.splice(i,1)}
-[...document.querySelectorAll('#purpose option')].forEach(o=>{if(!D.some(x=>x.p.includes(o.value)))o.remove()});
+const PURPOPTS=[...document.querySelectorAll('#purpose option')].map(o=>[o.value,o.textContent]);
+function prunePurp(){const sel=document.querySelector('#purpose');if(!sel)return;const cur=sel.value;sel.innerHTML=PURPOPTS.filter(([v])=>D.some(x=>x.p.includes(v))).map(([v,t])=>`<option value="${v}">${t}</option>`).join('');if([...sel.options].some(o=>o.value===cur))sel.value=cur}
+prunePurp();
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 const linkBar=x=>{const u=safeUrl(x.url);if(!u)return '';
   const play=x.app?`<a class="lk" href="https://play.google.com/store/search?q=${encodeURIComponent(x.app)}&c=apps" target="_blank" rel="noopener">Play 스토어</a>`:'';
@@ -1003,8 +1005,8 @@ fill($('#region'),REG.slice(1));$('#region').value='경북';
 fill($('#rf'),REG.slice(1),'모든 지역');fill($('#sr'),REG);fill($('#sc'),CATS);
 
 /* ---------- 추천 ---------- */
-const PL={시험공부:'시험·내신 공부',수행평가:'수행평가·탐구 보고서',홍보:'가게·브랜드 홍보',온라인판매:'온라인 판매 시작',코딩:'코딩·AI 배우기',영상:'영상 만들기',창업:'창업 준비'};
-const KW={시험공부:['시험','기말','중간고사','고사','내신','수능','모의고사','기출','인강','공부','독서실'],수행평가:['수행','보고서','탐구','발표','ppt','생기부','실험'],홍보:['홍보','인스타','sns','광고','리뷰','손님','마케팅','블로그'],온라인판매:['온라인','판매','쇼핑몰','스토어','택배','상세'],코딩:['코딩','앱','프로그래밍','개발','파이썬','ai 배우','웹'],영상:['영상','유튜브','릴스','쇼츠','촬영','편집'],창업:['창업','사업','가게 열','사무실','스타트업']};
+const PL={시험공부:'시험·내신 공부',진로:'진로·대입 정보',수행평가:'수행평가·탐구 보고서',홍보:'가게·브랜드 홍보',온라인판매:'온라인 판매 시작',코딩:'코딩·AI 배우기',영상:'영상 만들기',창업:'창업 준비'};
+const KW={진로:['진로','학과','진학','입시','대학','직업','적성','전형'],시험공부:['시험','기말','중간고사','고사','내신','수능','모의고사','기출','인강','공부','독서실'],수행평가:['수행','보고서','탐구','발표','ppt','생기부','실험'],홍보:['홍보','인스타','sns','광고','리뷰','손님','마케팅','블로그'],온라인판매:['온라인','판매','쇼핑몰','스토어','택배','상세'],코딩:['코딩','앱','프로그래밍','개발','파이썬','ai 배우','웹'],영상:['영상','유튜브','릴스','쇼츠','촬영','편집'],창업:['창업','사업','가게 열','사무실','스타트업']};
 const guess=t=>{t=t.toLowerCase();let best=null,bs=0;for(const k in KW){const s=KW[k].filter(w=>t.includes(w)).length;if(s>bs){bs=s;best=k}}return best};
 const money=n=>n?won(n):'0원';
 const price=x=>x.c?won(x.c)+(x.u==='o'?' · 1회':'/월'):(x.pnote||'무료');
@@ -1031,7 +1033,7 @@ function freeCombos(pool,P,R,rl,local){
   const free=pool.filter(x=>x.c===0),sup=free.filter(x=>roleOf(x)==='support').sort((a,b)=>local(b)-local(a)||(b.g||0)-(a.g||0));
   const names=P==='시험공부'?{research:['강의로 개념 잡기','강의·자료 중심'],practice:['문제 풀고 외우기','연습·기록 중심'],present:['정리·번역하기','정리 중심']}:{research:['자료 찾기','자료조사 중심'],practice:['직접 해보기','실험·데이터 중심'],present:['정리·발표하기','정리·발표 중심']};
   return ['research','practice','present'].map((r,i)=>{
-    const it=free.filter(x=>roleOf(x)===r).sort((a,b)=>rl(a,b)||local(b)-local(a)).slice(0,3);
+    const it=free.filter(x=>roleOf(x)===r).sort((a,b)=>rl(a,b)||a.p.length-b.p.length||local(b)-local(a)).slice(0,3);
     if(sup[i])it.push(sup[i]);
     return {t:names[r][0],k:'무료 · '+names[r][1],it};
   }).filter(c=>c.it.length);
@@ -2777,7 +2779,7 @@ JSON만 출력: {"items":[{"no":번호,"from":"원본 몇 번을 변형했는지
   if(!ok.length)return;
   for(const x of ok){const it={r:'전국',real:true,chk:x.chk!==false,...x,ck:ckOf(x.checked)};if(x.due)it.dl=dueLeft(x.due);it.url=safeUrl(it.url)||'';const i=D.findIndex(y=>y.real&&y.n===x.n);if(i>=0)D[i]=it;else D.push(it)}
   if(j.fun&&Array.isArray(j.fun.movies)&&typeof FUN!=='undefined'){const mv=j.fun.movies.filter(x=>x&&typeof x.n==='string').slice(0,12);if(mv.length){FUN={updated:String(j.fun.updated||''),src:String(j.fun.src||''),movies:mv};window.dispatchEvent(new Event('goru-fun'))}}
-  render();list();
+  prunePurp();render();list();
 }catch(_){}})();
 
 }
