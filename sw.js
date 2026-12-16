@@ -1,5 +1,5 @@
 // 고루 서비스 워커: 화면은 저장해 두고 바로 열고, 도구 데이터는 항상 최신을 먼저 받아요.
-const CACHE='goru-v3';
+const CACHE='goru-v4';
 const SHELL=['./','./index.html','./data.json','./bank.json','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
