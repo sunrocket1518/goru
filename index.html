@@ -2301,17 +2301,17 @@ if(document.getElementById('wsf')){
   const cyc=(arr,n)=>Array.from({length:n},(_,i)=>arr[i%arr.length]);
   const SUBJ={
     '국어':{gyo:'제1교시',name:'국어 영역',min:80,max:100,rows:()=>{
-      const G=[['독서와 작문','독서 원리',3],['독서와 작문','인문·예술 독서',4],['독서와 작문','과학·기술 독서',6],['독서와 작문','작문 (초고 고쳐쓰기)',4],
-        ['문학','현대시·고전시가',4],['문학','현대소설',4],['문학','고전시가·수필',4],['문학','고전소설',5],
-        ['화법과 언어','화법 (발표)',3],['화법과 언어','화법 (토론)',2],['화법과 언어','언어 (문법 지문)',2]];const r=[];
-      G.forEach(([a,u,n],gi)=>{for(let i=0;i<n;i++)r.push({a,u,g:gi,set:true})});
-      ['언어 (단어)','언어 (문장)','언어 (국어의 역사)','언어 (매체 자료)'].forEach(u=>r.push({a:'화법과 언어',u,set:false}));
-      const p3=[6,10,12,13,22,26,30,34,39,45];return r.map((x,i)=>({...x,type:'mc',pts:p3.includes(i+1)?3:2}))}},
+      /* 2028학년도 수능 예시문항(평가원, 2025-04) 배치: 화법과 언어 1~10, 독서와 작문 11~30, 문학 31~45 */
+      const G=[['화법과 언어','화법 (발표·언어 연계)',3,1],['화법과 언어','화법 (토의)',3,1],['화법과 언어','언어 (단어의 의미)',1,0],['화법과 언어','언어 (국어의 역사)',1,0],['화법과 언어','언어 (단어 형성)',1,0],['화법과 언어','언어 (음운 변동)',1,0],
+        ['독서와 작문','인문·예술 독서',3,1],['독서와 작문','과학·기술 독서',4,1],['독서와 작문','사회 독서 (주제 통합)',6,1],['독서와 작문','독서·작문 통합 (논증 초고)',4,1],['독서와 작문','작문 (초고 고쳐쓰기)',3,1],
+        ['문학','고전소설',3,1],['문학','고전시가·수필',5,1],['문학','현대소설',4,1],['문학','현대시',3,1]];const r=[];
+      G.forEach(([a,u,n,st],gi)=>{for(let i=0;i<n;i++)r.push({a,u,g:gi,set:!!st})});
+      const p3=[6,7,13,17,23,27,33,38,42,45];return r.map((x,i)=>({...x,type:'mc',pts:p3.includes(i+1)?3:2}))}},
     '수학':{gyo:'제2교시',name:'수학 영역',min:100,max:100,rows:()=>{
-      /* 번호별 단원: 평가원 기출 540문항(2022~2027학년도 18회)을 단원별로 셌고, 배치는 2025학년도부터 바뀐 최근 9회 기준. 회차당 단원 수(지수·로그4 삼각3 수열4 극한2 미분5 적분4 / 경우의수3 확률3 통계2)를 지키면서 가장 자주 나온 자리에 놓음 (최근 9회와 71% 일치) */
+      /* 2028학년도 수능 예시문항(평가원) 배치: 1~21 5지선다, 22~30 단답형, 확률과 통계가 공통 문항 사이에 섞여 나옴. 회차당 대수 11·미적분Ⅰ 11·확률과 통계 8 */
       const U={E:['대수','지수함수와 로그함수'],T:['대수','삼각함수'],S:['대수','수열'],L:['미적분Ⅰ','함수의 극한과 연속'],D:['미적분Ⅰ','미분'],I:['미적분Ⅰ','적분'],C:['확률과 통계','경우의 수'],P:['확률과 통계','확률'],X:['확률과 통계','통계']};
-      const r=[...'EDSLDTDEIEDSITIEISDTLSCPCPXPXC'].map((k,i)=>({a:U[k][0],u:U[k][1],type:(i>=15&&i<22)||i>=28?'short':'mc'}));
-      const p2=[1,2,23],p4=[...rng(9,15),20,21,22,28,29,30];return r.map((x,i)=>({...x,pts:p2.includes(i+1)?2:p4.includes(i+1)?4:3}))}},
+      const r=[...'ELCSDXTIPEDPXSDTILTICEISDXELPE'].map((k,i)=>({a:U[k][0],u:U[k][1],type:i>=21?'short':'mc'}));
+      const p2=[1,2,3],p4=[...rng(14,21),...rng(26,30)];return r.map((x,i)=>({...x,pts:p2.includes(i+1)?2:p4.includes(i+1)?4:3}))}},
     '영어':{gyo:'제3교시',name:'영어 영역',min:70,max:100,rows:()=>{
       const R=['글의 목적','심경 변화','필자의 주장','밑줄 친 부분의 의미','글의 요지','글의 주제','글의 제목','도표','내용 불일치','안내문 불일치','안내문 일치','어법','어휘','빈칸 추론','빈칸 추론','빈칸 추론','빈칸 추론','무관한 문장','글의 순서','글의 순서','문장 삽입','문장 삽입','요약문 완성','장문 (제목)','장문 (어휘)','복합 장문 (순서)','복합 장문 (지칭)','복합 장문 (내용)'];
       const r=[...cyc(['대화 응답','담화 목적','의견','관계','그림 불일치','할 일','금액','이유','언급되지 않은 것','도표','응답 (긴 대화)'],17).map(u=>({a:'듣기',u,set:false})),...R.map((u,i)=>({a:'독해',u,set:/장문/.test(u),g:i<26?100:101}))];
@@ -2322,10 +2322,12 @@ if(document.getElementById('wsf')){
       return U.map((u,i)=>({a:'한국사',u,type:'mc',pts:i%2?3:2}))}},
     '통합사회':{gyo:'제4교시',name:'사회탐구 영역 (통합사회)',min:40,max:50,rows:()=>{
       const U=['통합적 관점','인간, 사회, 환경과 행복','자연환경과 인간','문화와 다양성','생활공간과 사회','인권 보장과 헌법','사회 정의와 불평등','시장 경제와 지속가능발전','세계화와 평화','미래와 지속가능한 삶'];
-      return cyc(U,25).map((u,i)=>({a:i%10<5?'통합사회1':'통합사회2',u,type:'mc',pts:[1,5,10,15,20].includes(i)?1:[4,9,14,19,24].includes(i)?3:2}))}},
+      const P=[2,1.5,2.5,2,2.5,1.5,2,1.5,1.5,1.5,2,2.5,2.5,2.5,2.5,2,1.5,1.5,2,2,2.5,2.5,2,2,1.5];/* 2028 예시문항 배점 (1.5점 8·2점 9·2.5점 8) */
+      return cyc(U,25).map((u,i)=>({a:i%10<5?'통합사회1':'통합사회2',u,type:'mc',pts:P[i]}))}},
     '통합과학':{gyo:'제4교시',name:'과학탐구 영역 (통합과학)',min:40,max:50,rows:()=>{
       const U=['과학의 기초','물질과 규칙성','시스템과 상호작용','변화와 다양성','환경과 에너지','과학과 미래 사회'];
-      return cyc(U,25).map((u,i)=>({a:i%6<3?'통합과학1':'통합과학2',u,type:'mc',pts:[1,5,10,15,20].includes(i)?1:[4,9,14,19,24].includes(i)?3:2}))}}
+      const P=[1.5,1.5,1.5,2.5,1.5,1.5,2,2,2.5,1.5,2.5,2,1.5,2,2,2,1.5,2,2,2.5,2.5,2,2.5,2.5,2.5];/* 2028 예시문항 배점 */
+      return cyc(U,25).map((u,i)=>({a:i%6<3?'통합과학1':'통합과학2',u,type:'mc',pts:P[i]}))}}
   };
   const AREAS=sub=>[...new Set(SUBJ[sub].rows().map(x=>x.a+' · '+x.u))];
   function blueprint(sub,mode,lis){let rows=SUBJ[sub].rows();if(sub==='영어'&&!lis)rows=rows.filter(x=>x.a!=='듣기');if(mode==='full')return rows.map((x,i)=>({...x,no:i+1}));
@@ -2337,7 +2339,7 @@ if(document.getElementById('wsf')){
   const modeV=()=>document.querySelector('input[name=wsm]:checked').value,wsType=()=>document.querySelector('input[name=wst]:checked').value;
   function planText(){const sub=$('#wssub').value,m=modeV();if(m==='drill'){$('#wsplan').textContent='단원 연습은 고른 문항 수만 만들어요. 시험 볼 때 문항당 2분 30초로 타이머를 맞춰요.'+(wsType()==='bank'?` 고루 문제은행: ${sub} ${GBANK.filter(x=>x.sub===sub).length}문항`:'');return}
     const lis=lisV(),bp=applyLevel(blueprint(sub,m,lis),$('#wslv').value,sub,m),S=SUBJ[sub],FM=fullMin(sub,lis),tot=bp.reduce((a,x)=>a+x.pts,0),by={};bp.forEach(x=>by[x.a]=(by[x.a]||0)+1);
-    $('#wsplan').innerHTML=`<b>${esc(sub)} ${m==='full'?'실모':'하프모'}</b>: ${bp.length}문항 · ${m==='full'?FM:Math.round(FM/2)}분 · ${tot}점 만점 · ${Object.entries(by).map(([a,n])=>esc(a)+' '+n).join(', ')}${sub==='수학'?` · 단답형 ${bp.filter(x=>x.type==='short').length}`:''}${sub==='영어'?' · 듣기 제외, 독해만 (시간은 듣기 약 25분을 뺀 추정)':''}${wsType()==='bank'?`<br>고루 문제은행: ${esc(sub)} ${GBANK.filter(x=>x.sub===sub).length}문항 (주 2회 늘어나요)`:''}<br><span style="font-size:12px">문항 수·시간은 교육부 2028 수능 발표 기준이에요. ${sub==='수학'?'번호별 단원과 배점은 평가원 기출 540문항을 고루가 직접 분석해, 2025학년도부터 바뀐 최근 배치에 맞췄어요.':sub==='영어'?'번호별 유형과 3점 위치는 평가원 기출 분석 결과(2027학년도 배치)를 따랐어요.':'영역별 문항 수와 배점 배치는 현행 수능 구조를 바탕으로 한 추정이에요.'}</span>`}
+    $('#wsplan').innerHTML=`<b>${esc(sub)} ${m==='full'?'실모':'하프모'}</b>: ${bp.length}문항 · ${m==='full'?FM:Math.round(FM/2)}분 · ${tot}점 만점 · ${Object.entries(by).map(([a,n])=>esc(a)+' '+n).join(', ')}${sub==='수학'?` · 단답형 ${bp.filter(x=>x.type==='short').length}`:''}${sub==='영어'?' · 듣기 제외, 독해만 (시간은 듣기 약 25분을 뺀 추정)':''}${wsType()==='bank'?`<br>고루 문제은행: ${esc(sub)} ${GBANK.filter(x=>x.sub===sub).length}문항 (주 2회 늘어나요)`:''}<br><span style="font-size:12px">문항 수·시간은 교육부 2028 수능 발표 기준이에요. ${sub==='수학'?'번호별 단원·배점은 평가원 2028학년도 예시문항 배치를 따르고, 단원 비율은 기출 540문항 분석과 맞췄어요.':sub==='영어'?'번호별 유형과 3점 위치는 평가원 기출 분석 결과(2027학년도 배치)를 따랐어요.':sub==='한국사'?'영역별 문항 배치는 현행 수능 구조를 바탕으로 한 추정이에요.':'영역 배치와 배점은 평가원 2028학년도 예시문항을 따랐어요.'}</span>`}
   const bankLocked=()=>AUTH.can&&!AUTH.on&&wsType()!=='past';
   window.addEventListener('goru-auth',()=>syncForm());
   const syncForm=()=>{const lk=bankLocked(),gb=$('#wsf button.go');if(gb&&!gb.disabled)gb.textContent=lk?'로그인하고 만들기':'문제지 만들기';const lm=$('#wslock');if(lm)lm.hidden=!lk;const d=modeV()==='drill';document.querySelectorAll('#wsf .drill').forEach(e=>e.hidden=!d);$('#wssrcw').hidden=wsType()!=='var';planText();drawBank()};
@@ -2357,17 +2359,19 @@ if(document.getElementById('wsf')){
   /* 난이도 단계 */
   const LV={c0:'진짜 개념 확인',c2:'개념 (2점 수준)',c25:'2점과 3점 사이',c3:'3점 수준',real:'실제 수능',c4:'4점 수준',hard:'어려움',killer:'킬러'};
   const D2='수능 2점 수준: 개념 한두 개를 바로 적용하는 쉬운 문항',D3='수능 3점 수준: 개념 2~3개를 연결하고 두세 단계로 푸는 문항',D4='수능 4점 수준: 조건을 해석하고 여러 단계를 거치는 어려운 문항',DK='최상위 변별 문항: 교육과정 안의 여러 개념을 엮은 최고난도 (교육과정 밖 지식이나 과도한 계산은 금지)';
-  const KILLPOS={'수학':[15,21,22,30],'국어':[12,13],'영어':[34,37,39],'한국사':[],'통합사회':[24,25],'통합과학':[24,25]};
+  const KILLPOS={'수학':[20,21,28,30],'국어':[17,23,27],'영어':[34,37,39],'한국사':[],'통합사회':[24,25],'통합과학':[24,25]};
   function applyLevel(bp,lv,sub,mode){const has4=sub==='수학',top=has4?4:3;
-    return bp.map((x,i)=>{let pts=x.pts,d;
+    const tg=/^통합/.test(sub);
+    return bp.map((x,i)=>{const q=tg?(x.pts<=1.5?2:x.pts>=2.5?3.5:3):x.pts;let pts=x.pts,d;
       if(lv==='c0'){pts=2;d='교과서 개념 확인 수준: 정의·공식·기본 원리를 바로 묻는 한 단계 문항'}
       else if(lv==='c2'){pts=2;d=D2}
       else if(lv==='c25'){pts=i%2?3:2;d=i%2?'쉬운 3점 수준: 개념 두 개를 연결하는 두 단계 문항':D2}
       else if(lv==='c3'){pts=3;d=D3}
       else if(lv==='c4'){pts=top;d=has4?D4:'고난도 3점 수준: 자료 해석과 추론이 많이 필요한 어려운 문항'}
       else if(lv==='killer'){pts=top;d=DK}
-      else if(lv==='hard'){d=x.pts>=top?DK:x.pts===3?(has4?D4:'고난도 3점 수준: 자료 해석과 추론이 많이 필요한 어려운 문항'):D3}
-      else{d=x.pts===2?D2:x.pts===3?D3:D4;if(mode==='full'&&(KILLPOS[sub]||[]).includes(x.no))d=DK}
+      else if(lv==='hard'){d=q>=top?DK:q===3?(has4?D4:'고난도 3점 수준: 자료 해석과 추론이 많이 필요한 어려운 문항'):D3}
+      else{d=q===2?D2:q===3?D3:q===3.5?'고난도 3점 수준: 자료 해석과 추론이 많이 필요한 어려운 문항':D4;if(mode==='full'&&(KILLPOS[sub]||[]).includes(x.no))d=DK}
+      if(tg&&lv!=='real'&&lv!=='hard')pts=pts>=3?2.5:pts===2?1.5:pts;
       return {...x,pts,diff:d}})}
   /* 내 기출함 */
   let BANK=[],SHEETS=[],RESULTS=[],STOP=false;
