@@ -69,7 +69,7 @@ details.more summary::-webkit-details-marker{display:none}details.more[open] sum
 <nav class="drawer" id="drawer" aria-label="전체 메뉴" hidden>
   <p class="dh">메뉴</p>
   <div class="dlist" id="dlist"><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로별 시작 가이드</a><a href="#strategy">정시·수시 전략</a><a href="#study">스톱워치·오답 노트</a><a href="#interview">면접 준비</a><a href="#record">세특 초안 도우미</a><a href="#csat">수능 대비</a><a href="#naesin">내신 대비</a>
-  <hr><a href="#box">내 보관함</a><a href="#timeline">내 활동 기록</a><a href="#dday">D-day·마감 알림</a><a href="#browse">정보 목록</a><a href="#myinfo">내 학년·과목 설정</a><a href="#how">업데이트 구조·신고</a><a href="#pricing">요금제·내 데이터</a><a href="#submit">정보 등록</a><hr><a href="#" id="installApp">홈 화면에 추가 (앱처럼 쓰기)</a></div>
+  <hr><a href="#box">내 보관함</a><a href="#timeline">내 활동 기록</a><a href="#dday">D-day·마감 알림</a><a href="#browse">정보 목록</a><a href="#myinfo">내 학년·과목 설정</a><a href="#" class="fbopen">의견 보내기 (베타)</a><a href="#how">업데이트 구조·신고</a><a href="#pricing">요금제·내 데이터</a><a href="#submit">정보 등록</a><hr><a href="#" id="installApp">홈 화면에 추가 (앱처럼 쓰기)</a></div>
   <div class="dacct" id="dacct"></div>
 </nav></header>
 
@@ -518,6 +518,9 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 <style>
 .sbtn{min-height:36px;padding:4px 12px;font-size:13px;border:1px solid var(--teal);color:var(--teal);border-radius:6px;background:transparent;cursor:pointer;font-weight:700}
 .sbtn:hover{background:var(--tealbg)}
+.fbpill{position:fixed;right:12px;bottom:12px;z-index:55;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--ink);color:var(--paper);font:inherit;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
+@media print{.fbpill{display:none}}
+#fbdlg{width:min(520px,calc(100vw - 24px));border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);padding:18px}#fbdlg::backdrop{background:rgba(0,0,0,.45)}#fbdlg textarea{font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg,#fff);color:inherit;box-sizing:border-box}
 .subtabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}.subtabs button{min-height:38px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}.subtabs button[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700}
 .cnt:not(:empty){display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--claret);color:#fff;font-size:12px;font-weight:700}
 .swbox{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--paper)}.swtop{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:14px}
@@ -692,7 +695,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 
 <section class="band panel" id="tab-study"><div class="wrap">
   <h2>공부 기록</h2>
-  <p class="lead2">문제별 스톱워치, 공부 시간 통계, 음악, 모의고사 성적, 수능 최저 계산기, 오답 노트를 한곳에 모았어요. 모두 이 기기에 저장되고, 로그인하면 계정에도 저장돼요.</p>
+  <p class="lead2">문제별 스톱워치, 공부 시간 통계, 음악, 모의고사 성적, 수능 최저 계산기, 오답 노트를 한곳에 모았어요. 모두 이 기기에 저장돼요<span class="inclaude-only">. 로그인하면 계정에도 저장되고, 오답 노트는 사진이 커서 이 기기에만 남아요</span>. 다른 기기로 옮기려면 '요금제·내 데이터'의 백업을 쓰세요.</p>
   <div class="subtabs" role="tablist" aria-label="공부 기록 메뉴"><button type="button" data-st="sw" aria-selected="true">스톱워치</button><button type="button" data-st="stat">공부 시간</button><button type="button" data-st="mock">모의고사 성적</button><button type="button" data-st="min">수능 최저</button><button type="button" data-st="wrong">오답 노트 <span class="cnt" id="wdue"></span></button></div>
 
   <div class="stpane" id="st-sw">
@@ -978,7 +981,18 @@ footer{padding:24px max(5vw,16px);font-size:13px;color:var(--mute)}
     <div class="done" id="sd" aria-live="polite"></div>
   </form>
 </div></section>
-<footer><div class="wrap">고루 베타 · 학생용 도구와 대회·진로 프로그램은 공식 페이지로 확인한 실제 정보예요. '예시' 표시가 붙은 지원사업·공간만 가상의 예시입니다. 가격은 바뀔 수 있으니 공식 사이트에서 꼭 다시 확인하세요.</div></footer>
+<footer><div class="wrap">고루 베타 · 학생용 도구와 대회·진로 프로그램은 공식 페이지로 확인한 실제 정보예요. '예시' 표시가 붙은 지원사업·공간만 가상의 예시입니다. 가격은 바뀔 수 있으니 공식 사이트에서 꼭 다시 확인하세요. <a href="#" class="fbopen">불편한 점이나 오류 알려주기</a></div></footer>
+<button type="button" class="fbpill fbopen" aria-label="고루에 의견 보내기">의견</button>
+<dialog id="fbdlg" aria-labelledby="fbh"><form method="dialog" id="fbform">
+  <h3 id="fbh" style="margin:0 0 6px">고루에 의견 보내기</h3>
+  <p class="note" style="margin:0 0 12px">써 주신 내용은 서버에 올라가지 않아요. "보내기"를 누르면 카톡 등 공유 창이 열리니 만든 사람에게 보내 주세요.</p>
+  <div class="seg" id="fbkind" role="group" aria-label="의견 종류"><button type="button" data-k="오류" aria-pressed="true">오류가 있어요</button><button type="button" data-k="불편" aria-pressed="false">불편해요</button><button type="button" data-k="기능 제안" aria-pressed="false">이런 기능 있으면</button><button type="button" data-k="좋았던 점" aria-pressed="false">좋았어요</button></div>
+  <label style="display:block;margin-top:10px"><span class="note">어디서, 무엇을 했을 때인지 적어 주면 빨리 고칠 수 있어요</span><textarea id="fbtext" rows="5" maxlength="2000" style="width:100%;margin-top:4px" placeholder="예: 수능 대비에서 채점 누르니까 화면이 멈춰요"></textarea></label>
+  <label class="sw" style="margin-top:8px"><input type="checkbox" id="fbinfo" checked><span>지금 보던 화면과 기기 정보 같이 보내기 (이름·기록은 안 들어가요)</span></label>
+  <details style="margin-top:6px"><summary class="note">같이 보낼 정보 보기</summary><pre id="fbpre" style="white-space:pre-wrap;font-size:12px;margin:6px 0 0"></pre></details>
+  <p class="note" id="fbmsg" aria-live="polite"></p>
+  <div class="tbtns" style="margin-top:8px"><button type="button" class="go" id="fbsend" style="padding:0 20px">보내기</button><button type="button" class="sbtn" id="fbcopy">복사만 하기</button><button type="button" class="sbtn" id="fbclose">닫기</button></div>
+</form></dialog>
 
 <script>
 {
@@ -2553,6 +2567,27 @@ $('#tmreset').addEventListener('click',()=>tmSet(TM.min));
 tmDraw();
 swDraw();wLoad();if(SD.music&&SW.run)showMusic();
 window.drawStudy=drawStudy;})();
+
+
+if(!IN_CLAUDE())document.querySelectorAll('.inclaude-only').forEach(e=>e.remove());
+/* ---------- 베타 의견 보내기 (서버 없이 공유·복사) ---------- */
+(()=>{const ERR=[];addEventListener('error',e=>{ERR.push(String(e.message||'').slice(0,160)+(e.lineno?' @'+e.lineno:''));if(ERR.length>5)ERR.shift()});addEventListener('unhandledrejection',e=>{ERR.push('promise: '+String(e.reason&&e.reason.message||e.reason).slice(0,160));if(ERR.length>5)ERR.shift()});
+  let kind='오류';const dlg=$('#fbdlg');
+  const info=()=>{const tab=(location.hash||'#home').slice(1),nm=(typeof TABNAME!=='undefined'&&TABNAME[tab])||tab;const ua=navigator.userAgent;const dev=/Android/i.test(ua)?'안드로이드':/iPhone|iPad/i.test(ua)?'iPhone/iPad':/Windows/i.test(ua)?'Windows':/Mac/i.test(ua)?'Mac':'기타';const br=/SamsungBrowser/i.test(ua)?'삼성 인터넷':/KAKAOTALK/i.test(ua)?'카톡 브라우저':/Edg\//.test(ua)?'Edge':/Chrome/i.test(ua)?'Chrome':/Safari/i.test(ua)?'Safari':'기타';
+    return `화면: ${nm} · 기기: ${dev} ${br} · 창 ${innerWidth}×${innerHeight} · 버전: ${location.hostname.includes('github')?'공개(GitHub)':'Claude 안'} · ${new Date().toLocaleString('ko-KR')}${ERR.length?'\n최근 오류: '+ERR.join(' | '):''}`};
+  const text=()=>`[고루 의견 · ${kind}]\n${$('#fbtext').value.trim()}${$('#fbinfo').checked?'\n\n— '+info():''}`;
+  const open=e=>{e&&e.preventDefault();try{closeDrawer()}catch(_){}$('#fbpre').textContent=info();$('#fbmsg').textContent='';try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}setTimeout(()=>$('#fbtext').focus(),50)};
+  document.querySelectorAll('.fbopen').forEach(a=>a.addEventListener('click',open));
+  $('#fbkind').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;kind=b.dataset.k;document.querySelectorAll('#fbkind button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  const copy=async()=>{const t=text();try{await navigator.clipboard.writeText(t);return true}catch(_){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}};
+  const empty=()=>{if(!$('#fbtext').value.trim()){$('#fbmsg').textContent='내용을 한 줄이라도 적어 주세요.';$('#fbtext').focus();return true}return false};
+  $('#fbsend').addEventListener('click',async()=>{if(empty())return;const t=text();
+    try{const v=JSON.parse(localStorage.getItem('goru-feedback')||'[]');v.push({d:new Date().toISOString(),kind,t:$('#fbtext').value.trim().slice(0,2000)});localStorage.setItem('goru-feedback',JSON.stringify(v.slice(-30)))}catch(_){}
+    if(navigator.share){try{await navigator.share({title:'고루 의견',text:t});$('#fbmsg').textContent='고마워요! 보낸 내용으로 고칠게요.';$('#fbtext').value='';return}catch(e){if(e&&e.name==='AbortError'){$('#fbmsg').textContent='보내기를 취소했어요. 글은 그대로 남아 있어요.';return}}}
+    const ok=await copy();$('#fbmsg').textContent=ok?'이 기기는 공유 창이 없어서 복사해 뒀어요. 카톡 대화창에 붙여넣기 해서 보내 주세요.':'복사가 안 돼요. 글을 길게 눌러 직접 복사해 주세요.'});
+  $('#fbcopy').addEventListener('click',async()=>{if(empty())return;$('#fbmsg').textContent=(await copy())?'복사했어요. 카톡에 붙여넣기 해서 보내 주세요.':'복사가 안 돼요. 글을 길게 눌러 직접 복사해 주세요.'});
+  $('#fbclose').addEventListener('click',()=>dlg.close());
+})();
 
 const openChat=()=>{const b=document.querySelector('.mode[data-m="chat"]');if(b)b.click()};
 $('#bxfin').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;$('#bxfmsg').textContent='올리는 중… (PDF는 글자를 뽑느라 조금 걸려요)';const r=await addFiles(fs);const bad=r.filter(x=>x.err);$('#bxfmsg').textContent=`${r.length-bad.length}개를 올렸어요.`+(bad.length?' '+bad.map(x=>x.err).join(', '):'')});
