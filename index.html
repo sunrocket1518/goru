@@ -1492,7 +1492,7 @@ async function send(t){
   const bubble=document.createElement('div');bubble.className='msg b typing';bubble.textContent=AI.mode==='basic'?'찾는 중…':'내 AI가 생각하는 중…';log.appendChild(bubble);log.scrollTop=log.scrollHeight;
   const rule=ruleAnswer(c,t);let res=rule;
   const amode=att.length&&AI.mode==='basic'&&AUTH.can&&AUTH.on&&SAMPLE?'claude':AI.mode;
-  if(att.length&&amode==='basic'){res=[{role:'assistant',text:`첨부한 자료(${att.map(a=>a.title).join(', ')})를 읽으려면 AI가 필요해요. ${AUTH.can?'로그인하면 Claude가 바로 읽어요.':'위의 "개인 AI 연결"에서 내 AI를 연결해 주세요.'}`}]}
+  if(att.length&&amode==='basic'){res=[{role:'assistant',text:`첨부한 자료(${att.map(a=>a.title).join(', ')})를 읽으려면 AI가 필요해요. ${IN_CLAUDE()?'로그인하면 Claude가 바로 읽어요.':'위의 "개인 AI 연결"에서 내 AI를 연결해 주세요.'}`}]}
   else if(att.length){bubble.textContent='첨부한 자료를 읽는 중…';
     try{const ctx=await attContext(att,amode!=='basic');const text=await llmAnswer(c,rule,bubble,{ctx:ctx.txt,images:ctx.imgs,mode:amode});if(text&&text.trim())res=[{role:'assistant',text}]}
     catch(e){res=[{role:'assistant',text:`첨부한 자료를 읽지 못했어요: ${e&&e.message||'오류'}`}]}}
@@ -1539,26 +1539,51 @@ $('#aisave').addEventListener('click',()=>{
 $('#aioff').addEventListener('click',()=>{AI={mode:'basic'};try{localStorage.removeItem(AIKEY)}catch(_){}saveAI();aiSel='basic';$('#aikey').value='';drawAI();$('#aimsg').textContent='연결을 끊고 키를 지웠어요. 기본 챗봇으로 답해요.'});
 
 /* 로그인: Claude 안에서는 Claude 계정으로 로그인, 로그아웃하면 이 기기에만 저장하고 문제은행·AI 기능은 잠겨요 */
-const AUTH={can:IN_CLAUDE(),on:false,name:''},LOKEY='goru-loggedout';
+/* GitHub 주소에서는 Firebase(무료 Spark 요금제) 구글 로그인. 설정값은 공개돼도 되는 값이고, 데이터는 보안 규칙으로 본인만 읽고 써요 */
+const FB_CONFIG={apiKey:'AIzaSyC6tBKIsN3Yxdya9-X_009lWy4BygcBiFg',authDomain:'goru-ae81a.firebaseapp.com',projectId:'goru-ae81a',appId:'1:732959228067:web:8be7ac186cbacd79ca7f16'};
+const FB_ON=!IN_CLAUDE()&&!!FB_CONFIG.apiKey,FBWAS='goru-fb-was';let FBA=null,FBS=null;
+async function fbLoad(){if(FBA)return;const base='https://www.gstatic.com/firebasejs/10.14.1/';
+  for(const f of ['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'])await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=base+f;sc.onload=ok;sc.onerror=()=>no(new Error('로그인 도구를 불러오지 못했어요'));document.head.appendChild(sc)});
+  if(!firebase.apps.length)firebase.initializeApp(FB_CONFIG);FBA=firebase.auth();FBS=firebase.firestore()}
+function fbWrap(fs){const pack=o=>({j:JSON.stringify(o),t:Date.now()}),un=x=>{const v=x.data();if(v&&typeof v.j==='string'){try{return JSON.parse(v.j)}catch(_){return null}}return v};
+  return {doc:p=>{const r=fs.doc(p);return {get:async()=>{const x=await r.get();return {exists:x.exists,id:x.id,data:()=>un(x)}},set:o=>r.set(pack(o)),delete:()=>r.delete()}},
+    collection:p=>({get:async()=>{const q=await fs.collection(p).get();return {docs:q.docs.map(x=>({id:x.id,exists:true,data:()=>un(x)}))}}})}}
+const INAPP=/KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|Line\//i.test(navigator.userAgent);
+const AUTH={can:IN_CLAUDE()||FB_ON,on:false,name:''},LOKEY='goru-loggedout';
 const LNOTE_C='로그인하면 고루 문제은행과 AI 문제지를 쓸 수 있고, 대화·보관함이 내 Claude 계정에 저장돼서 다른 기기에서도 이어져요.';
 const LNOTE_G='이 주소(GitHub)의 로그인은 준비 중이에요. 지금은 대화와 보관함이 이 기기에만 저장돼요. Claude 안에서 고루를 열면 Claude 계정으로 로그인할 수 있어요.';
+const LNOTE_F='구글 계정으로 로그인하면 공부 기록·D-day·대화·설정이 내 계정에 저장돼서 다른 기기에서도 이어져요. 나만 볼 수 있어요. (오답 노트와 보관함 파일은 크기 때문에 이 기기에만 남아요)';
 function drawWho(){const w=$('#who'),da=$('#dacct');w.innerHTML='';da.innerHTML='';
   const sp=document.createElement('span');
   if(AUTH.on){const me=document.createElement('span');me.className='me';me.textContent=(AUTH.name||'내 계정')+' · 로그인됨';const b=document.createElement('button');b.type='button';b.className='logout';b.textContent='로그아웃';w.append(me,b);
     sp.textContent=(AUTH.name||'내 계정')+' 로그인됨';const b2=document.createElement('button');b2.type='button';b2.className='logout';b2.textContent='로그아웃';da.append(sp,b2)}
-  else{const b=document.createElement('button');b.type='button';b.className='login';b.textContent='로그인';const n=document.createElement('div');n.id='loginnote';n.hidden=true;n.textContent=AUTH.can?LNOTE_C:LNOTE_G;w.append(b,n);
+  else{const b=document.createElement('button');b.type='button';b.className='login';b.textContent='로그인';const n=document.createElement('div');n.id='loginnote';n.hidden=true;n.textContent=FB_ON?LNOTE_F:AUTH.can?LNOTE_C:LNOTE_G;w.append(b,n);
     sp.textContent='로그인 안 됨';const b2=document.createElement('button');b2.type='button';b2.className='login in';b2.textContent='로그인';da.append(sp,b2)}
   window.dispatchEvent(new Event('goru-auth'))}
-function doLogout(){try{localStorage.setItem(LOKEY,'1')}catch(_){}AUTH.on=false;AUTH.name='';UID=null;UDB=null;
+function doLogout(){try{localStorage.setItem(LOKEY,'1')}catch(_){}AUTH.on=false;AUTH.name='';UID=null;UDB=null;if(FB_ON&&FBA)FBA.signOut().catch(()=>{});
   $('#cstore').textContent='대화는 이 기기에 저장돼요.';drawWho()}
-async function doLogin(){try{
+function loginMsg(t){const w=$('#who');let n=$('#loginnote');if(!n){n=document.createElement('div');n.id='loginnote';w.append(n)}n.hidden=false;n.innerHTML=t;setTimeout(()=>{n.hidden=true},12000)}
+async function doLogin(interactive){try{
   if(!AUTH.can)return;
+  let id,name='',d;
+  if(FB_ON){
+    if(interactive&&INAPP){const u=location.href;loginMsg(`카톡·인스타 안의 브라우저에서는 구글 로그인이 막혀 있어요. <a href="${/Android/i.test(navigator.userAgent)?'intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end':'kakaotalk://web/openExternal?url='+encodeURIComponent(u)}">크롬(기본 브라우저)으로 열기</a> 를 누른 뒤 다시 로그인해 주세요.`);return}
+    await fbLoad();
+    let fu=await new Promise(r=>{const un=FBA.onAuthStateChanged(x=>{un();r(x)})});
+    if(!fu&&interactive){try{fu=(await FBA.signInWithPopup(new firebase.auth.GoogleAuthProvider())).user}catch(e){if(e&&e.code==='auth/popup-blocked'){try{localStorage.setItem(FBWAS,'1')}catch(_){}await FBA.signInWithRedirect(new firebase.auth.GoogleAuthProvider());return}if(e&&!/popup-closed|cancelled-popup/.test(e.code||''))loginMsg('로그인하지 못했어요: '+esc(e.message||e.code||'오류'));return}}
+    if(!fu)return;
+    try{localStorage.setItem(FBWAS,'1')}catch(_){}
+    id=fu.uid;name=fu.displayName||'';AUTH.on=true;AUTH.name=name;drawWho();
+    $('#cstore').textContent='대화는 내 구글 계정으로 저장돼서 다른 기기에서도 이어져요. 나만 볼 수 있어요.';
+    d=fbWrap(FBS);
+  }else{
   const u=await claude.use('user');if(!u)return;
-  const id=await u.id();if(!id)return;
-  let name='';try{const ps=await u.profiles([id]);name=(ps&&ps[id]&&ps[id].name)||''}catch(_){}
+  id=await u.id();if(!id)return;
+  try{const ps=await u.profiles([id]);name=(ps&&ps[id]&&ps[id].name)||''}catch(_){}
   AUTH.on=true;AUTH.name=name;drawWho();
   $('#cstore').textContent='대화는 내 Claude 계정에 저장돼서 다른 기기에서도 이어져요. 나만 볼 수 있어요.';
-  const d=await claude.use('db');if(!d)return;
+  d=await claude.use('db');if(!d)return;
+  }
   UID=id;UDB=d;
   const snap=await d.collection(`data/users/${id}/lists/chats`).get();
   const saved=snap.docs.map(x=>x.data()).filter(c=>c&&c.id&&Array.isArray(c.msgs));
@@ -1570,10 +1595,10 @@ async function doLogin(){try{
   try{const ps=await d.collection(`data/users/${id}/lists/picks`).get();const rp=ps.docs.map(x=>x.data()).filter(p=>p&&p.id&&p.q);if(rp.length){PICKS=[...rp,...PICKS.filter(p=>!rp.some(r=>r.id===p.id))].slice(0,30);PICKS.forEach(p=>{if(!rp.some(r=>r.id===p.id))d.doc(`data/users/${id}/lists/picks/${p.id}`).set(p).catch(()=>{})});drawRecords()}else PICKS.forEach(p=>d.doc(`data/users/${id}/lists/picks/${p.id}`).set(p).catch(()=>{}))}catch(_){}
 }catch(_){}}
 drawWho();
-(()=>{let out=false;try{out=localStorage.getItem(LOKEY)==='1'}catch(_){}if(AUTH.can&&!out)doLogin()})();
+(()=>{let out=false;try{out=localStorage.getItem(LOKEY)==='1'}catch(_){}let was=false;try{was=localStorage.getItem(FBWAS)==='1'}catch(_){}if(AUTH.can&&!out&&(!FB_ON||was))doLogin(false)})();
 function authClick(e){const lo=e.target.closest('.logout'),li=e.target.closest('.login');if(!lo&&!li)return;
   if(lo){doLogout();return}
-  if(AUTH.can){try{localStorage.removeItem(LOKEY)}catch(_){}doLogin();return}
+  if(AUTH.can){try{localStorage.removeItem(LOKEY)}catch(_){}doLogin(true);return}
   const n=$('#loginnote');if(n)n.hidden=!n.hidden;if(e.currentTarget.id==='dacct'&&n){n.hidden=false;closeDrawer()}}
 $('#who').addEventListener('click',authClick);$('#dacct').addEventListener('click',authClick);
 
@@ -2569,7 +2594,7 @@ swDraw();wLoad();if(SD.music&&SW.run)showMusic();
 window.drawStudy=drawStudy;})();
 
 
-if(!IN_CLAUDE())document.querySelectorAll('.inclaude-only').forEach(e=>e.remove());
+if(!AUTH.can)document.querySelectorAll('.inclaude-only').forEach(e=>e.remove());
 /* ---------- 베타 의견 보내기 (서버 없이 공유·복사) ---------- */
 (()=>{const ERR=[];addEventListener('error',e=>{ERR.push(String(e.message||'').slice(0,160)+(e.lineno?' @'+e.lineno:''));if(ERR.length>5)ERR.shift()});addEventListener('unhandledrejection',e=>{ERR.push('promise: '+String(e.reason&&e.reason.message||e.reason).slice(0,160));if(ERR.length>5)ERR.shift()});
   let kind='오류';const dlg=$('#fbdlg');
@@ -2668,7 +2693,7 @@ if(document.getElementById('wsf')){
   function planText(){const sub=$('#wssub').value,m=modeV();if(m==='drill'){$('#wsplan').textContent='단원 연습은 고른 문항 수만 만들어요. 시험 볼 때 문항당 2분 30초로 타이머를 맞춰요.'+(wsType()==='bank'?` 고루 문제은행: ${sub} ${GBANK.filter(x=>x.sub===sub).length}문항`:'');return}
     const lis=lisV(),bp=applyLevel(blueprint(sub,m,lis),$('#wslv').value,sub,m),S=SUBJ[sub],FM=fullMin(sub,lis),tot=bp.reduce((a,x)=>a+x.pts,0),by={};bp.forEach(x=>by[x.a]=(by[x.a]||0)+1);
     $('#wsplan').innerHTML=`<b>${esc(sub)} ${m==='full'?'실모':'하프모'}</b>: ${bp.length}문항 · ${m==='full'?FM:Math.round(FM/2)}분 · ${tot}점 만점 · ${Object.entries(by).map(([a,n])=>esc(a)+' '+n).join(', ')}${sub==='수학'?` · 단답형 ${bp.filter(x=>x.type==='short').length}`:''}${sub==='영어'?' · 듣기 제외, 독해만 (시간은 듣기 약 25분을 뺀 추정)':''}${wsType()==='bank'?`<br>고루 문제은행: ${esc(sub)} ${GBANK.filter(x=>x.sub===sub).length}문항 (주 2회 늘어나요)`:''}<br><span style="font-size:12px">문항 수·시간은 교육부 2028 수능 발표 기준이에요. ${sub==='수학'?'번호별 단원·배점은 평가원 2028학년도 예시문항 배치를 따르고, 단원 비율은 기출 540문항 분석과 맞췄어요.':sub==='영어'?'번호별 유형과 3점 위치는 평가원 기출 분석 결과(2027학년도 배치)를 따랐어요.':sub==='한국사'?'영역별 문항 배치는 현행 수능 구조를 바탕으로 한 추정이에요.':'영역 배치와 배점은 평가원 2028학년도 예시문항을 따랐어요.'}</span>`}
-  const bankLocked=()=>AUTH.can&&!AUTH.on&&wsType()!=='past';
+  const bankLocked=()=>IN_CLAUDE()&&!AUTH.on&&wsType()!=='past';
   window.addEventListener('goru-auth',()=>syncForm());
   const syncForm=()=>{const lk=bankLocked(),gb=$('#wsf button.go');if(gb&&!gb.disabled)gb.textContent=lk?'로그인하고 만들기':'문제지 만들기';const lm=$('#wslock');if(lm)lm.hidden=!lk;const d=modeV()==='drill';document.querySelectorAll('#wsf .drill').forEach(e=>e.hidden=!d);$('#wssrcw').hidden=wsType()!=='var';planText();drawBank()};
   document.querySelectorAll('input[name=wsm],input[name=wst]').forEach(r=>r.addEventListener('change',syncForm));$('#wssub').addEventListener('change',syncForm);$('#wslv').addEventListener('change',syncForm);
@@ -2967,7 +2992,7 @@ JSON으로만 답해: {"passage":"세트 지문(세트가 아니면 빈 문자�
   window.GORU_SHEETS=()=>SHEETS;
   let EXAMS=[],TEACH=[],NSSTOP=false,CAM=[];
   $('#nscam').addEventListener('change',e=>{CAM.push(...[...e.target.files].map((f,i)=>new File([f],`시험지_${CAM.length+i+1}쪽.jpg`,{type:f.type||'image/jpeg'})));e.target.value='';$('#nscamn').textContent=`찍은 사진 ${CAM.length}장 (저장하면 쪽 순서대로 올라가요)`});
-  const nsLocked=()=>AUTH.can&&!AUTH.on;
+  const nsLocked=()=>IN_CLAUDE()&&!AUTH.on;
   const exName=x=>`${x.year?x.year+'년 ':''}${x.grade?x.grade+'학년 ':''}${x.term||''} ${x.sub||''}`.replace(/\s+/g,' ').trim();
   const nsmsg=t=>{$('#nsmsg').textContent=t};
   const arr=(v,n=8)=>Array.isArray(v)?v.map(s=>String(s).slice(0,240)).filter(Boolean).slice(0,n):[];
@@ -3022,7 +3047,7 @@ JSON만 출력: {"summary":"두세 문장 총평","mc":객관식 문항 수(숫�
     const a=await nsAI(P,inp.images,'complex');if(!a||typeof a!=='object')throw {message:'분석 결과를 읽지 못했어요. 다시 눌러 주세요.'};
     x.ana={summary:String(a.summary||'').slice(0,600),mc:Number.isFinite(+a.mc)?+a.mc:null,essay:Number.isFinite(+a.essay)?+a.essay:null,difficulty:String(a.difficulty||'').slice(0,200),units:Array.isArray(a.units)?a.units.slice(0,12).map(u=>({unit:String(u&&u.unit||'').slice(0,40),n:+(u&&u.n)||0})):[],types:arr(a.types),sources:arr(a.sources),style:arr(a.style),killer:arr(a.killer),tips:arr(a.tips),d:todayS()};
     saveList('goru-exams-v1','exams',EXAMS);drawExams();return x.ana}
-  const nsLogin=async err=>{if(err&&err.login){nsmsg('로그인하면 쓸 수 있어요. 로그인할게요.');try{localStorage.removeItem(LOKEY)}catch(_){}await doLogin();return true}return false};
+  const nsLogin=async err=>{if(err&&err.login){nsmsg('로그인하면 쓸 수 있어요. 로그인할게요.');try{localStorage.removeItem(LOKEY)}catch(_){}await doLogin(true);return true}return false};
   $('#nslist').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!b.dataset.id)return;const x=EXAMS.find(y=>y.id===b.dataset.id);if(!x)return;
     if(b.classList.contains('nsdel')){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='정말 삭제?';return}EXAMS=EXAMS.filter(y=>y.id!==x.id);saveList('goru-exams-v1','exams',EXAMS);drawExams();nsmsg('시험지 기록을 지웠어요. 원본 파일은 내 보관함 → 내 자료 파일에 남아 있어요.');return}
     if(b.classList.contains('nsvar')){$('#nsvsrc').value='e:'+x.id;try{$('#nsvf').scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}return}
