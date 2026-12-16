@@ -160,6 +160,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 .catt{flex:none;width:44px;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:18px;cursor:pointer}
 .attbar{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 0}.attchip{display:inline-flex;align-items:center;gap:4px;background:var(--tealbg);color:var(--ink);border-radius:999px;padding:4px 6px 4px 10px;font-size:13px;max-width:100%}.attchip button{border:0;background:transparent;font-size:16px;cursor:pointer;color:inherit;min-width:28px;min-height:28px}
 .attpick{margin:8px 12px 0;border:1px solid var(--line);border-radius:10px;max-height:260px;overflow:auto;padding:6px;background:var(--paper)}.attpick .aph{margin:8px 8px 4px;font-size:12px;color:var(--mute)}.attpick .apit{display:block;width:100%;text-align:left;border:0;background:transparent;padding:9px 10px;border-radius:8px;font:inherit;color:var(--ink);cursor:pointer}.attpick .apit:hover{background:var(--tealbg)}.attpick small{color:var(--mute)}
+.camb{display:inline-flex!important;align-items:center;justify-content:center;cursor:pointer}
 .nsgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:16px}.nsgrid .news{margin:0}.nsh{margin:16px 0 8px;font-size:15px}.nspriv{background:var(--tealbg);border-radius:8px;padding:10px 12px;color:var(--ink)}
 .ana{margin-top:8px;border-left:3px solid var(--teal);padding:4px 0 4px 12px;font-size:14px}.ana p{margin:0 0 6px}.ana dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}.ana dt{font-weight:700;color:var(--mute);font-size:13px}.ana dd{margin:0}.ana ul{margin:0;padding-left:18px}
 @media(max-width:560px){.ana dl{grid-template-columns:1fr}.ana dt{margin-top:6px}}
@@ -427,12 +428,14 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
         <label>시험<select id="nsterm"><option>1학기 중간</option><option>1학기 기말</option><option selected>2학기 중간</option><option>2학기 기말</option><option>수행·쪽지시험</option><option>기타</option></select></label>
         <label>연도<input id="nsyear" inputmode="numeric" maxlength="4"></label>
         <label>출제 선생님 (선택)<input id="nsteacher" maxlength="20" placeholder="예: 김OO"></label>
-        <label class="wide">시험지 파일 (PDF·사진·글, 여러 개 가능)<input type="file" id="nsfile" multiple accept=".pdf,image/*,.txt,.md"></label>
+        <label class="wide">시험지 파일 (사진·스캔 PDF·글, 여러 장 가능)<input type="file" id="nsfile" multiple accept=".pdf,image/*,.txt,.md"></label>
+        <label class="wide sbtn camb">📷 카메라로 시험지 찍기 (쪽마다 한 장)<input type="file" id="nscam" accept="image/*" capture="environment" multiple hidden></label>
+        <p class="wide note" id="nscamn" style="margin:0"></p>
         <label class="wide"><select id="nsfpick" aria-label="보관함 파일에서 고르기"></select></label>
         <label class="wide">또는 문제 붙여넣기<textarea id="nstext" rows="4" maxlength="20000" placeholder="시험 문제를 붙여넣어도 돼요."></textarea></label>
         <div class="wide tbtns" style="margin:0"><button class="go" type="submit" style="padding:0 20px">시험지 저장</button></div>
       </form>
-      <p class="note">올린 파일은 내 보관함 → 내 자료 파일에도 들어가요. 한글(.hwp) 파일은 PDF로 저장해서 올려 주세요. 사진·스캔 시험지는 Claude 안에서 열었을 때 그림으로 읽어요.</p>
+      <p class="note">올린 파일은 내 보관함 → 내 자료 파일에도 들어가요. 시험지는 폰으로 찍은 사진이나 스캔 PDF면 돼요. 쪽마다 한 장씩, 그림자 없이 똑바로 찍으면 더 정확해요. 사진은 AI가 그림으로 읽어요 (Claude 안, 또는 개인 AI로 ChatGPT·Claude·Gemini 연결). 한글(.hwp) 파일은 PDF로 저장해서 올려 주세요.</p>
     </div>
     <div class="news"><h3>2. 내 시험지와 출제 경향</h3>
       <div class="plist" id="nslist"></div>
@@ -1131,17 +1134,22 @@ async function listModels(p,key){
   if(p==='gemini'){const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?key='+encodeURIComponent(key));if(!r.ok)throw new Error(r.status);const j=await r.json();return (j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace(/^models\//,''))}
   return [];
 }
+/* 사진은 긴 변 1600px JPEG로 줄여서 보냄 (폰 사진은 너무 커서) */
+async function shrinkImg(blob,max=1600){try{const bm=await createImageBitmap(blob);const k=Math.min(1,max/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||blob),'image/jpeg',.85))}catch(_){return blob}}
+const b64=blob=>new Promise((r,j)=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.onerror=j;fr.readAsDataURL(blob)});
+const canSeeImg=()=>!!SAMPLE||['openai','anthropic','gemini'].includes(AI.mode);
 async function callLLM(system,msgs,onText,opt={}){
   if((opt.mode||AI.mode)==='claude'){
     const sm=SAMPLE||(IN_CLAUDE()?await claude.use('sample'):null);if(!sm)throw {message:'Claude 연결을 쓸 수 없어요'};
     const h=msgs.map(m=>({role:m.role,content:m.content}));h[0]={role:'user',content:system+'\n\n'+h[0].content};
-    let im=opt.images&&opt.images.length?opt.images:null;if(im){try{const L=sm.limits?await sm.limits():null;if(!L||!L.images)im=null}catch(_){im=null}}
+    let im=opt.images&&opt.images.length?opt.images:null;if(im){try{const L=sm.limits?await sm.limits():null;if(!L||!L.images)im=null;else im=await Promise.all(im.slice(0,8).map(b=>shrinkImg(b)))}catch(_){im=null}}
     const r=await sm(h,{cache:false,onText:({text})=>onText(text),...(im?{images:im.slice(0,8)}:{})});return r.text;
   }
   const key=AI.key,model=AI.model;if(!key||!model)throw {message:'API 키와 모델을 먼저 설정해 주세요'};
-  if(AI.mode==='openai'){const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({model,messages:[{role:'system',content:system},...msgs]})});if(!r.ok)throw {message:'OpenAI 오류 '+r.status};const j=await r.json();return j.choices[0].message.content}
-  if(AI.mode==='anthropic'){const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:1500,system,messages:msgs})});if(!r.ok)throw {message:'Anthropic 오류 '+r.status};const j=await r.json();return j.content.filter(b=>b.type==='text').map(b=>b.text).join('')}
-  if(AI.mode==='gemini'){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:msgs.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]}))})});if(!r.ok)throw {message:'Gemini 오류 '+r.status};const j=await r.json();return ((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('')}
+  const ims=opt.images&&opt.images.length?await Promise.all(opt.images.slice(0,8).map(async b=>b64(await shrinkImg(b)))):[];const li=msgs.length-1;
+  if(AI.mode==='openai'){const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({model,messages:[{role:'system',content:system},...msgs.map((m,i)=>i===li&&ims.length?{role:m.role,content:[{type:'text',text:m.content},...ims.map(d=>({type:'image_url',image_url:{url:'data:image/jpeg;base64,'+d}}))]}:m)]})});if(!r.ok)throw {message:'OpenAI 오류 '+r.status};const j=await r.json();return j.choices[0].message.content}
+  if(AI.mode==='anthropic'){const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:4096,system,messages:msgs.map((m,i)=>i===li&&ims.length?{role:m.role,content:[...ims.map(d=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:d}})),{type:'text',text:m.content}]}:m)})});if(!r.ok)throw {message:'Anthropic 오류 '+r.status};const j=await r.json();return j.content.filter(b=>b.type==='text').map(b=>b.text).join('')}
+  if(AI.mode==='gemini'){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:msgs.map((m,i)=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content},...(i===li?ims.map(d=>({inline_data:{mime_type:'image/jpeg',data:d}})):[])]}))})});if(!r.ok)throw {message:'Gemini 오류 '+r.status};const j=await r.json();return ((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('')}
   throw {message:'알 수 없는 연결'};
 }
 
@@ -1345,7 +1353,7 @@ async function send(t){
   const amode=att.length&&AI.mode==='basic'&&AUTH.can&&AUTH.on&&SAMPLE?'claude':AI.mode;
   if(att.length&&amode==='basic'){res=[{role:'assistant',text:`첨부한 자료(${att.map(a=>a.title).join(', ')})를 읽으려면 AI가 필요해요. ${AUTH.can?'로그인하면 Claude가 바로 읽어요.':'위의 "개인 AI 연결"에서 내 AI를 연결해 주세요.'}`}]}
   else if(att.length){bubble.textContent='첨부한 자료를 읽는 중…';
-    try{const ctx=await attContext(att,amode==='claude');const text=await llmAnswer(c,rule,bubble,{ctx:ctx.txt,images:ctx.imgs,mode:amode});if(text&&text.trim())res=[{role:'assistant',text}]}
+    try{const ctx=await attContext(att,amode!=='basic');const text=await llmAnswer(c,rule,bubble,{ctx:ctx.txt,images:ctx.imgs,mode:amode});if(text&&text.trim())res=[{role:'assistant',text}]}
     catch(e){res=[{role:'assistant',text:`첨부한 자료를 읽지 못했어요: ${e&&e.message||'오류'}`}]}}
   else if(AI.mode!=='basic'){
     try{const text=await llmAnswer(c,rule,bubble);if(text&&text.trim())res=[{role:'assistant',text,combos:(rule.find(m=>m.combos)||{}).combos||null,topics:(rule.find(m=>m.topics)||{}).topics||null,quick:(rule.find(m=>m.quick)||{}).quick||null,links:(rule.find(m=>m.links)||{}).links||null}]}
@@ -2242,7 +2250,7 @@ async function fileForAI(rec,{images=true,maxPages=6}={}){const out={text:rec.te
   else if(images&&rec.kind==='pdf'){try{out.images=await pdfImages(rec.blob,maxPages)}catch(_){}}
   return out}
 function drawFiles(){const n=document.getElementById('bxn-files');if(n)n.textContent=MYFILES.length;const box=document.getElementById('bxfiles');
-  if(box)box.innerHTML=MYFILES.length?MYFILES.map(x=>`<div class="prow"><div class="t"><b>${esc(x.name)}</b><br><small class="note">${x.kind==='pdf'?'PDF'+(x.pages?' '+x.pages+'쪽':''):x.kind==='image'?'사진':x.kind==='text'?'글':'파일'} · ${fsize(x.size)} · ${esc(x.added)}${x.kind==='pdf'&&!x.text?' · 글자가 없는 스캔본이에요 (Claude 안에서는 그림으로 읽어요)':''}${x.kind==='other'?' · 이 형식은 AI가 못 읽어요. PDF나 사진으로 올려 주세요':''}</small></div><div class="acts"><button type="button" class="sbtn fchat" data-id="${x.id}">채팅에 첨부</button><button type="button" class="sbtn fexam" data-id="${x.id}">시험지로 등록</button><button type="button" class="sbtn fvar" data-id="${x.id}">변형 문제</button><button type="button" class="sbtn fget" data-id="${x.id}">받기</button><button type="button" class="sbtn fdel" data-id="${x.id}">삭제</button></div></div>`).join(''):'<p class="empty2">아직 올린 파일이 없어요. 학습지, 정리 노트, 시험지 PDF나 사진을 올려 두면 채팅과 내신 대비에서 바로 쓸 수 있어요.</p>';
+  if(box)box.innerHTML=MYFILES.length?MYFILES.map(x=>`<div class="prow"><div class="t"><b>${esc(x.name)}</b><br><small class="note">${x.kind==='pdf'?'PDF'+(x.pages?' '+x.pages+'쪽':''):x.kind==='image'?'사진':x.kind==='text'?'글':'파일'} · ${fsize(x.size)} · ${esc(x.added)}${x.kind==='pdf'&&!x.text?' · 스캔본이에요. AI가 그림으로 읽어요':''}${x.kind==='other'?' · 이 형식은 AI가 못 읽어요. PDF나 사진으로 올려 주세요':''}</small></div><div class="acts"><button type="button" class="sbtn fchat" data-id="${x.id}">채팅에 첨부</button><button type="button" class="sbtn fexam" data-id="${x.id}">시험지로 등록</button><button type="button" class="sbtn fvar" data-id="${x.id}">변형 문제</button><button type="button" class="sbtn fget" data-id="${x.id}">받기</button><button type="button" class="sbtn fdel" data-id="${x.id}">삭제</button></div></div>`).join(''):'<p class="empty2">아직 올린 파일이 없어요. 학습지, 정리 노트, 시험지 PDF나 사진을 올려 두면 채팅과 내신 대비에서 바로 쓸 수 있어요.</p>';
   window.dispatchEvent(new Event('goru-files'))}
 async function saveBlob(blob,name){try{const dl=IN_CLAUDE()?await claude.use('downloads'):null;if(dl){await dl.save({filename:name,data:blob});return}}catch(_){}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
@@ -2543,9 +2551,9 @@ ${setNote}
 ${listing}
 규칙: 5지선다는 보기 5개, 정답은 1~5 숫자. 단답형은 choices를 []로 두고 정답은 0~999 정수. 수학·과학 계산은 직접 다시 풀어 정답을 검산해. 수식은 LaTeX 문법으로 쓰되 $ 기호는 쓰지 마. 예: x^{2}, a_{n+1}, \\log_{2} 8, \\lim_{x \\to 2}, \\int_{0}^{1} f(x)dx, \\frac{3}{5}, \\sqrt{3}, \\pi, \\le. 조건이 여러 개면 (가), (나)를 각각 새 줄에 써. 구간별 함수는 \\begin{cases} 식 & (조건) \\\\ 식 & (조건) \\end{cases} 로 한 줄에 써. 〈보기〉가 필요하면 '〈보기〉' 한 줄 다음에 ㄱ. ㄴ. ㄷ. 을 각각 새 줄에 써. 발문에 배점 표시는 넣지 마.
 JSON으로만 답해: {"passage":"세트 지문(세트가 아니면 빈 문자열)","items":[{"no":번호,"passage":"듣기 대본처럼 문항별 자료가 있을 때만, 없으면 빈 문자열","q":"발문(필요한 자료 포함)","choices":["","","","",""],"answer":"정답","explanation":"풀이와 해설","concept":"핵심 개념"}]}`}
-  async function askAI(prompt){
+  async function askAI(prompt,images){
     if(typeof SAMPLE!=='undefined'&&SAMPLE)return await SAMPLE.json(prompt);
-    if(typeof AI!=='undefined'&&AI.mode!=='basic'){const out=await callLLM('JSON만 출력해.',[{role:'user',content:prompt}],()=>{});const m=/\{[\s\S]*\}/.exec(out||'');return m?JSON.parse(m[0]):null}
+    if(typeof AI!=='undefined'&&AI.mode!=='basic'){const out=await callLLM('JSON만 출력해.',[{role:'user',content:prompt}],()=>{},{images:images||[]});const m=/\{[\s\S]*\}/.exec(out||'');return m?JSON.parse(m[0]):null}
     throw {message:'AI를 쓸 수 없어요. Claude 안에서 열거나 채팅 탭에서 개인 AI를 연결해 주세요.'}}
   function cleanItem(x,bpx,pg,setPassage){const mc=bpx.type==='mc';let ans=normAns(x&&x.answer);if(mc&&!/^[1-5]$/.test(ans))ans='';
     return {...bpx,_k:undefined,q:String(x&&x.q||'').slice(0,3000),choices:mc&&Array.isArray(x.choices)?x.choices.slice(0,5).map(c=>String(c).slice(0,300)):[],answer:ans,explanation:String(x&&x.explanation||'').slice(0,2500),concept:String(x&&x.concept||'').slice(0,80),passage:setPassage||String(x&&x.passage||'').slice(0,4000),pg,sec:bpx.a}}
@@ -2588,7 +2596,8 @@ JSON으로만 답해: {"passage":"세트 지문(세트가 아니면 빈 문자�
   syncList('goru-results-v1','results',()=>RESULTS,v=>{RESULTS=v.filter(x=>x&&x.id)},drawHist);
   /* ---------- 내신 대비: 내 시험지 · 출제 경향 · 기말 예상 · 변형 문제 (올린 사람만 보기) ---------- */
   window.GORU_SHEETS=()=>SHEETS;
-  let EXAMS=[],TEACH=[],NSSTOP=false;
+  let EXAMS=[],TEACH=[],NSSTOP=false,CAM=[];
+  $('#nscam').addEventListener('change',e=>{CAM.push(...[...e.target.files].map((f,i)=>new File([f],`시험지_${CAM.length+i+1}쪽.jpg`,{type:f.type||'image/jpeg'})));e.target.value='';$('#nscamn').textContent=`찍은 사진 ${CAM.length}장 (저장하면 쪽 순서대로 올라가요)`});
   const nsLocked=()=>AUTH.can&&!AUTH.on;
   const exName=x=>`${x.year?x.year+'년 ':''}${x.grade?x.grade+'학년 ':''}${x.term||''} ${x.sub||''}`.replace(/\s+/g,' ').trim();
   const nsmsg=t=>{$('#nsmsg').textContent=t};
@@ -2622,20 +2631,20 @@ JSON으로만 답해: {"passage":"세트 지문(세트가 아니면 빈 문자�
     if(d.to==='exam'){$('#nsfpick').value=d.id;try{$('#nsf').scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}nsmsg('보관함 파일을 골라 뒀어요. 과목과 시험 정보를 적고 저장하세요.')}
     if(d.to==='var'){$('#nsvsrc').value='f:'+d.id;try{$('#nsvf').scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}}});
   $('#nsf').addEventListener('submit',async e=>{e.preventDefault();const sub=$('#nssub').value.trim();if(!sub){nsmsg('과목을 적어 주세요.');return}
-    const fs=[...$('#nsfile').files],pick=$('#nsfpick').value,paste=$('#nstext').value.trim();if(!fs.length&&!pick&&!paste){nsmsg('시험지 파일을 올리거나 문제를 붙여넣어 주세요.');return}
+    const fs=[...$('#nsfile').files,...CAM],pick=$('#nsfpick').value,paste=$('#nstext').value.trim();if(!fs.length&&!pick&&!paste){nsmsg('시험지 파일을 올리거나 문제를 붙여넣어 주세요.');return}
     const btn=e.target.querySelector('button.go');btn.disabled=true;nsmsg('저장하는 중… (PDF는 글자를 뽑느라 조금 걸려요)');
     const ids=[];if(fs.length){const r=await addFiles(fs);r.filter(x=>x.id).forEach(x=>ids.push(x.id))}if(pick&&!ids.includes(pick))ids.push(pick);
     const txt=[...ids.map(id=>(MYFILES.find(x=>x.id===id)||{}).text||''),paste].filter(Boolean).join('\n\n');
     EXAMS=[{id:'e'+Date.now().toString(36),sub:sub.slice(0,30),grade:$('#nsgrade').value,term:$('#nsterm').value,year:$('#nsyear').value.slice(0,4),teacher:$('#nsteacher').value.trim().slice(0,20),fileIds:ids,text:txt.slice(0,8000),added:todayS(),ana:null},...EXAMS].slice(0,30);
-    saveList('goru-exams-v1','exams',EXAMS);$('#nsfile').value='';$('#nstext').value='';$('#nsfpick').value='';btn.disabled=false;drawExams();nsmsg('시험지를 저장했어요. 아래 목록에서 "경향 분석"을 눌러 보세요.')});
-  async function examInput(x){let text='';const images=[];for(const id of x.fileIds||[]){const r=MYFILES.find(f=>f.id===id);if(!r)continue;const f=await fileForAI(r,{images:!!SAMPLE,maxPages:6});text+=(f.text?f.text+'\n\n':'');images.push(...f.images)}
+    saveList('goru-exams-v1','exams',EXAMS);CAM=[];$('#nscamn').textContent='';$('#nsfile').value='';$('#nstext').value='';$('#nsfpick').value='';btn.disabled=false;drawExams();nsmsg('시험지를 저장했어요. 아래 목록에서 "경향 분석"을 눌러 보세요.')});
+  async function examInput(x){let text='';const images=[];for(const id of x.fileIds||[]){const r=MYFILES.find(f=>f.id===id);if(!r)continue;const f=await fileForAI(r,{images:canSeeImg(),maxPages:6});text+=(f.text?f.text+'\n\n':'');images.push(...f.images)}
     if(!text)text=x.text||'';return {text:text.slice(0,20000),images:images.slice(0,8)}}
   async function nsAI(prompt,images,tier){if(nsLocked())throw {message:'로그인하면 쓸 수 있어요.',login:1};
     if(SAMPLE){let im=images&&images.length?images:null;if(im){try{const L=SAMPLE.limits?await SAMPLE.limits():null;if(!L||!L.images)im=null}catch(_){im=null}}
-      const o={modelTier:tier||'default'};if(im)o.images=im.slice(0,8);return await SAMPLE.json(prompt,o)}
-    return await askAI(prompt)}
+      if(im)im=await Promise.all(im.slice(0,8).map(b=>shrinkImg(b)));const o={modelTier:tier||'default'};if(im)o.images=im;return await SAMPLE.json(prompt,o)}
+    return await askAI(prompt,images)}
   const errMsg=err=>err&&err.code==='rate_limited'?'잠시 후 다시 시도해 주세요.':err&&err.code==='not_granted'?'AI 사용이 허용되지 않았어요.':(err&&err.message)||'만들지 못했어요.';
-  async function analyze(x){const inp=await examInput(x);if(!inp.text&&!inp.images.length)throw {message:'시험지에서 읽을 글자가 없어요. 사진 시험지는 Claude 안에서 열었을 때만 읽을 수 있어요. 문제를 붙여넣거나 글자가 있는 PDF로 올려 주세요.'};
+  async function analyze(x){const inp=await examInput(x);if(!inp.text&&!inp.images.length)throw {message:'시험지에서 읽을 글자가 없어요. 사진·스캔 시험지는 그림을 읽을 수 있는 AI가 있어야 읽어요. Claude 안에서 열거나, 채팅 탭의 개인 AI 연결에서 ChatGPT·Claude·Gemini를 연결해 주세요.'};
     const P=`너는 한국 고등학교 내신 시험을 분석하는 선생님이야. 아래는 학생이 올린 학교 시험지야.
 [정보] 과목: ${x.sub} / 시험: ${exName(x)} / 출제 선생님: ${x.teacher||'모름'}
 [시험지 글자]${inp.text?'\n'+inp.text:' (글자가 없어서 첨부한 그림을 읽어)'}${inp.text&&inp.images.length?'\n(수식·그림은 첨부한 시험지 그림을 함께 봐)':''}
@@ -2696,8 +2705,8 @@ JSON만 출력: {"items":[{"no":번호,"q":"문제","choices":["보기 5개, 서
   $('#nsvf').addEventListener('submit',async e=>{e.preventDefault();const src=$('#nsvsrc').value,paste=$('#nsvtext').value.trim();let name='붙여넣은 문제',inp={text:paste,images:[]},sub=$('#nsvsub').value.trim()||'과목';
     const btn=e.target.querySelector('button.go');btn.disabled=true;NSSTOP=false;$('#nsstop').hidden=false;
     try{if(src.startsWith('e:')){const x=EXAMS.find(y=>y.id===src.slice(2));if(x){inp=await examInput(x);name=exName(x);sub=x.sub}}
-      else if(src.startsWith('f:')){const r=MYFILES.find(y=>y.id===src.slice(2));if(r){inp=await fileForAI(r,{images:!!SAMPLE,maxPages:6});inp.text=(inp.text||'').slice(0,20000);name=r.name}}
-      if(!inp.text&&!(inp.images&&inp.images.length))throw {message:src?'고른 자료에서 읽을 글자가 없어요. 사진은 Claude 안에서 열었을 때만 읽어요. 문제를 붙여넣어 주세요.':'변형할 문제를 붙여넣거나 시험지를 골라 주세요.'};
+      else if(src.startsWith('f:')){const r=MYFILES.find(y=>y.id===src.slice(2));if(r){inp=await fileForAI(r,{images:canSeeImg(),maxPages:6});inp.text=(inp.text||'').slice(0,20000);name=r.name}}
+      if(!inp.text&&!(inp.images&&inp.images.length))throw {message:src?'고른 자료에서 읽을 글자가 없어요. 사진·스캔 시험지는 그림을 읽을 수 있는 AI가 있어야 읽어요. Claude 안에서 열거나, 채팅 탭의 개인 AI 연결에서 ChatGPT·Claude·Gemini를 연결해 주세요.':'변형할 문제를 붙여넣거나 시험지를 골라 주세요.'};
       const n=+$('#nsvn').value,how=$('#nsvhow').value;const bp=Array.from({length:n},(_,i)=>({no:i+1,type:'mc',pts:4,a:sub}));let firstImgs=inp.images||[];
       const mk=(ch,prev)=>`너는 ${sub} 내신 문제를 만드는 선생님이야. 아래 원본 문제들로 변형 문제를 만들어.
 [원본]${inp.text?'\n'+inp.text.slice(0,12000):' (첨부한 그림을 읽어)'}
