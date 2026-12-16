@@ -2631,7 +2631,7 @@ JSON으로만 답해: {"passage":"세트 지문(세트가 아니면 빈 문자�
     const sub=s.sub==='수학'||s.sub==='국어'||s.sub==='영어'?s.sub:'국어';
     const items=s.items.map(it=>{const st=it.set&&s.sets&&s.sets[it.set];return {no:it.no,a:s.name,u:'',type:it.type==='short'?'short':'mc',pts:+it.pts||2,q:it.q||'',choices:Array.isArray(it.choices)?it.choices:[],answer:String(it.answer||''),explanation:'',concept:'',img:it.img||'',passage:st?st.psg||' ':'',pg:st?x.id+it.set:'',psgh:st?st.head:'',sec:s.name,src:''}});
     const S={sub,mode:'full',type:'past',gc:1,exam:x.exam,subName:s.name,lv:'real',lvName:'실제 '+(x.kind==='수능'?'수능':'모의평가'),items,min:GCMIN[sub]||80,d:todayS(),id:''};
-    EXAM=null;showSheet(S,'');$('#wsmsg').textContent=`${x.exam} ${s.name}를 시험지 그대로 불러왔어요. 실제 시간(${S.min}분)으로 타이머를 켜고 풀 수 있어요.`;try{$('#wsout').scrollIntoView({behavior:'smooth'})}catch(_){}});
+    EXAM=null;showSheet(S,'');$('#wsmsg').textContent=`${x.exam} ${s.name} 시험지를 그대로 불러왔어요. 실제 시간(${S.min}분)으로 타이머를 켜고 풀 수 있어요.`;try{$('#wsout').scrollIntoView({behavior:'smooth'})}catch(_){}});
   gcLoad();
   window.GORU_SHEETS=()=>SHEETS;
   let EXAMS=[],TEACH=[],NSSTOP=false,CAM=[];
