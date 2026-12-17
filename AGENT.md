@@ -74,5 +74,6 @@
 ## 로그인 (GitHub 주소)
 - GitHub Pages 버전은 Firebase(프로젝트 goru-ae81a, 무료 Spark 요금제) 구글 로그인을 써요. 설정값(FB_CONFIG)은 공개돼도 되는 값이에요.
 - 데이터는 Firestore `data/users/{uid}/...`에 `{j: JSON 문자열, t}` 형태로 저장되고, 보안 규칙상 본인만 읽고 쓸 수 있어요.
+- 친구 그룹은 `groups/{code}`(name, owner, members)와 `groups/{code}/m/{uid}`(nick, week, min, t)예요. 멤버만 순위를 보고, 각자 자기 칸만 쓰며, 멤버 목록에는 자기 자신만 더하거나 뺄 수 있어요(최대 30명). 별명과 주간 공부 시간 외의 정보는 올리지 않아요.
 - 보안 규칙과 승인된 도메인(sunrocket1518.github.io)은 Firebase 콘솔에서 주인이 관리해요. 에이전트는 바꾸지 않아요.
 - 유료 요금제(Blaze)로 올리지 않아요.
