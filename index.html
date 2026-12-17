@@ -21,10 +21,15 @@
 :root[data-skin=lemon]{--bg:light-dark(#fff6d6,#1c1906);--paper:light-dark(#fffbea,#26220d);--ink:light-dark(#2a2405,#f6f0d0);--mute:light-dark(#645a2a,#c3b98a);--line:light-dark(#eddca0,#474018);--teal:light-dark(#8a5a00,#ffd45c);--claret:light-dark(#b8341f,#ff9a8a);--tealbg:light-dark(#fbefc2,#3a3310);--onteal:light-dark(#ffffff,#231c00)}
 :root[data-skin=mono]{--bg:light-dark(#f2f2f2,#121212);--paper:light-dark(#ffffff,#1c1c1c);--ink:light-dark(#111111,#eeeeee);--mute:light-dark(#555555,#aaaaaa);--line:light-dark(#d6d6d6,#333333);--teal:light-dark(#222222,#e0e0e0);--claret:light-dark(#b00020,#ff6b81);--tealbg:light-dark(#ebebeb,#2a2a2a);--onteal:light-dark(#ffffff,#111111)}
 :root[data-skin=winter] body{background-image:radial-gradient(circle at 20% 0%,color-mix(in srgb,var(--teal) 10%,transparent),transparent 45%)}
-.snow{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
-.snow i{position:absolute;top:-12px;width:6px;height:6px;border-radius:50%;background:light-dark(#9cc3e6,#dbe9f6);opacity:.7;animation:snowfall linear infinite}
-@keyframes snowfall{to{transform:translate3d(var(--dx,20px),110vh,0)}}
-@media (prefers-reduced-motion:reduce){.snow{display:none}}
+:root[data-skin=dawn]{--bg:light-dark(#fbeee9,#1a1220);--paper:light-dark(#fff8f5,#231a2b);--ink:light-dark(#2a1a22,#f5e8f0);--mute:light-dark(#6a5560,#bba8b6);--line:light-dark(#ecd0d6,#3f2f47);--teal:light-dark(#a83e62,#f4a3c0);--claret:light-dark(#5d42a3,#c2b0ff);--tealbg:light-dark(#f8dfe7,#3a2034);--onteal:light-dark(#ffffff,#2a0f1c)}
+:root[data-skin=sakura]{--bg:light-dark(#fdeef2,#1d1216);--paper:light-dark(#fff7f9,#28191f);--ink:light-dark(#2b1820,#f7e6ec);--mute:light-dark(#6b5059,#c2a8b1);--line:light-dark(#f0cdd8,#4a2f39);--teal:light-dark(#a2385b,#ff9ebc);--claret:light-dark(#2f6b3a,#8fd19b);--tealbg:light-dark(#fadbe5,#3b1d29);--onteal:light-dark(#ffffff,#2a0d18)}
+:root[data-skin=ocean]{--bg:light-dark(#e3f3f2,#0b1a1d);--paper:light-dark(#f4fbfb,#122428);--ink:light-dark(#0f2a2e,#e0f2f1);--mute:light-dark(#44615f,#9ec0bd);--line:light-dark(#bfe0dd,#24414a);--teal:light-dark(#00666a,#5fd6d2);--claret:light-dark(#9a3b00,#ffb27a);--tealbg:light-dark(#d3eeec,#123a3d);--onteal:light-dark(#ffffff,#06201f)}
+.snowcv{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none}.snowcv.back{z-index:-1}.snowcv.front{z-index:45}
+@media print{.snowcv{display:none}}
+.skin[disabled]{cursor:default;opacity:.85}.skin .prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.skin .prog i{display:block;height:100%;background:var(--teal)}
+.skin .tag.ach{background:color-mix(in srgb,var(--claret) 15%,transparent);color:var(--claret)}
+.upbar{position:fixed;left:50%;transform:translateX(-50%);top:76px;z-index:70;display:flex;gap:8px;align-items:center;padding:8px 10px 8px 16px;border-radius:999px;background:var(--ink);color:var(--bg);box-shadow:0 6px 20px rgba(0,0,0,.25);font-weight:700;font-size:14px}
+.upbar button{min-height:34px;border:0;border-radius:999px;padding:0 14px;font:inherit;cursor:pointer;background:var(--teal);color:var(--onteal)}.upbar .x{background:transparent;color:var(--bg);opacity:.75}
 .skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:12px}
 .skin{display:grid;gap:8px;text-align:left;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
 .skin[aria-pressed=true]{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 25%,transparent)}
@@ -497,7 +502,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 
 <section class="band panel" id="tab-myinfo"><div class="wrap">
   <h2 id="themes">테마</h2>
-  <p class="lead2">고루의 색을 바꿔요. 지금은 무료 테마 6개가 있고, 출석·공부 목표를 달성하면 받는 테마도 준비하고 있어요.</p>
+  <p class="lead2">고루의 색을 바꿔요. 무료 테마 6개는 바로 쓸 수 있고, 달성 테마 3개는 출석·공부 기록으로 열려요.</p>
   <div class="tbtns" style="margin-top:8px"><span class="note">밝기</span><div class="seg" id="modeseg" role="group" aria-label="화면 밝기"><button type="button" data-m="auto">기기 설정 따라가기</button><button type="button" data-m="light">밝게</button><button type="button" data-m="dark">어둡게</button></div><label class="sw" id="snowsw" style="display:none"><input type="checkbox" id="snowon" checked><span>눈 내리기</span></label></div>
   <div class="skins" id="skins" role="group" aria-label="테마 고르기"></div>
   <hr style="border:0;border-top:1px solid var(--line);margin:28px 0">
@@ -2526,7 +2531,7 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#dday'||location.h
 (()=>{
 const SDKEY='goru-study-v1';let SD={sess:[],mocks:[],mins:[],music:''};try{const v=JSON.parse(localStorage.getItem(SDKEY)||'null');if(v)SD={...SD,...v}}catch(_){}
 function sdSave(){try{localStorage.setItem(SDKEY,JSON.stringify(SD))}catch(_){}if(UDB&&UID)UDB.doc(`data/users/${UID}/lists/study/main`).set(JSON.parse(JSON.stringify(SD))).catch(()=>{})}
-window.GORU_STUDY_LOAD=async(d,id)=>{try{const r=await d.doc(`data/users/${id}/lists/study/main`).get();if(r.exists){const x=r.data(),mg=(a,b)=>[...(a||[]),...(b||[]).filter(y=>!(a||[]).some(z=>z.id===y.id))];SD={sess:mg(x.sess,SD.sess).slice(-400),mocks:mg(x.mocks,SD.mocks),mins:mg(x.mins,SD.mins),music:x.music||SD.music};try{localStorage.setItem(SDKEY,JSON.stringify(SD))}catch(_){}drawStudy()}else if(SD.sess.length||SD.mocks.length)sdSave()}catch(_){}};
+window.GORU_STUDY_LOAD=async(d,id)=>{try{const r=await d.doc(`data/users/${id}/lists/study/main`).get();if(r.exists){const x=r.data(),mg=(a,b)=>[...(a||[]),...(b||[]).filter(y=>!(a||[]).some(z=>z.id===y.id))];const un=(a,b)=>[...new Set([...(a||[]),...(b||[])])].sort();SD={sess:mg(x.sess,SD.sess).slice(-400),mocks:mg(x.mocks,SD.mocks),mins:mg(x.mins,SD.mins),music:x.music||SD.music,visits:un(x.visits,SD.visits).slice(-500),unlocked:un(x.unlocked,SD.unlocked)};window.dispatchEvent(new Event('goru-sd-synced'));try{localStorage.setItem(SDKEY,JSON.stringify(SD))}catch(_){}drawStudy()}else if(SD.sess.length||SD.mocks.length)sdSave()}catch(_){}};
 const fmt=(ms,dec)=>{const t=Math.max(0,ms),h=Math.floor(t/3600000),m=Math.floor(t/60000)%60,s=Math.floor(t/1000)%60,d=Math.floor(t/100)%10;return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(s).padStart(2,'0')+(dec?'.'+d:'')};
 const fmin=m=>m<1?`${Math.round(m*60)}초`:m>=60?`${Math.floor(m/60)}시간${m%60?' '+Math.round(m%60)+'분':''}`:`${Math.round(m)}분`;
 const SWKEY='goru-sw-v1';let SW={run:false,base:0,t0:0,laps:[],sub:'국어',cat:'js',no:1,goal:120};try{const v=JSON.parse(localStorage.getItem(SWKEY)||'null');if(v)SW={...SW,...v}}catch(_){}
@@ -2635,6 +2640,8 @@ $('#tmgo').addEventListener('click',()=>{if(TM.run){TM.left=tmLeft();TM.run=fals
 $('#tmreset').addEventListener('click',()=>tmSet(TM.min));
 tmDraw();
 swDraw();wLoad();if(SD.music&&SW.run)showMusic();
+SD.visits=SD.visits||[];SD.unlocked=SD.unlocked||[];if(!SD.visits.includes(todayS())){SD.visits.push(todayS());SD.visits=SD.visits.slice(-500);sdSave()}
+window.GORU_SD=()=>SD;window.GORU_SDSAVE=sdSave;
 window.drawStudy=drawStudy;})();
 
 
@@ -2660,22 +2667,62 @@ if(!AUTH.can)document.querySelectorAll('.inclaude-only').forEach(e=>e.remove());
 
 
 /* ---------- 테마 ---------- */
-const SKINS=[['base','고루 기본','따뜻한 살구색과 청록',['#ffe3dc','#fff4f0','#0d7680']],['winter','겨울','눈 내리는 하늘색과 남색. 지금 계절 한정 분위기',['#e8f1f8','#f7fbff','#1f5f9e']],['forest','숲','눈이 편한 초록. 오래 공부할 때',['#e7efe6','#f6faf4','#2f6b3a']],['night','밤하늘','보라빛 남색. 밤 공부용으로 어둡게와 잘 어울려요',['#0d0b1e','#17142c','#b6a4ff']],['lemon','레몬','밝은 노랑. 기분 전환이 필요할 때',['#fff6d6','#fffbea','#8a5a00']],['mono','모노','흑백 미니멀. 색이 신경 쓰일 때',['#f2f2f2','#ffffff','#222222']]];
+const SKINS=[['base','고루 기본','따뜻한 살구색과 청록',['#ffe3dc','#fff4f0','#0d7680']],['winter','겨울','눈이 내리고 화면 아래·모서리에 조금씩 쌓여요. 마우스로 밀면 치워져요',['#e8f1f8','#f7fbff','#1f5f9e']],['forest','숲','눈이 편한 초록. 오래 공부할 때',['#e7efe6','#f6faf4','#2f6b3a']],['night','밤하늘','보라빛 남색. 밤 공부용으로 어둡게와 잘 어울려요',['#0d0b1e','#17142c','#b6a4ff']],['lemon','레몬','밝은 노랑. 기분 전환이 필요할 때',['#fff6d6','#fffbea','#8a5a00']],['mono','모노','흑백 미니멀. 색이 신경 쓰일 때',['#f2f2f2','#ffffff','#222222']],
+ ['dawn','새벽','7일 출석하면 열려요. 해 뜨기 전 분홍빛 하늘',['#fbeee9','#fff8f5','#a83e62'],{goal:7,unit:'일',what:'출석',get:d=>(d.visits||[]).length}],
+ ['sakura','벚꽃','공부 시간을 10시간 기록하면 열려요',['#fdeef2','#fff7f9','#a2385b'],{goal:10,unit:'시간',what:'공부 기록',get:d=>Math.floor((d.sess||[]).reduce((a,x)=>a+x.ms,0)/3600000)}],
+ ['ocean','바다','스톱워치 랩으로 100문제를 풀면 열려요',['#e3f3f2','#f4fbfb','#00666a'],{goal:100,unit:'문제',what:'랩',get:d=>(d.sess||[]).reduce((a,x)=>a+((x.laps||[]).length),0)}]];
+const SDget=()=>{try{return window.GORU_SD?GORU_SD():{}}catch(_){return {}}};
+function skinOpen(sk){const n=sk[4];if(!n)return true;const d=SDget();if((d.unlocked||[]).includes(sk[0]))return true;if(n.get(d)>=n.goal){d.unlocked=[...(d.unlocked||[]),sk[0]];try{GORU_SDSAVE()}catch(_){}return true}return false}
+/* 눈: 뒤쪽 캔버스엔 내리는 눈, 앞쪽 캔버스엔 아래·모서리에 조금 쌓인 눈. 기기 온도는 웹에서 읽을 수 없어서, 오래 켜 두거나 무거운 작업을 하면 '따뜻해진' 것으로 쳐서 녹여요 */
+const SN={spawn:false,flakes:[],spray:[],pile:null,heat:0,raf:0,W:0,H:0,dpr:1,back:null,front:null,dirty:true,last:0};
+const RM=matchMedia('(prefers-reduced-motion: reduce)'),snDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+function snSize(){const W=innerWidth,H=innerHeight,dpr=Math.min(2,devicePixelRatio||1);const old=SN.pile;SN.W=W;SN.H=H;SN.dpr=dpr;
+  for(const c of [SN.back,SN.front])if(c){c.width=W*dpr;c.height=H*dpr;c.getContext('2d').setTransform(dpr,0,0,dpr,0,0)}
+  const n=Math.ceil(W/4)+1;SN.pile=new Float32Array(n);if(old)for(let i=0;i<n;i++)SN.pile[i]=old[Math.min(old.length-1,Math.round(i*old.length/n))]||0;SN.dirty=true}
+const snCap=x=>6+34*Math.max(Math.exp(-x/90),Math.exp(-(SN.W-x)/90));
+function snAdd(x,amt){const c=Math.round(x/4);for(let d=-3;d<=3;d++){const k=c+d;if(k<0||k>=SN.pile.length)continue;const cap=snCap(k*4);SN.pile[k]=Math.min(cap,SN.pile[k]+amt*(1-Math.abs(d)/4))}SN.dirty=true}
+function snFlake(top){const r=1.4+Math.random()*2.2;return {x:Math.random()*SN.W,y:top?-10-Math.random()*SN.H*0.2:Math.random()*SN.H*0.9,r,vy:.35+r*.22+Math.random()*.3,ph:Math.random()*6.28,dr:.3+Math.random()*.5}}
+function snEnsure(){if(SN.back)return;for(const k of ['back','front']){const c=document.createElement('canvas');c.className='snowcv '+k;c.setAttribute('aria-hidden','true');document.body.appendChild(c);SN[k]=c}snSize();addEventListener('resize',snSize);SN.last=performance.now();SN.raf=requestAnimationFrame(snLoop)}
+function snStop(){cancelAnimationFrame(SN.raf);SN.raf=0;for(const k of ['back','front'])if(SN[k]){SN[k].remove();SN[k]=null}removeEventListener('resize',snSize);SN.flakes=[];SN.spray=[];SN.pile=null}
+function snLoop(t){const dt=Math.min(50,t-SN.last)/16.67;SN.last=t;const {W,H}=SN;
+  const want=SN.spawn?Math.min(48,Math.round(W/28)):0;while(SN.flakes.length<want)SN.flakes.push(snFlake(SN.flakes.length>4));
+  const bx=SN.back.getContext('2d');bx.clearRect(0,0,W,H);const dark=snDark();bx.fillStyle=dark?'rgba(219,233,246,.75)':'rgba(140,182,222,.7)';
+  for(let i=SN.flakes.length-1;i>=0;i--){const f=SN.flakes[i];f.ph+=.02*dt;f.y+=f.vy*dt;f.x+=Math.sin(f.ph)*f.dr*dt;
+    const k=Math.max(0,Math.min(SN.pile.length-1,Math.round(f.x/4)));
+    if(f.y>=H-SN.pile[k]-f.r){snAdd(f.x,f.r*.9);SN.flakes.splice(i,1);if(SN.flakes.length<want)SN.flakes.push(snFlake(true));continue}
+    bx.beginPath();bx.arc(f.x,f.y,f.r,0,6.283);bx.fill()}
+  const melt=(Math.max(0,SN.heat-.3)*.15+(SN.spawn?0:.05))*dt/60;if(melt>0){let any=false;for(let k=0;k<SN.pile.length;k++){if(SN.pile[k]>0){SN.pile[k]=Math.max(0,SN.pile[k]-melt);any=true}}if(any)SN.dirty=true}
+  const fx=SN.front.getContext('2d');
+  if(SN.dirty||SN.spray.length){fx.clearRect(0,0,W,H);
+    fx.fillStyle=dark?'rgba(226,236,248,.92)':'rgba(255,255,255,.95)';fx.shadowColor=dark?'rgba(0,0,0,.35)':'rgba(70,110,160,.35)';fx.shadowBlur=6;
+    fx.beginPath();fx.moveTo(0,H);for(let k=0;k<SN.pile.length;k++)fx.lineTo(k*4,H-SN.pile[k]);fx.lineTo(W,H);fx.closePath();fx.fill();fx.shadowBlur=0;
+    for(let i=SN.spray.length-1;i>=0;i--){const p=SN.spray[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.25*dt;p.a-=.03*dt;if(p.a<=0||p.y>H){SN.spray.splice(i,1);continue}fx.globalAlpha=p.a;fx.beginPath();fx.arc(p.x,p.y,p.r,0,6.283);fx.fill()}fx.globalAlpha=1;SN.dirty=false}
+  if(!SN.spawn&&!SN.flakes.length&&!SN.spray.length&&!SN.pile.some(v=>v>.05)){snStop();return}
+  SN.raf=requestAnimationFrame(snLoop)}
+addEventListener('pointermove',e=>{if(!SN.pile)return;const H=SN.H;if(e.clientY<H-48)return;const c=Math.round(e.clientX/4),dir=Math.sign(e.movementX||1);let moved=0;
+  for(let d=-7;d<=7;d++){const k=c+d;if(k<0||k>=SN.pile.length)continue;const top=H-SN.pile[k];if(e.clientY<top-14)continue;const take=SN.pile[k]*.45;SN.pile[k]-=take;moved+=take}
+  if(moved>.5){SN.dirty=true;for(let i=0;i<Math.min(8,moved/2);i++)SN.spray.push({x:e.clientX+(Math.random()-.5)*20,y:e.clientY-Math.random()*8,vx:dir*(1+Math.random()*3),vy:-1-Math.random()*2.5,r:1+Math.random()*1.8,a:.9})}},{passive:true});
+/* '열' 흉내: 켜 둔 시간과 무거운 작업(긴 작업)이 쌓이면 따뜻해지고, 쉬면 식어요 */
+setInterval(()=>{if(document.visibilityState==='visible')SN.heat=Math.min(1,SN.heat+1/(30*60));else SN.heat=Math.max(0,SN.heat-1/(10*60))},1000);
+try{new PerformanceObserver(l=>{for(const e of l.getEntries())SN.heat=Math.min(1,SN.heat+Math.min(.05,e.duration/8000))}).observe({type:'longtask',buffered:false})}catch(_){}
+function snow(on){if(on&&!RM.matches){SN.spawn=true;snEnsure()}else SN.spawn=false}
 const SKKEY='goru-skin-v1',MDKEY='goru-mode-v1';
-function snow(on){let el=document.querySelector('.snow');if(!on){if(el)el.remove();return}if(el)return;el=document.createElement('div');el.className='snow';el.setAttribute('aria-hidden','true');
-  for(let i=0;i<36;i++){const f=document.createElement('i');const sz=3+Math.random()*5;f.style.cssText=`left:${Math.random()*100}%;width:${sz}px;height:${sz}px;animation-duration:${8+Math.random()*10}s;animation-delay:${-Math.random()*18}s;--dx:${(Math.random()*80-40)|0}px;opacity:${.35+Math.random()*.45}`;el.appendChild(f)}document.body.appendChild(el)}
-function applySkin(k,fromSync){if(!SKINS.some(x=>x[0]===k))k='base';const r=document.documentElement;if(k==='base')delete r.dataset.skin;else r.dataset.skin=k;
+function applySkin(k,fromSync){const sk=SKINS.find(x=>x[0]===k);if(!sk||!skinOpen(sk))k='base';const r=document.documentElement;if(k==='base')delete r.dataset.skin;else r.dataset.skin=k;
   try{localStorage.setItem(SKKEY,k)}catch(_){}let sn=true;try{sn=localStorage.getItem('goru-snow-v1')!=='0'}catch(_){}snow(k==='winter'&&sn);
   if(!fromSync&&PROFILE.skin!==k){PROFILE.skin=k;try{saveProfile()}catch(_){}}drawSkins()}
 function applyMode(m){const r=document.documentElement;if(m==='light'||m==='dark')r.dataset.theme=m;else delete r.dataset.theme;try{localStorage.setItem(MDKEY,m)}catch(_){}drawSkins()}
 function drawSkins(){const cur=document.documentElement.dataset.skin||'base';let md='auto';try{md=localStorage.getItem(MDKEY)||'auto'}catch(_){}
-  $('#skins').innerHTML=SKINS.map(([k,n,d,c])=>`<button type="button" class="skin" data-skin="${k}" aria-pressed="${k===cur}"><span class="sw3">${c.map(x=>`<span style="background:${x}"></span>`).join('')}</span><b>${n}</b><small>${d}</small><span class="tag">무료</span></button>`).join('');
+  const D=SDget();$('#skins').innerHTML=SKINS.map(sk=>{const [k,n,d,c,need]=sk,open=skinOpen(sk);const sw=`<span class="sw3">${c.map(x=>`<span style="background:${x}"></span>`).join('')}</span>`;
+    if(!need)return `<button type="button" class="skin" data-skin="${k}" aria-pressed="${k===cur}">${sw}<b>${n}</b><small>${d}</small><span class="tag">무료</span></button>`;
+    if(open)return `<button type="button" class="skin" data-skin="${k}" aria-pressed="${k===cur}">${sw}<b>${n}</b><small>${need.what} ${need.goal}${need.unit} 달성으로 열었어요</small><span class="tag ach">달성</span></button>`;
+    const v=Math.min(need.goal,need.get(D));return `<button type="button" class="skin" disabled aria-label="${n} 테마 잠김, ${need.what} ${v}/${need.goal}${need.unit}">${sw}<b>🔒 ${n}</b><small>${d}</small><span class="prog"><i style="width:${Math.round(v/need.goal*100)}%"></i></span><small>${need.what} ${v} / ${need.goal}${need.unit}</small></button>`}).join('');
   document.querySelectorAll('#modeseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===md));$('#snowsw').style.display=cur==='winter'?'':'none'}
 $('#skins').addEventListener('click',e=>{const b=e.target.closest('[data-skin]');if(b)applySkin(b.dataset.skin)});
 $('#modeseg').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)applyMode(b.dataset.m)});
 $('#snowon').addEventListener('change',e=>{try{localStorage.setItem('goru-snow-v1',e.target.checked?'1':'0')}catch(_){}snow(e.target.checked&&(document.documentElement.dataset.skin==='winter'))});
 (()=>{let k='base';try{k=localStorage.getItem(SKKEY)||PROFILE.skin||'base'}catch(_){}applySkin(k,true)})();
-window.addEventListener('goru-profile-synced',()=>{if(PROFILE.skin)applySkin(PROFILE.skin,true)});
+window.addEventListener('hashchange',()=>{if(location.hash==='#myinfo')drawSkins()});
+window.addEventListener('goru-profile-synced',()=>{if(PROFILE.skin)applySkin(PROFILE.skin,true)});window.addEventListener('goru-sd-synced',()=>{drawSkins();if(PROFILE.skin&&PROFILE.skin!==(document.documentElement.dataset.skin||'base'))applySkin(PROFILE.skin,true)});
 
 const openChat=()=>{const b=document.querySelector('.mode[data-m="chat"]');if(b)b.click()};
 $('#bxfin').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;$('#bxfmsg').textContent='올리는 중… (PDF는 글자를 뽑느라 조금 걸려요)';const r=await addFiles(fs);const bad=r.filter(x=>x.err);$('#bxfmsg').textContent=`${r.length-bad.length}개를 올렸어요.`+(bad.length?' '+bad.map(x=>x.err).join(', '):'')});
@@ -3202,7 +3249,16 @@ JSON만 출력: {"items":[{"no":번호,"from":"원본 몇 번을 변형했는지
 }
 </script>
 <script>
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator)addEventListener('load',async()=>{try{
+  const reg=await navigator.serviceWorker.register('sw.js');let shown=false;
+  const show=w=>{if(shown||!w||!navigator.serviceWorker.controller)return;shown=true;const bar=document.createElement('div');bar.className='upbar';bar.setAttribute('role','status');
+    bar.innerHTML='새 버전이 있어요. <button type="button">바로 적용</button> <button type="button" class="x" aria-label="나중에">나중에</button>';document.body.appendChild(bar);
+    bar.querySelector('button').onclick=()=>{bar.querySelector('button').disabled=true;w.postMessage('skip')};bar.querySelector('.x').onclick=()=>bar.remove()};
+  if(reg.waiting)show(reg.waiting);
+  reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed')show(w)})});
+  let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})});
+}catch(_){}});
 (()=>{let ev=null;const a=document.getElementById('installApp');if(!a)return;
   if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){a.previousElementSibling&&a.previousElementSibling.remove();a.remove();return}
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});
