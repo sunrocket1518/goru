@@ -60,7 +60,7 @@ details.more summary::-webkit-details-marker{display:none}details.more[open] sum
 
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
-.top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:nowrap}
 .logo{color:inherit;text-decoration:none;flex:none;font-weight:800;font-size:22px;letter-spacing:-.5px}.logo span{color:var(--bg);opacity:.6;font-weight:400;font-size:14px;margin-left:8px}
 .burger{flex:none;width:44px;height:44px;border:0;background:transparent;border-radius:8px;cursor:pointer;display:grid;place-content:center;gap:5px;margin-left:4px}
 .burger span{display:block;width:22px;height:2px;background:var(--bg);border-radius:2px}
@@ -751,6 +751,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 .bxh{margin:30px 0 4px;font-size:20px;scroll-margin-top:80px}
 .star{min-height:36px;padding:4px 12px;font-size:13px;border:1px solid var(--line);border-radius:6px;background:transparent;cursor:pointer;color:var(--ink);align-self:flex-start}.star[aria-pressed=true]{border-color:var(--teal);color:var(--teal);font-weight:700}
 .stool{font-size:12px;color:var(--teal);background:none;border:0;padding:0;cursor:pointer;font-weight:700}.stool[aria-pressed=false]{color:var(--mute);font-weight:400;text-decoration:underline}
+@media(max-width:1180px){.top nav.tabs{display:none!important}.curtab{display:block!important}}
 </style>
 <section class="band panel" id="tab-roadmap"><div class="wrap">
   <h2>진로별 시작 가이드</h2>
