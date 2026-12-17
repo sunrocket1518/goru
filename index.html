@@ -794,7 +794,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 <section class="band panel" id="tab-study"><div class="wrap">
   <h2>공부 기록</h2>
   <p class="lead2">문제별 스톱워치, 공부 시간 통계, 음악, 모의고사 성적, 수능 최저 계산기, 오답 노트를 한곳에 모았어요. 모두 이 기기에 저장돼요<span class="inclaude-only">. 로그인하면 계정에도 저장되고, 오답 노트는 사진이 커서 이 기기에만 남아요</span>. 다른 기기로 옮기려면 '요금제·내 데이터'의 백업을 쓰세요.</p>
-  <div class="subtabs" role="tablist" aria-label="공부 기록 메뉴"><button type="button" data-st="sw" aria-selected="true">스톱워치</button><button type="button" data-st="stat">공부 시간</button><button type="button" data-st="mock">모의고사 성적</button><button type="button" data-st="min">수능 최저</button><button type="button" data-st="wrong">오답 노트 <span class="cnt" id="wdue"></span></button><button type="button" data-st="deck">암기 카드 <span class="cnt" id="kdue"></span></button><button type="button" data-st="plan">시험 계획</button></div>
+  <div class="subtabs" role="tablist" aria-label="공부 기록 메뉴"><button type="button" data-st="sw" aria-selected="true">스톱워치</button><button type="button" data-st="stat">공부 시간</button><button type="button" data-st="mock">모의고사 성적</button><button type="button" data-st="min">수능 최저</button><button type="button" data-st="wrong">오답 노트 <span class="cnt" id="wdue"></span></button><button type="button" data-st="deck">암기 카드 <span class="cnt" id="kdue"></span></button><button type="button" data-st="plan">시험 계획</button><button type="button" data-st="friend">친구</button></div>
 
   <div class="stpane" id="st-sw">
     <div class="swbox">
@@ -852,12 +852,14 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
       <p class="note">'|' 대신 탭이나 ' - '로 나눠도 돼요. 엑셀·구글 시트에서 두 칸을 복사해 붙여 넣어도 돼요.</p>
     </details>
   </div>
+  <div class="stpane" id="st-friend" hidden>
+    <h3 style="margin-top:0">친구와 이번 주 공부 시간</h3><div id="frout"></div>
+  </div>
   <div class="stpane" id="st-stat" hidden>
     <div class="tbtns"><button type="button" class="sbtn" data-wk="-1">◀ 이전 주</button><b id="wklabel"></b><button type="button" class="sbtn" data-wk="1">다음 주 ▶</button></div>
     <div id="statout"></div>
     <details style="margin-top:14px"><summary><b>스톱워치 없이 공부한 시간 직접 넣기</b></summary>
       <form class="form" id="manf" style="margin-top:10px"><label>날짜<input type="date" id="mand" required></label><label>과목<select id="mans"><option>국어</option><option>수학</option><option>영어</option><option>통합사회</option><option>통합과학</option><option>한국사</option><option>기타</option></select></label><label>구분<select id="manc"><option value="js">수능</option><option value="gg">내신</option><option value="jh">생기부·탐구</option></select></label><label>시간(분)<input type="number" id="manm" min="1" max="900" required></label><button class="go" style="padding:0 18px">넣기</button></form></details>
-    <h3 style="margin-top:26px">친구와 이번 주 공부 시간</h3><div id="frout"></div>
   </div>
 
   <div class="stpane" id="st-mock" hidden>
@@ -2734,7 +2736,7 @@ $('#wf').addEventListener('submit',async e=>{e.preventDefault();const f=$('#wimg
   await GORU_WADD([{sub:$('#wsub').value,src:$('#wsrc').value.trim(),no:$('#wno').value.trim(),answer:$('#wans').value.trim(),why:$('#wwhy').value,memo:$('#wmemo').value.trim(),img}]);e.target.reset();WF='all';drawWrong()});
 /* 탭 안 메뉴 */
 function stShow(k){document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-selected',b.dataset.st===k));document.querySelectorAll('.stpane').forEach(p=>p.hidden=p.id!=='st-'+k);
-  if(k==='stat')drawStat();if(k==='mock')drawMock();if(k==='min'){drawMock();drawMin()}if(k==='wrong'){wLoad();try{drawWeak()}catch(_){}}if(k==='sw')swDraw();if(k==='plan')drawPlans();if(k==='deck'){drawDeckModes();drawDecks()}if(k==='stat')try{drawFriends()}catch(_){}}
+  if(k==='stat')drawStat();if(k==='mock')drawMock();if(k==='min'){drawMock();drawMin()}if(k==='wrong'){wLoad();try{drawWeak()}catch(_){}}if(k==='sw')swDraw();if(k==='plan')drawPlans();if(k==='deck'){drawDeckModes();drawDecks()}if(k==='friend')try{drawFriends()}catch(_){}}
 document.querySelector('.subtabs').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)stShow(b.dataset.st)});
 function drawStudy(){const k=(document.querySelector('[data-st][aria-selected=true]')||{}).dataset;stShow(k&&k.st||'sw')}
 
@@ -2866,7 +2868,7 @@ function drawToday(){const T=todayS(),d=new Date();$('#tdh').textContent=`오늘
   const wd=WR.filter(w=>w.due<=T).length,kd=window.GORU_DECKDUE?GORU_DECKDUE():0;
   $('#td-review').innerHTML=`<h3>오늘 다시 볼 것</h3><div class="tdrow"><span class="dd">${wd}</span>오답 노트 문제 <a href="#study" data-gost="wrong">풀기</a></div><div class="tdrow"><span class="dd">${kd}</span>암기 카드 <a href="#study" data-gost="deck">외우기</a></div>`;
   const mon=new Date(d);mon.setDate(d.getDate()-((d.getDay()+6)%7));const days=[...Array(7)].map((_,i)=>{const x=new Date(mon);x.setDate(mon.getDate()+i);return ymd(x)});const per=days.map(x=>SD.sess.filter(s=>s.d===x).reduce((a,s)=>a+s.ms,0)/60000),tot=per.reduce((a,b)=>a+b,0),mx=Math.max(30,...per);
-  $('#td-week').innerHTML=`<h3>이번 주 공부</h3><p class="tdbig">${tot<1?'0분':fmin(tot)}</p><div class="tdbars">${per.map((m,i)=>`<span title="${'월화수목금토일'[i]} ${fmin(m)}"><i style="height:${Math.round(m/mx*48)+2}px${days[i]===T?';background:var(--claret)':''}"></i><small>${'월화수목금토일'[i]}</small></span>`).join('')}</div><div class="tbtns"><button type="button" class="go" data-tdsw style="padding:0 16px">${SW.run?'스톱워치 보기':'스톱워치 시작'}</button><a href="#study" data-gost="sw" class="sbtn">타이머</a></div>`;
+  $('#td-week').innerHTML=`<h3>이번 주 공부 <a href="#study" data-gost="friend" style="font-size:13px;font-weight:600">친구와 비교</a></h3><p class="tdbig">${tot<1?'0분':fmin(tot)}</p><div class="tdbars">${per.map((m,i)=>`<span title="${'월화수목금토일'[i]} ${fmin(m)}"><i style="height:${Math.round(m/mx*48)+2}px${days[i]===T?';background:var(--claret)':''}"></i><small>${'월화수목금토일'[i]}</small></span>`).join('')}</div><div class="tbtns"><button type="button" class="go" data-tdsw style="padding:0 16px">${SW.run?'스톱워치 보기':'스톱워치 시작'}</button><a href="#study" data-gost="sw" class="sbtn">타이머</a></div>`;
   const wk=weakList().slice(0,3);$('#td-weak').innerHTML=`<h3>약점 단원</h3>${wk.length?wk.map(g=>`<div class="tdrow"><span class="dd">${g.n?Math.round(g.rate*100)+'%':g.w+'개'}</span>${esc(g.sub)} ${esc(g.u)}${g.sub==='수학'?` <button type="button" class="sbtn" data-wpr="${esc(g.u)}">풀기</button>`:''}</div>`).join(''):'<p class="note">문제지를 채점하면 많이 틀린 단원이 여기 나와요.</p>'}`}
 window.drawToday=drawToday;
 $('#tab-today').addEventListener('change',e=>{const c=e.target.closest('[data-tdt]');if(!c)return;for(const p of SD.plans){const t=p.tasks.find(x=>x.id===c.dataset.tdt);if(t){t.done=c.checked;sdSave();break}}drawToday()});
