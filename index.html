@@ -91,7 +91,7 @@ details.more summary::-webkit-details-marker{display:none}details.more[open] sum
 </div>
 <nav class="drawer" id="drawer" aria-label="전체 메뉴" hidden>
   <p class="dh">메뉴</p>
-  <div class="dlist" id="dlist"><a href="#today">오늘</a><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로별 시작 가이드</a><a href="#strategy">정시·수시 전략</a><a href="#study">스톱워치·타이머·음악</a><a href="#interview">면접 준비</a><a href="#record">세특 초안 도우미</a><a href="#csat">수능 대비</a><a href="#naesin">내신 대비</a>
+  <div class="dlist" id="dlist"><a href="#today">오늘</a><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로별 시작 가이드</a><a href="#strategy">정시·수시 전략</a><a href="#study">스톱워치·타이머·음악</a><a href="#interview">면접 준비</a><a href="#record">세특 초안 도우미</a><a href="#csat">수능 대비</a><a href="#naesin">내신 대비</a><a href="#grades">내신 성적·수시 추천</a><a href="#perfect">수능 만점자 공부법</a><a href="#memo">메모장</a>
   <hr><a href="#box">내 보관함</a><a href="#timeline">내 활동 기록</a><a href="#dday">D-day·마감 알림</a><a href="#browse">정보 목록</a><a href="#myinfo">내 학년·과목 설정·테마</a><a href="#" class="fbopen">의견 보내기 (베타)</a><a href="#how">업데이트 구조·신고</a><a href="#pricing">요금제·내 데이터</a><a href="#submit">정보 등록</a><hr><a href="#" id="installApp">홈 화면에 추가 (앱처럼 쓰기)</a></div>
   <div class="dacct" id="dacct"></div>
 </nav></header>
@@ -900,6 +900,108 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 
 <div id="music" class="music" hidden><div class="mhead"><b>음악</b><span class="mbtns"><button type="button" id="mmin" aria-label="플레이어 접기">－</button><button type="button" id="mclose" aria-label="플레이어 닫기">✕</button></span></div><div id="mbody"></div></div>
 
+<style>
+.gtpane{margin-top:6px}
+#tab-grades .tbtns label,#tab-memo .tbtns label{display:inline-flex;gap:6px;align-items:center}
+.grows{display:flex;flex-direction:column;gap:6px}
+.grow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.grow .gn{flex:1 1 140px;min-width:0}
+.grow label{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--mute)}
+.grow input[type=number]{width:72px}
+.grow .rm{margin-left:auto}
+.gsvg{width:100%;max-width:720px;margin-top:6px}
+.gpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.gpr{display:flex;flex-direction:column;gap:2px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.gpr small{color:var(--mute)}.gbig{font-size:22px;font-weight:800}
+.gexp{font-size:15px;line-height:1.7}.gexp ol{padding-left:20px}
+.gsum{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent,#0d7680);border-radius:10px;padding:12px 14px;margin-top:12px}
+.gcol{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.gbox{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.gbox h4{margin:0 0 4px}.gbox ul,#gplanout ul,#gsusiout ul{padding-left:20px;line-height:1.7;margin:6px 0}
+.susicards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.susi{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.susi .sh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.susi .sstar{color:#c98a10;letter-spacing:2px;white-space:nowrap}
+.susi .swhy{margin:6px 0;font-size:15px}.susi details p{font-size:14px;line-height:1.65;color:var(--mute)}
+.mppl{display:flex;flex-wrap:wrap;gap:8px}.mpp{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}.mpp small{color:var(--mute)}
+.memoboard{position:relative;margin-top:12px;min-height:65vh;border:1px solid var(--line);border-radius:12px;background-color:var(--paper);background-image:radial-gradient(currentColor .8px,transparent .9px);background-size:22px 22px;background-position:11px 11px;cursor:text;overflow:hidden;touch-action:manipulation;color:inherit}
+.memoboard::before{content:"";position:absolute;inset:0;background:var(--paper);opacity:.9;pointer-events:none}
+.mnote{position:absolute;max-width:min(360px,80%);min-width:80px;transform-origin:center center;z-index:1}
+.mnote .mtext{min-height:1.5em;padding:6px 8px;border:1.5px dashed transparent;border-radius:6px;outline:none;white-space:pre-wrap;word-break:break-word;font-size:16px;line-height:1.55;cursor:text;color:var(--ink)}
+.mnote.act{z-index:3}.mnote.act .mtext{border-color:var(--mute)}
+.mtools{position:absolute;top:-30px;left:0;display:none;gap:4px}
+.mnote.act .mtools{display:flex}
+.mh{width:28px;height:26px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:14px;line-height:1;cursor:grab;touch-action:none;padding:0}
+.mh.mdel{cursor:pointer}
+@media (hover:hover){.mnote:hover .mtools{display:flex}.mnote:hover .mtext{border-color:color-mix(in srgb,var(--mute) 40%,transparent)}}
+.pfcommon{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:12px}.pfcommon ol{padding-left:20px;line-height:1.8;margin:6px 0}
+.pfyear h3 small{font-weight:400}
+.pfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.pfcard{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.pfcard ul{padding-left:18px;line-height:1.7;margin:6px 0}
+</style>
+<section class="band panel" id="tab-grades"><div class="wrap">
+  <h2>내신 성적·수시 추천</h2>
+  <p class="lead2">시험이 끝날 때마다 성적을 넣으면 변화 추이와 다음 시험 예상 점수를 보여 줘요. 내 성적대에 맞는 공부 계획과 수시 전형·학과도 추천해요. 성적은 이 기기<span class="inclaude-only">와 로그인한 내 계정</span>에만 저장되고 다른 사람은 볼 수 없어요.</p>
+  <div class="subtabs" role="tablist" aria-label="내신 성적 메뉴"><button type="button" data-gt="in" aria-selected="true">성적 넣기·추이</button><button type="button" data-gt="plan">성적 올리기·유지 계획</button><button type="button" data-gt="susi">수시 전형·학과 추천</button></div>
+
+  <div class="gtpane" id="gt-in">
+    <div class="tbtns"><label>등급 체계 <select id="gscale"><option value="5">5등급제 (2025년 고1부터)</option><option value="9">9등급제 (2024년 이전 입학)</option></select></label></div>
+    <form class="form" id="gf" style="margin-top:12px">
+      <label>학기<select id="gterm"><option value="1-1">1학년 1학기</option><option value="1-2">1학년 2학기</option><option value="2-1">2학년 1학기</option><option value="2-2" selected>2학년 2학기</option><option value="3-1">3학년 1학기</option><option value="3-2">3학년 2학기</option></select></label>
+      <label>시험<select id="gkind"><option value="0">1차 지필 (중간)</option><option value="1">2차 지필 (기말)</option><option value="2">학기 최종 성적 (등급)</option></select></label>
+      <div class="grows" id="grows" style="grid-column:1/-1"></div>
+      <div class="tbtns" style="grid-column:1/-1"><button type="button" class="sbtn" id="gaddrow">＋ 과목 추가</button><button class="go" style="padding:0 18px">성적 저장</button></div>
+    </form>
+    <p class="note" id="gmsg" aria-live="polite">중간·기말은 원점수만, 학기 최종은 등급만 넣어도 돼요. 학점은 과목의 주당 시간이에요(보통 4).</p>
+    <div id="gchart"></div>
+    <div id="gpred"></div>
+    <details style="margin-top:12px"><summary><b>예상 점수는 어떻게 계산하나요?</b></summary><div class="gexp">
+      <p>고루가 만든 계산식이에요. 세 가지를 합쳐요.</p>
+      <ol><li><b>최근 흐름</b>: 지난 성적들로 추세선을 그려요. 최근 시험일수록 더 크게 반영해요(한 번 전 시험은 60%, 두 번 전은 36%…).</li>
+      <li><b>믿을 만한 정도</b>: 성적이 적게 쌓였을수록 추세를 덜 믿어요. 점이 2개면 추세의 40%만, 7개면 70%를 반영해요. 한 번에 바뀌는 폭도 제한해요(5등급제는 최대 0.32등급, 원점수는 최대 7점).</li>
+      <li><b>지금처럼 공부하면</b>: 스톱워치·직접 넣은 공부 시간에서 최근 4주 주당 공부 시간을 그 이전 평균과 비교해요. 공부 시간이 2배가 되면 원점수 약 +5점(5등급제는 약 0.2등급)을 더하고, 절반이 되면 그만큼 빼요. 2주 넘게 기록이 쌓여야 반영돼요.</li></ol>
+      <p>예상 범위(±)는 지난 성적이 추세선에서 얼마나 흔들렸는지로 정해요. 시험 난이도나 범위는 알 수 없어서 넣지 않았어요. 참고용으로만 보세요.</p></div></details>
+    <div id="glist"></div>
+  </div>
+
+  <div class="gtpane" id="gt-plan" hidden>
+    <div class="tbtns"><label>지역<select id="gprov"></select></label><label>사는 곳<select id="gtown"><option value="city">시·동 지역</option><option value="rural">읍·면 지역</option></select></label><label>학교 유형<select id="gsch"><option value="gen">일반고</option><option value="pub">자율형 공립고</option><option value="priv">자사고</option><option value="spec">외고·국제고</option><option value="sci">과학고·영재고</option><option value="voc">특성화고·마이스터고</option></select></label></div>
+    <div id="gplanout" aria-live="polite"></div>
+  </div>
+
+  <div class="gtpane" id="gt-susi" hidden>
+    <div class="tbtns"><label>관심 계열<select id="gfld"></select></label><label>생기부 활동<select id="gact"><option value="3">탐구·활동 많이 했어요</option><option value="2" selected>보통이에요</option><option value="1">거의 없어요</option></select></label><label>논술<select id="gnon"><option value="0">준비할 생각 없어요</option><option value="1">준비해 볼래요</option></select></label></div>
+    <p class="note">지역·학교 유형은 '성적 올리기·유지 계획'에서 고른 것을 같이 써요. 모의고사 성적은 공부 기록의 '모의고사 성적'에서 가져와요.</p>
+    <div id="gsusiout" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band panel" id="tab-memo"><div class="wrap">
+  <h2>메모장</h2>
+  <p class="lead2">빈 곳을 누르면 그 자리에 바로 글을 쓸 수 있어요. 쓰는 동안만 점선 테두리가 보여요. <b>✥</b>를 끌면 옮겨지고 <b>↻</b>를 끌면 기울어져요. 아무것도 안 쓰고 다른 곳을 누르면 사라져요.</p>
+  <div class="tbtns"><button type="button" class="sbtn" id="memonew">＋ 새 메모 (가운데)</button><button type="button" class="sbtn" id="memoclear">전부 지우기</button><span class="note" id="memomsg" aria-live="polite"></span></div>
+  <div id="memoboard" class="memoboard" aria-label="메모장. 빈 곳을 누르면 메모를 쓸 수 있어요"></div>
+</div></section>
+
+<section class="band panel" id="tab-perfect"><div class="wrap">
+  <h2>역대 수능 만점자 공부법</h2>
+  <p class="lead2">언론 인터뷰에서 만점자들이 직접 말한 공부법을 고루가 짧게 정리했어요. 이름은 빼고 연도와 학교 유형만 적었어요. 원문은 아래 출처에서 볼 수 있어요.</p>
+  <div class="pfcommon">
+    <h3 style="margin-top:0">여러 명이 공통으로 말한 것</h3>
+    <ol>
+      <li><b>정해진 시간보다 매일 꾸준히</b> — 하루 공부 시간을 못 박기보다 매일 이어 가는 루틴을 꼽았어요. <a href="#study">스톱워치로 기록하기</a></li>
+      <li><b>잠을 줄이지 않기</b> — '4당5락'은 근거 없다고 했고, 수능 두 달 전부터 8시간 수면을 지킨 사람도 있어요.</li>
+      <li><b>기출 분석과 실전 연습</b> — 기출을 최대한 많이 보고, 실제 시험처럼 시간을 재고 풀었어요. <a href="#csat">수능 대비에서 실모 만들기</a></li>
+      <li><b>계획 세우고 점검하기</b> — 플래너로 계획을 세우고, 지켰는지 매번 돌아봤어요. <a href="#study">시험 계획 짜기</a></li>
+      <li><b>자주 하는 실수를 따로 정리</b> — 틀리는 유형을 모아 같은 실수를 반복하지 않게 했어요. <a href="#study">오답 노트</a></li>
+      <li><b>독서와 국어</b> — 어릴 때부터 읽은 책이 지문을 빨리 이해하는 데 도움이 됐다는 말이 많았어요.</li>
+      <li><b>학교 수업 활용</b> — 지방·일반고 만점자들은 학교 수업과 EBS·인강으로 충분했다고 했어요.</li>
+    </ol>
+  </div>
+  <div id="pflist"></div>
+  <p class="note" style="margin-top:16px">같은 방법이 모두에게 맞지는 않아요. 마음에 드는 것 하나만 골라 2주 동안 해 보고, 공부 기록으로 효과를 확인해 보세요.</p>
+</div></section>
+
 <section class="band panel" id="tab-today"><div class="wrap">
   <h2 id="tdh">오늘</h2>
   <p class="lead2" id="tdlead">오늘 할 일, 다시 볼 문제와 카드, 이번 주 공부 시간을 한 화면에 모았어요.</p>
@@ -1144,8 +1246,8 @@ footer{padding:24px max(5vw,16px);font-size:13px;color:var(--mute)}
 <script>
 {
 /* ---------- 탭 ---------- */
-const TABS=['today','pricing','recommend','topics','roadmap','strategy','study','interview','record','timeline','csat','naesin','box','dday','browse','myinfo','how','submit'];
-const TABNAME={today:'오늘',pricing:'요금제',fun:'시험 끝나고',record:'세특 도우미',timeline:'내 활동 기록',roadmap:'진로 가이드',strategy:'입시 전략',study:'공부 기록',box:'내 보관함',dday:'D-day·마감',stats:'이용 통계',recommend:'도구 추천',topics:'주제 추천',interview:'면접 준비',csat:'수능 대비',browse:'정보 목록',myinfo:'내 학년·과목',how:'업데이트 구조',submit:'정보 등록'};
+const TABS=['grades','memo','perfect','today','pricing','recommend','topics','roadmap','strategy','study','interview','record','timeline','csat','naesin','box','dday','browse','myinfo','how','submit'];
+const TABNAME={grades:'내신 성적·수시',memo:'메모장',perfect:'만점자 공부법',today:'오늘',pricing:'요금제',fun:'시험 끝나고',record:'세특 도우미',timeline:'내 활동 기록',roadmap:'진로 가이드',strategy:'입시 전략',study:'공부 기록',box:'내 보관함',dday:'D-day·마감',stats:'이용 통계',recommend:'도구 추천',topics:'주제 추천',interview:'면접 준비',csat:'수능 대비',browse:'정보 목록',myinfo:'내 학년·과목',how:'업데이트 구조',submit:'정보 등록'};
 function showTab(){const h=(location.hash||'').slice(1).split('?')[0];const def=(()=>{try{const s=JSON.parse(localStorage.getItem('goru-study-v1')||'{}'),d=JSON.parse(localStorage.getItem('goru-dday-v1')||'[]');return ((s.sess||[]).length||(s.plans||[]).length||(s.decks||[]).length||d.length)?'today':'recommend'}catch(_){return 'recommend'}})();const id=TABS.includes(h)?h:def;
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='tab-'+id));
   document.querySelectorAll('.tabs a,.drawer a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -2662,7 +2764,7 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#dday'||location.h
 (()=>{
 const SDKEY='goru-study-v1';let SD={sess:[],mocks:[],mins:[],music:''};try{const v=JSON.parse(localStorage.getItem(SDKEY)||'null');if(v)SD={...SD,...v}}catch(_){}
 function sdSave(){try{localStorage.setItem(SDKEY,JSON.stringify(SD))}catch(_){}if(UDB&&UID)UDB.doc(`data/users/${UID}/lists/study/main`).set(JSON.parse(JSON.stringify(SD))).catch(()=>{})}
-window.GORU_STUDY_LOAD=async(d,id)=>{try{const r=await d.doc(`data/users/${id}/lists/study/main`).get();if(r.exists){const x=r.data(),mg=(a,b)=>[...(a||[]),...(b||[]).filter(y=>!(a||[]).some(z=>z.id===y.id))];const un=(a,b)=>[...new Set([...(a||[]),...(b||[])])].sort();SD={sess:mg(x.sess,SD.sess).slice(-400),mocks:mg(x.mocks,SD.mocks),mins:mg(x.mins,SD.mins),music:x.music||SD.music,visits:un(x.visits,SD.visits).slice(-500),unlocked:un(x.unlocked,SD.unlocked),plans:mg(x.plans,SD.plans),decks:mg(x.decks,SD.decks),groups:[...(x.groups||[]),...(SD.groups||[]).filter(g=>!(x.groups||[]).some(y=>y.code===g.code))],mlist:mg(x.mlist,SD.mlist).slice(0,40),mrec:x.mrec===undefined?SD.mrec:x.mrec};try{drawMList()}catch(_){}window.dispatchEvent(new Event('goru-sd-synced'));try{localStorage.setItem(SDKEY,JSON.stringify(SD))}catch(_){}drawStudy()}else if(SD.sess.length||SD.mocks.length)sdSave()}catch(_){}};
+window.GORU_STUDY_LOAD=async(d,id)=>{try{const r=await d.doc(`data/users/${id}/lists/study/main`).get();if(r.exists){const x=r.data(),mg=(a,b)=>[...(a||[]),...(b||[]).filter(y=>!(a||[]).some(z=>z.id===y.id))];const un=(a,b)=>[...new Set([...(a||[]),...(b||[])])].sort();const mgT=(a,b)=>{const m=new Map();[...(a||[]),...(b||[])].forEach(y=>{const o=m.get(y.id);if(!o||(y.t||0)>(o.t||0))m.set(y.id,y)});return [...m.values()]};SD={sess:mg(x.sess,SD.sess).slice(-400),mocks:mg(x.mocks,SD.mocks),mins:mg(x.mins,SD.mins),music:x.music||SD.music,visits:un(x.visits,SD.visits).slice(-500),unlocked:un(x.unlocked,SD.unlocked),plans:mg(x.plans,SD.plans),decks:mg(x.decks,SD.decks),groups:[...(x.groups||[]),...(SD.groups||[]).filter(g=>!(x.groups||[]).some(y=>y.code===g.code))],mlist:mg(x.mlist,SD.mlist).slice(0,40),mrec:x.mrec===undefined?SD.mrec:x.mrec,gone:un(x.gone,SD.gone).slice(-400),gset:x.gset||SD.gset,grades:mgT(x.grades,SD.grades),memos:mgT(x.memos,SD.memos)};SD.grades=SD.grades.filter(r=>!SD.gone.includes(r.id));SD.memos=SD.memos.filter(r=>!SD.gone.includes(r.id));try{drawMList()}catch(_){}window.dispatchEvent(new Event('goru-sd-synced'));try{localStorage.setItem(SDKEY,JSON.stringify(SD))}catch(_){}drawStudy()}else if(SD.sess.length||SD.mocks.length)sdSave()}catch(_){}};
 const fmt=(ms,dec)=>{const t=Math.max(0,ms),h=Math.floor(t/3600000),m=Math.floor(t/60000)%60,s=Math.floor(t/1000)%60,d=Math.floor(t/100)%10;return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(s).padStart(2,'0')+(dec?'.'+d:'')};
 const fmin=m=>m<1?`${Math.round(m*60)}초`:m>=60?`${Math.floor(m/60)}시간${m%60?' '+Math.round(m%60)+'분':''}`:`${Math.round(m)}분`;
 const SWKEY='goru-sw-v1';let SW={run:false,base:0,t0:0,laps:[],sub:'국어',cat:'js',no:1,goal:120};try{const v=JSON.parse(localStorage.getItem(SWKEY)||'null');if(v)SW={...SW,...v}}catch(_){}
@@ -2768,6 +2870,221 @@ function stShow(k){document.querySelectorAll('[data-st]').forEach(b=>b.setAttrib
   if(k==='stat')drawStat();if(k==='mock')drawMock();if(k==='min'){drawMock();drawMin()}if(k==='wrong'){wLoad();try{drawWeak()}catch(_){}}if(k==='sw')swDraw();if(k==='plan')drawPlans();if(k==='deck'){drawDeckModes();drawDecks()}if(k==='friend')try{drawFriends()}catch(_){}}
 document.querySelector('.subtabs').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)stShow(b.dataset.st)});
 function drawStudy(){stShow('sw')}
+function gone(id){SD.gone=(SD.gone||[]).concat(id).slice(-400)}
+/* ===== 고루 예상 함수 =====
+ ys: 오래된 것부터 점수 배열, o.lo/o.hi: 범위, o.low: 낮을수록 좋음(등급), o.ratio: 최근 공부량 / 이전 공부량 (없으면 null) */
+function goruPredict(ys,o){ys=ys.filter(v=>v!=null&&isFinite(v)).map(Number);const n=ys.length;if(!n)return null;const R=o.hi-o.lo,isG=!!o.low;
+  const cl=v=>Math.min(o.hi,Math.max(o.lo,v));let b=0,center=ys[n-1],sd=0;
+  if(n>=2){const w=ys.map((_,i)=>Math.pow(.6,n-1-i)),W=w.reduce((a,c)=>a+c,0);const mx=w.reduce((a,c,i)=>a+c*i,0)/W,my=w.reduce((a,c,i)=>a+c*ys[i],0)/W;
+    let sxy=0,sxx=0;ys.forEach((y,i)=>{sxy+=w[i]*(i-mx)*(y-my);sxx+=w[i]*(i-mx)*(i-mx)});b=sxx?sxy/sxx:0;
+    b*=n/(n+3);const cap=isG?R*.08:7;b=Math.max(-cap,Math.min(cap,b));center=my+b*(n-mx);
+    sd=Math.sqrt(ys.reduce((a,y,i)=>a+w[i]*Math.pow(y-(my+b*(i-mx)),2),0)/W)}
+  let eff=0;if(o.ratio&&isFinite(o.ratio)&&o.ratio>0){const l=Math.log2(o.ratio);eff=isG?-Math.max(-.3,Math.min(.3,.2*l))*(R/4):Math.max(-6,Math.min(6,5*l))}
+  const v=cl(center+eff);const band=Math.max(isG?R*.06:3,sd*1.5+(isG?R*.15:8)/Math.sqrt(n));
+  const diff=v-ys[n-1],good=isG?-diff:diff,th=isG?R*.03:1.5;
+  return {v,lo:cl(v-band),hi:cl(v+band),eff,n,trend:good>th?'up':good<-th?'down':'flat'}}
+window.goruPredict=goruPredict;
+/* 최근 4주 공부량 / 그 이전 주 평균 (cat: 'gg' 내신, 'js' 수능, 없으면 전체) */
+function studyRatio(cat){const S=(SD.sess||[]).filter(s=>!cat||s.cat===cat);if(!S.length)return null;const now=new Date(todayS()+'T00:00:00'),day=864e5;
+  const ds=S.map(s=>({t:new Date(s.d+'T00:00:00'),m:s.ms/60000}));const first=Math.min(...ds.map(d=>+d.t));const cut=+now-27*day;
+  if(cut-first<14*day)return null;const rec=ds.filter(d=>+d.t>=cut).reduce((a,d)=>a+d.m,0)/4;const oldW=(cut-first)/(7*day);const old=ds.filter(d=>+d.t<cut).reduce((a,d)=>a+d.m,0)/oldW;
+  return (rec+30)/(old+30)}
+
+/* ===== 내신 성적 ===== */
+(function(){
+const $=s=>document.querySelector(s);SD.grades=SD.grades||[];SD.gset=SD.gset||{scale:5,prov:'',town:'city',sch:'gen',fld:'',act:2,non:0};
+const G=()=>SD.gset,HI=()=>+G().scale||5;const KIND=['중간','기말','학기 최종'];
+const ord=r=>{const[a,b]=r.term.split('-').map(Number);return((a-1)*2+(b-1))*3+r.kind};
+const lab=r=>`${r.term.replace('-','학년 ')}학기 ${KIND[r.kind]}`,short=r=>`${r.term} ${KIND[r.kind].replace('학기 ','')}`;
+const avgG=r=>{const s=r.subs.filter(x=>x.g);if(!s.length)return null;const U=s.reduce((a,x)=>a+(+x.u||1),0);return s.reduce((a,x)=>a+x.g*(+x.u||1),0)/U};
+const sorted=()=>SD.grades.slice().sort((a,b)=>ord(a)-ord(b));
+const f2=v=>(Math.round(v*100)/100).toFixed(2).replace(/0$/,'');
+function nextLabel(){const L=sorted();if(!L.length)return '다음 시험';const r=L[L.length-1];let[a,b]=r.term.split('-').map(Number);if(r.kind===0)return `${a}학년 ${b}학기 기말`;b++;if(b>2){a++;b=1}return a>3?'다음 시험':`${a}학년 ${b}학기 중간`}
+function gOpts(v){let h='<option value="">-</option>';for(let i=1;i<=HI();i++)h+=`<option${+v===i?' selected':''}>${i}</option>`;return h}
+function row(x){x=x||{};return `<div class="grow"><input class="gn" list="gsublist" placeholder="과목" maxlength="20" value="${esc(x.n||'')}" aria-label="과목"><label>학점<input class="gu" type="number" min="1" max="8" value="${x.u||4}"></label><label>등급<select class="gg">${gOpts(x.g)}</select></label><label>원점수<input class="gs" type="number" min="0" max="100" step="0.1" value="${x.s!=null?x.s:''}"></label><button type="button" class="rm grm" aria-label="이 과목 빼기">✕</button></div>`}
+function fillRows(){const prof=(typeof PROFILE!=='undefined'&&PROFILE.subjects||[]).slice(0,10);const last=sorted().pop();const names=last?last.subs.map(s=>s.n):prof.length?prof:['국어','수학','영어','통합사회','통합과학'];
+  $('#grows').innerHTML=`<datalist id="gsublist">${[...new Set([...prof,'국어','수학','영어','한국사','통합사회','통합과학','공통국어','공통수학','공통영어'])].map(s=>`<option>${esc(s)}</option>`).join('')}</datalist>`+names.map(n=>row({n,u:last&&(last.subs.find(s=>s.n===n)||{}).u||4})).join('')}
+$('#gscale').value=String(HI());$('#gscale').addEventListener('change',e=>{G().scale=+e.target.value;sdSave();document.querySelectorAll('#grows .gg').forEach(s=>{const v=s.value;s.innerHTML=gOpts(v)});drawG()});
+$('#gaddrow').addEventListener('click',()=>{$('#grows').insertAdjacentHTML('beforeend',row());$('#grows .grow:last-child .gn').focus()});
+$('#grows').addEventListener('click',e=>{const b=e.target.closest('.grm');if(b)b.closest('.grow').remove()});
+$('#gf').addEventListener('submit',e=>{e.preventDefault();const subs=[...document.querySelectorAll('#grows .grow')].map(r=>({n:r.querySelector('.gn').value.trim().slice(0,20),u:Math.min(8,Math.max(1,+r.querySelector('.gu').value||4)),g:+r.querySelector('.gg').value||null,s:r.querySelector('.gs').value===''?null:Math.min(100,Math.max(0,+r.querySelector('.gs').value))})).filter(x=>x.n&&(x.g||x.s!=null));
+  if(!subs.length){$('#gmsg').textContent='과목 이름과 등급 또는 원점수를 하나 이상 넣어 주세요.';return}
+  const term=$('#gterm').value,kind=+$('#gkind').value,old=SD.grades.find(r=>r.term===term&&r.kind===kind);
+  if(old){old.subs=subs;old.t=Date.now()}else SD.grades.push({id:'g'+Date.now().toString(36),term,kind,subs,t:Date.now()});
+  sdSave();$('#gmsg').textContent=`${lab({term,kind})} 성적을 ${old?'고쳐서 ':''}저장했어요.`;
+  if(kind<2){$('#gkind').value=String(kind+1)}else{let[a,b]=term.split('-').map(Number);b++;if(b>2){a++;b=1}if(a<=3){$('#gterm').value=a+'-'+b;$('#gkind').value='0'}}
+  fillRows();drawG()});
+function chart(){const L=sorted().map(r=>({r,a:avgG(r)})).filter(x=>x.a!=null);if(!L.length)return '';const hi=HI(),p=goruPredict(L.map(x=>x.a),{lo:1,hi,low:true,ratio:studyRatio('gg')});
+  const pts=L.concat([{r:null,a:p.v,pred:true}]);const W=640,H=250,Lm=40,Rm=30,T=18,B=44,n=pts.length,xs=i=>n===1?W/2:Lm+i*(W-Lm-Rm)/(n-1),ys=g=>T+(g-1)*(H-T-B)/(hi-1);
+  const real=L.map((x,i)=>[xs(i),ys(x.a)]),pi=n-1;
+  return `<h3>학기·시험별 평균 등급</h3><svg viewBox="0 0 ${W} ${H}" class="gsvg" role="img" aria-label="평균 등급 추이와 다음 시험 예상">${Array.from({length:hi},(_,k)=>k+1).map(g=>`<line x1="${Lm}" x2="${W-Rm}" y1="${ys(g)}" y2="${ys(g)}" stroke="currentColor" opacity=".12"/><text x="${Lm-8}" y="${ys(g)+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".6">${g}</text>`).join('')}
+  <rect x="${xs(pi)-9}" y="${ys(p.lo)}" width="18" height="${Math.max(2,ys(p.hi)-ys(p.lo))}" rx="6" fill="var(--accent,#0d7680)" opacity=".15"/>
+  <polyline fill="none" stroke="var(--accent,#0d7680)" stroke-width="2.5" points="${real.map(q=>q.join(',')).join(' ')}"/>${real.length?`<line x1="${real[real.length-1][0]}" y1="${real[real.length-1][1]}" x2="${xs(pi)}" y2="${ys(p.v)}" stroke="var(--accent,#0d7680)" stroke-width="2" stroke-dasharray="5 5"/>`:''}
+  ${real.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="4.5" fill="var(--accent,#0d7680)"><title>${lab(L[i].r)} 평균 ${f2(L[i].a)}등급</title></circle><text x="${q[0]+(i===0&&n>1?4:0)}" y="${q[1]-9<T+4?q[1]+17:q[1]-9}" text-anchor="${i===0&&n>1?'start':'middle'}" font-size="11" fill="currentColor">${f2(L[i].a)}</text>`).join('')}
+  <circle cx="${xs(pi)}" cy="${ys(p.v)}" r="5" fill="var(--paper,#fff)" stroke="var(--accent,#0d7680)" stroke-width="2.5"><title>예상 ${f2(p.v)}등급</title></circle><text x="${xs(pi)-12}" y="${ys(p.v)+4}" text-anchor="end" font-size="11" font-weight="700" fill="currentColor">${f2(p.v)}</text>
+  ${pts.map((x,i)=>`<text x="${xs(i)}" y="${H-22}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".75">${x.pred?'예상':esc(short(x.r))}</text>`).join('')}</svg>
+  <p class="note">위로 갈수록 좋은 등급이에요. 점선과 흰 점이 ${esc(nextLabel())} 예상, 옅은 띠가 예상 범위예요. 학점(시간 수)을 반영한 평균이에요.</p>`}
+function predBox(){const L=sorted();if(!L.length)return '';const ra=studyRatio('gg'),rows=[];
+  const A=L.map(avgG).filter(v=>v!=null);if(A.length){const p=goruPredict(A,{lo:1,hi:HI(),low:true,ratio:ra});rows.push(`<div class="gpr"><b>평균 등급</b><span class="gbig">${f2(p.v)}등급</span><small>(${f2(p.lo)}~${f2(p.hi)}) ${p.trend==='up'?'▲ 오르는 중':p.trend==='down'?'▼ 내려가는 중':'— 비슷해요'}</small></div>`)}
+  const names=[...new Set(L.flatMap(r=>r.subs.map(s=>s.n)))];
+  names.forEach(n=>{const sc=L.map(r=>(r.subs.find(s=>s.n===n)||{}).s).filter(v=>v!=null),gr=L.map(r=>(r.subs.find(s=>s.n===n)||{}).g).filter(v=>v);const bits=[];
+    if(sc.length){const p=goruPredict(sc,{lo:0,hi:100,ratio:ra});bits.push(`원점수 <b>${Math.round(p.v)}점</b> <small>(${Math.round(p.lo)}~${Math.round(p.hi)})</small>`)}
+    if(gr.length){const p=goruPredict(gr,{lo:1,hi:HI(),low:true,ratio:ra});bits.push(`등급 <b>${f2(p.v)}</b>`)}
+    const tr=sc.length>=2?(sc[sc.length-1]>sc[sc.length-2]?'▲':sc[sc.length-1]<sc[sc.length-2]?'▼':'—'):'';
+    if(bits.length)rows.push(`<div class="gpr"><b>${esc(n)}</b><span>${bits.join(' · ')}</span><small>${tr}</small></div>`)});
+  const rt=ra==null?'공부 시간 기록이 2주 넘게 쌓이면 "지금처럼 공부할 때"가 예상에 반영돼요.':`최근 4주 내신 공부 시간이 그 전보다 ${ra>=1?Math.round((ra-1)*100)+'% 많아서':Math.round((1-ra)*100)+'% 적어서'} 예상에 ${ra>=1?'더했어요':'뺐어요'}.`;
+  return `<h3>${esc(nextLabel())} 예상</h3><div class="gpgrid">${rows.join('')}</div><p class="note">${rt}</p>`}
+function list(){const L=sorted().reverse();return L.length?`<h3>넣은 성적</h3><div class="plist">${L.map(r=>`<div class="prow"><div class="t"><b>${esc(lab(r))}</b>${avgG(r)!=null?` <small class="note">평균 ${f2(avgG(r))}등급</small>`:''}<br><small class="note">${r.subs.map(s=>`${esc(s.n)} ${s.g?s.g+'등급':''}${s.g&&s.s!=null?' ':''}${s.s!=null?s.s+'점':''}`).join(' · ')}</small></div><div class="acts"><button type="button" class="sbtn" data-gedit="${r.id}">고치기</button><button type="button" class="rm" data-gdel="${r.id}">지우기</button></div></div>`).join('')}</div>`:'<p class="empty2" style="margin-top:12px">아직 넣은 성적이 없어요. 위에서 첫 성적을 넣어 보세요.</p>'}
+$('#glist').addEventListener('click',e=>{const d=e.target.closest('[data-gdel]'),ed=e.target.closest('[data-gedit]');
+  if(d){if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='정말 지울까요?';return}SD.grades=SD.grades.filter(r=>r.id!==d.dataset.gdel);gone(d.dataset.gdel);sdSave();drawG()}
+  if(ed){const r=SD.grades.find(x=>x.id===ed.dataset.gedit);if(!r)return;$('#gterm').value=r.term;$('#gkind').value=String(r.kind);$('#grows').querySelectorAll('.grow').forEach(x=>x.remove());$('#grows').insertAdjacentHTML('beforeend',r.subs.map(row).join(''));$('#gmsg').textContent=`${lab(r)} 성적을 고치는 중이에요. 다 고치고 "성적 저장"을 누르세요.`;$('#gf').scrollIntoView({behavior:'smooth',block:'start'})}});
+function drawG(){$('#gchart').innerHTML=chart();$('#gpred').innerHTML=predBox();$('#glist').innerHTML=list();drawPlan();drawSusi()}
+
+/* ---------- 공부 계획 ---------- */
+const PROV=['서울','경기','인천','부산','대구','광주','대전','울산','세종','강원','충북','충남','전북','전남','경북','경남','제주'];
+$('#gprov').innerHTML='<option value="">고르세요</option>'+PROV.map(p=>`<option>${p}</option>`).join('');
+const rType=()=>{const p=G().prov;if(G().town==='rural')return 'rural';if(p==='서울')return 'cap';if(p==='경기'||p==='인천')return 'metro';if(['부산','대구','광주','대전','울산'].includes(p))return 'big';return p?'local':''};
+function latest(){const L=sorted();const withG=L.filter(r=>avgG(r)!=null);return {last:withG[withG.length-1]||null,all:L}}
+function weakSubs(){const {last,all}=latest();const sc={};
+  if(last)last.subs.filter(s=>s.g).forEach(s=>{sc[s.n]=(sc[s.n]||0)+(+s.u||4)*(s.g-1)});
+  const names=[...new Set(all.flatMap(r=>r.subs.map(s=>s.n)))];names.forEach(n=>{const v=all.map(r=>(r.subs.find(s=>s.n===n)||{}).s).filter(x=>x!=null);if(v.length>=2&&v[v.length-1]<v[v.length-2])sc[n]=(sc[n]||0)+(v[v.length-2]-v[v.length-1])/5});
+  return Object.entries(sc).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,2).map(e=>e[0])}
+function weekGG(){const now=new Date(todayS()+'T00:00:00');return Math.round((SD.sess||[]).filter(s=>s.cat==='gg'&&(now-new Date(s.d+'T00:00:00'))<28*864e5).reduce((a,s)=>a+s.ms/60000,0)/4)}
+const li=a=>'<ul>'+a.filter(Boolean).map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const REGTIP={cap:['서울은 학원 내신 대비가 흔해서 상위권 점수가 촘촘해요. 학교 기출 3~4개년의 출제 패턴(서술형 비율, 교과서 밖 지문, 프린트 비중)을 먼저 분석하세요.','5등급제라 1등급 10% 안에 몰리기 쉬워요. 실수 한두 개가 등급을 가르니 실수 유형 정리가 효과가 커요.'],
+ metro:['경기·인천은 학교마다 분위기 차이가 커요. 같은 지역 학원 자료보다 우리 학교 선생님 프린트와 수업 강조점을 1순위로 두세요.','통학 시간이 길면 그 시간을 암기 카드·개념 복습에 쓰세요.'],
+ big:['광역시는 일반고 사이 내신 경쟁이 서울보다 덜한 곳이 많아요. 내신으로 교과·지역인재 전형을 노릴 수 있는지 수시 탭에서 확인해 보세요.','학원 선택지가 많아도, 학교 시험은 결국 수업 내용에서 나와요. 수업 필기를 시험 범위 기준으로 다시 정리하세요.'],
+ local:['지방은 지역인재 전형(그 지역 고교 졸업 요건)이 있어 내신 1~2등급 차이가 진학에 크게 작용해요. 내신을 최우선으로 두세요.','학원이 적다면 EBS·인강으로 개념을 보충하세요. 지방 일반고에서도 수능 만점자가 나왔어요.'],
+ rural:['읍·면 학교는 과목 수강 인원이 적으면 1등급 인원도 적어요(10%). 3학년 과목을 고를 때 수강 인원을 꼭 확인하세요.','농어촌 학생 특별전형은 거주·재학 기간 조건이 있어요. 자격이 되는지 지원 대학 모집요강에서 확인하세요.','학원이 없어도 EBS·인강·학교 방과후로 충분히 준비할 수 있어요.']};
+const SCHTIP={gen:'',pub:'자율형 공립고는 교육과정 선택 폭이 넓은 편이에요. 진로에 맞는 과목을 고르면 세특을 한 줄기로 이어 가기 좋아요.',
+ priv:'자사고는 내신 경쟁이 치열해요. 1등급만 쫓기보다 주력 과목 세특의 깊이(탐구·보고서)와 수능 준비를 같이 가져가세요.',
+ spec:'외고·국제고는 내신 경쟁이 치열하고 학종·정시 비중이 커요. 어문·사회 계열 세특을 한 줄기로 깊게 쌓고, 수능 국어·영어를 꾸준히 하세요.',
+ sci:'과학고·영재고는 대부분 학생부종합(서류·면접)으로 가요. 연구·탐구 기록과 면접 준비가 내신 소수점보다 중요해요.',
+ voc:'특성화고·마이스터고는 특성화고 특별전형이나 취업 뒤 재직자 전형도 있어요. 전공 과목 성적과 자격증이 중요해요.'};
+function drawPlan(){const o=$('#gplanout');if(!o)return;const {last}=latest(),hi=HI();
+  if(!last){o.innerHTML='<p class="empty2" style="margin-top:12px">먼저 \'성적 넣기·추이\'에서 학기 최종 등급(또는 등급이 있는 시험)을 넣어 주세요. 그러면 성적대에 맞춰 계획을 짜 드려요.</p>';return}
+  const a=avgG(last),p=(a-1)/(hi-1),w=weakSubs(),wk=weekGG(),rt=rType(),gr=(typeof PROFILE!=='undefined'&&PROFILE.grade)||'2';
+  const reg=rt?li(REGTIP[rt]):'<p class="note">위에서 지역을 고르면 지역에 맞는 조언이 더해져요.</p>',sch=SCHTIP[G().sch]?`<p>${SCHTIP[G().sch]}</p>`:'';
+  let h=`<div class="gsum"><b>${esc(lab(last))}</b> 평균 <b>${f2(a)}등급</b>${w.length?` · 먼저 올릴 과목: <b>${w.map(esc).join(', ')}</b>`:''}<br><small class="note">최근 4주 내신 공부 주당 ${wk?Math.floor(wk/60)+'시간 '+wk%60+'분':'기록 없음'}</small></div>`;
+  if(a<=1.0001){h+=`<h3>1.0 유지 + 수행평가 + 세특 챙기기</h3>
+    <div class="gcol"><div class="gbox"><h4>성적 유지</h4>${li(['시험 4주 전부터 과목별 분량을 나눠 매일 조금씩 해요. <a href="#study" data-goplan>시험 계획 짜기</a>','5등급제에서는 서술형·논술형 문항이 늘고 있어요. 모범 답안을 보고 핵심어를 빠뜨리지 않는 연습을 하세요.','틀린 문제는 "왜 틀렸는지"까지 오답 노트에 남겨요. 1등은 실수 하나로 내려가요.','선생님이 수업 중 강조한 부분과 프린트는 빠짐없이 표시해 두세요.'])}</div>
+    <div class="gbox"><h4>수행평가</h4>${li(['평가 기준표(루브릭)를 받자마자 체크리스트로 바꿔 두세요.','마감일은 <a href="#dday">D-day</a>에 넣고, 초안은 마감 일주일 전에 끝내 선생님께 한 번 피드백을 받아요.','발표형 수행은 대본보다 핵심어 카드로 연습하세요.'])}</div>
+    <div class="gbox"><h4>세특</h4>${li(['수업에서 생긴 질문 하나를 탐구로 이어 가세요. <a href="#topics">주제 추천</a>','주력 과목 한 줄기를 정하고 학년마다 한 단계 깊게 가요. <a href="#roadmap">진로 가이드</a>','수행평가 결과물을 세특 문장으로 정리해 선생님께 드릴 수 있게 하세요. <a href="#record">세특 도우미</a>','1.0이어도 수능 최저가 있는 전형이 많아요. 모의고사도 주 2~3회 꾸준히 하세요.'])}</div></div>`}
+  else{let title,steps;
+    if(p<=.15){title='1등급 굳히기';steps=[`${w[0]?esc(w[0])+'에서 ':''}고난도 문항과 서술형에서 점수를 잃지 않는 연습을 해요.`,'학교 기출로 "자주 틀리는 유형"을 정리하고 시험 전날 그것만 다시 봐요.','시험 3주 전 시작, 마지막 3일은 총복습만 해요.']}
+    else if(p<=.4){title='핵심 과목 한 등급 올리기';steps=[`학점이 크고 등급이 낮은 ${w.length?w.map(esc).join('·'):'과목'}에 공부 시간의 절반을 먼저 쓰세요. 같은 시간이면 평균이 가장 많이 올라요.`,'교과서와 선생님 프린트를 3번 읽고(개념 → 문제 → 빈칸), 학교 기출로 마무리해요.','시험 4주 전 시작. 주마다 과목별 목표 분량을 정하고 일요일에 지켰는지 점검해요.']}
+    else if(p<=.7){title='기초 다지기 + 수행평가로 점수 확보';steps=['문제집 여러 권보다 교과서·프린트 개념을 확실히 하세요. 문제집은 한 권을 끝까지 푸는 게 나아요.','수행평가 비율이 큰 과목은 수행에서 만점을 노리세요. 지필보다 올리기 쉬워요.',`${w.length?w.map(esc).join('·')+'부터 ':''}하루 30분씩 꾸준히. 공부 시간을 기록하면 예상 점수에도 반영돼요.`]}
+    else{title='선택과 집중';steps=['모든 과목을 붙잡기보다 진로와 이어지는 2~3과목에 집중하세요.','내신이 어렵다면 수능(정시)·논술·학종 중 나에게 맞는 길을 같이 생각해 보세요. <a href="#strategy">입시 전략</a>','개념 영상 + 교과서 기본 문제로 0점 문항을 없애는 것부터 시작해요.']}
+    const goal=Math.max(1,Math.round((a-(p<=.15?.2:.5))*10)/10);
+    h+=`<h3>${title}</h3><p>다음 목표 평균: <b>${goal}등급</b> (지금보다 ${f2(a-goal)} 올리기)</p>${li(steps)}
+    <h4>일주일 시간 나누기 예시</h4>${(()=>{const tot=Math.max(Math.round(wk*1.1),gr==='3'?900:600),sh=w.length?[.35,.25]:[];const rest=1-sh.reduce((x,y)=>x+y,0);return li([...w.map((s,i)=>`${esc(s)}: 주 ${Math.round(tot*sh[i]/60)}시간`),`나머지 과목: 주 ${Math.round(tot*rest/60)}시간 (과목별로 나눠서)`])+'<p class="note">지금 기록된 공부 시간보다 적지 않게 잡았어요. 시험 4주 전부터는 이 비율로 시험 계획을 짜 보세요. <a href="#study" data-goplan>시험 계획 짜기</a></p>'})()}`}
+  h+=`<h3>우리 지역·학교에 맞게</h3>${reg}${sch}`;o.innerHTML=h}
+document.addEventListener('click',e=>{if(e.target.closest('[data-goplan]'))setTimeout(()=>{try{stShow('plan')}catch(_){}},60)});
+['gprov','gtown','gsch'].forEach(k=>{$('#'+k).addEventListener('change',e=>{G()[k.slice(1)]=e.target.value;sdSave();drawPlan();drawSusi()})});
+
+/* ---------- 수시 전형·학과 ---------- */
+const MAJORS={'의약·생명':[['의예·치의예·한의예','생명과학·화학 깊이, 수능 최저가 높아요'],['약학','화학·생명과학, 지역인재 비율이 큰 대학이 많아요'],['간호','생명과학, 보건 관련 봉사·탐구'],['생명과학·생명공학','실험 탐구 보고서가 강점이 돼요'],['바이오의약·제약공학','화학 + 정보(데이터) 조합이 좋아요'],['보건행정·임상병리','보건 이슈 탐구, 통계']],
+ '공학·AI':[['컴퓨터공학·소프트웨어','정보·수학, 직접 만든 프로그램'],['인공지능·데이터사이언스','확률과 통계·정보, 데이터 분석 탐구'],['전자·전기공학','물리학·수학'],['기계·로봇공학','물리학, 만들기·실험'],['반도체공학','물리학·화학'],['산업공학','수학·경제, 효율 개선 탐구']],
+ '자연과학':[['화학','화학 실험 탐구'],['물리학','물리·수학'],['수학·통계','수학 과목 심화'],['지구·환경과학','지구과학, 환경 데이터 분석'],['생명과학','생명과학 실험']],
+ '인문·사회':[['국어국문·어문','독서·문학 심화, 비평문'],['사회학','사회문제 탐구, 설문 조사'],['정치외교','시사·토론'],['심리학','통계 + 사회 탐구'],['미디어·언론','매체 비평, 글쓰기'],['법학 관련(자유전공 등)','쟁점 토론, 논증 글쓰기']],
+ '경영·경제':[['경영','경제·통계, 창업·마케팅 탐구'],['경제','경제·수학, 데이터로 경제 현상 분석'],['회계·세무','수학, 금융 생활'],['국제통상','영어·경제'],['금융·핀테크','금융과 경제생활·정보']],
+ '교육':[['초등교육(교대)','전 과목 고른 성적, 교육 봉사'],['국어·영어·수학교육','해당 과목 심화 + 가르쳐 본 경험'],['과학교육','과학 실험 + 설명하기'],['유아·특수교육','돌봄·봉사, 발달 관련 탐구']],
+ '예체능·디자인':[['시각·산업디자인','포트폴리오(실기), 매체 탐구'],['영상·미디어','영상 제작 경험'],['체육교육·스포츠과학','실기 + 운동 생리 탐구'],['음악·미술','실기 위주 전형이 많아요']]};
+const HUB={강원:'강원대',대구:'경북대',경북:'경북대',부산:'부산대',울산:'부산대',경남:'경상국립대·부산대',광주:'전남대',전남:'전남대',전북:'전북대',제주:'제주대',대전:'충남대',세종:'충남대',충남:'충남대',충북:'충북대'};
+function mockAvg(){const M=(SD.mocks||[]).slice(-2);if(!M.length)return null;const v=[];M.forEach(m=>{['국어','수학','영어'].forEach(s=>{if(m.g[s])v.push(m.g[s])});const t=[m.g['통합사회'],m.g['통합과학']].filter(Boolean);if(t.length)v.push(t.reduce((a,c)=>a+c,0)/t.length)});return v.length?v.reduce((a,c)=>a+c,0)/v.length:null}
+$('#gfld').innerHTML=Object.keys(MAJORS).map(f=>`<option>${f}</option>`).join('');
+['gfld','gact','gnon'].forEach(k=>{$('#'+k).addEventListener('change',e=>{G()[k.slice(1)]=k==='gfld'?e.target.value:+e.target.value;sdSave();drawSusi()})});
+function drawSusi(){const o=$('#gsusiout');if(!o)return;const {last}=latest(),hi=HI(),a=last?avgG(last):null,p=a==null?null:(a-1)/(hi-1),m=mockAvg(),act=+G().act||2,non=+G().non||0,rt=rType(),fld=G().fld||$('#gfld').value,sch=G().sch;
+  const C=[];const star=s=>'★★★'.slice(0,s)+'☆☆☆'.slice(0,3-s);
+  {let s=p==null?1:p<=.12?3:p<=.3?2:1;if(['priv','spec','sci'].includes(sch))s=Math.max(1,s-1);
+   C.push({k:'학생부교과',s,why:p==null?'내신을 넣으면 정확히 알려 드려요.':`평균 ${f2(a)}등급${p<=.12?'이면 교과전형에서 경쟁력이 있어요.':p<=.3?'이면 중위권 대학 교과나 최저를 맞춰 노릴 수 있어요.':'은 교과전형만으로는 어려울 수 있어요.'}`,
+   d:'내신 등급을 숫자로 계산해 뽑는 전형이에요. 학교장 추천(지역균형)이 필요한 곳은 학교당 추천 인원이 정해져 있어요. 2028학년도는 5등급제 첫해라 상위권 등급이 몰려서, 수도권 대학은 교과 모집을 줄이고 수능 최저나 서류 평가를 더하는 곳이 늘었어요.'+(m!=null?` 최근 모의고사 평균 ${f2(m)}등급이라 ${m<=2.5?'최저를 맞출 가능성이 높아요.':m<=3.5?'최저가 낮은 대학을 골라 보세요.':'최저 없는 교과전형을 찾아보세요.'}`:'')})}
+  {let s=act>=3?3:act===2?2:1;if(p!=null&&p>.6)s=Math.max(1,s-1);
+   C.push({k:'학생부종합',s,why:act>=3?'탐구·활동이 많다면 가장 잘 맞는 전형이에요.':act===2?'세특을 한 줄기로 정리하면 충분히 노려볼 만해요.':'활동이 적다면 지금부터 주력 과목 세특 하나를 깊게 쌓아 보세요.',
+   d:'생기부 전체(세특·창체·행동특성)를 읽고 전공 적합성과 성장 과정을 평가해요. 면접이 있는 곳도 많아요. 2028학년도 수도권 대학에서 학종 모집이 늘었어요. 내신 등급뿐 아니라 어떤 과목을 골라 어떻게 공부했는지를 봐요.'})}
+  {let s=non?(m!=null&&m<=3?3:2):(p!=null&&p>.5&&m!=null&&m<=3?2:1);
+   C.push({k:'논술',s,why:non?'논술은 내신 영향이 작아서 내신을 뒤집을 기회가 돼요.':'내신보다 모의고사가 좋다면 고려해 볼 만해요.',
+   d:'대학이 낸 논술 시험 점수로 주로 뽑아요. 인문은 글쓰기, 자연은 수학(과학) 풀이 위주예요. 수능 최저가 붙는 곳이 많아요. 2028학년도 수도권 논술 모집이 최근 몇 년 중 가장 많아요.'})}
+  if(rt==='big'||rt==='local'||rt==='rural')C.push({k:'지역인재',s:fld==='의약·생명'?3:2,why:fld==='의약·생명'?'지방 의대·약대·간호 등은 지역인재 선발 비율이 커서 꼭 챙겨야 해요.':'같은 지역 대학에 지원할 때 경쟁이 덜한 통로가 돼요.',
+   d:`그 지역(권역) 고등학교를 졸업해야 지원할 수 있는 전형이에요. 교과·학종 안에 따로 뽑는 형태가 많아요.${HUB[G().prov]?` ${esc(G().prov)} 지역 거점국립대는 <b>${HUB[G().prov]}</b>예요.`:''} 지원 자격(입학부터 졸업까지 그 지역 재학 등)은 대학마다 달라요.`});
+  if(rt==='rural')C.push({k:'농어촌학생 특별전형',s:2,why:'읍·면 지역에 살고 다닌다면 정원 외로 따로 뽑아요.',d:'부모와 함께 읍·면에서 중·고 6년을 살고 다녔거나, 학생 본인이 초·중·고 12년을 다닌 경우 등 조건이 있어요. 대학 모집요강에서 정확한 자격을 확인하세요.'});
+  if(sch==='voc')C.push({k:'특성화고 특별전형·재직자 전형',s:3,why:'특성화고 졸업생만 지원할 수 있는 통로가 있어요.',d:'특성화고 출신을 따로 뽑거나, 취업 뒤 일하면서 다니는 재직자 전형이 있어요. 전공 과목 성적과 자격증을 봐요.'});
+  C.push({k:'정시 (참고)',s:m!=null&&(p==null||m<a*(9/hi)-.5)?3:m!=null?2:1,why:m==null?'모의고사 성적을 넣으면 비교해 드려요.':m<=2.5?'모의고사가 좋아서 정시도 든든한 선택지예요.':'수시와 같이 준비하는 기본 길이에요.',d:'수능 점수로 뽑는 전형이에요. 2028학년도부터 서울대(교과평가 40%), 연세대·한양대(서류 10%), 이화여대(15%) 등 일부 대학은 정시에서도 학생부를 반영해요. 정시만 준비해도 내신을 놓으면 안 되는 이유예요.'});
+  C.sort((x,y)=>y.s-x.s);
+  const mj=(MAJORS[fld]||[]).map(x=>`<li><b>${esc(x[0])}</b> — ${esc(x[1])}</li>`).join('');
+  o.innerHTML=`${a==null?'<p class="note">내신을 넣으면 추천이 더 정확해져요.</p>':''}<h3>나에게 맞는 수시 전형</h3><div class="susicards">${C.map(c=>`<div class="susi"><div class="sh"><b>${esc(c.k)}</b><span class="sstar" aria-label="추천도 ${c.s}/3">${star(c.s)}</span></div><p class="swhy">${c.why}</p><details><summary>이 전형은 어떤 거예요?</summary><p>${c.d}</p></details></div>`).join('')}</div>
+  <h3>${esc(fld)} 계열 추천 학과</h3><ul class="mjl">${mj}</ul>
+  <h3>대학 고르기</h3>${li([`2028학년도는 5등급제 첫해라 예전(9등급) 합격선과 그대로 비교할 수 없어요. 대입정보포털 <a href="https://www.adiga.kr" target="_blank" rel="noopener">어디가</a>에서 대학별 전년도 결과를 보되, 등급 숫자는 참고만 하세요.`,HUB[G().prov]?`${esc(G().prov)} 지역이면 거점국립대 <b>${HUB[G().prov]}</b>의 지역인재 전형부터 확인해 보세요.`:rt==='cap'||rt==='metro'?'수도권 대학은 학종·논술 모집이 늘었어요. 가고 싶은 대학 3곳의 2028 모집요강을 비교해 보세요.':'위 \'성적 올리기·유지 계획\'에서 지역을 고르면 거점국립대를 알려 드려요.','가고 싶은 전형의 수능 최저는 <a href="#study" data-gomin>수능 최저 계산기</a>에 넣어 맞추는지 확인하세요.'])}
+  <p class="note">추천은 입력한 성적과 선택으로 고루가 계산한 참고 자료예요. 2028학년도 정보는 대교협 전형계획(2026-04)과 관련 보도 기준이며, 실제 지원 전에는 대학 모집요강을 꼭 확인하세요.</p>`}
+document.addEventListener('click',e=>{if(e.target.closest('[data-gomin]'))setTimeout(()=>{try{stShow('min')}catch(_){}},60)});
+function gtShow(k){document.querySelectorAll('[data-gt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.gt===k));document.querySelectorAll('.gtpane').forEach(p=>p.hidden=p.id!=='gt-'+k)}
+document.querySelectorAll('[data-gt]').forEach(b=>b.addEventListener('click',()=>gtShow(b.dataset.gt)));
+function initSel(){$('#gscale').value=String(HI());$('#gprov').value=G().prov||'';$('#gtown').value=G().town||'city';$('#gsch').value=G().sch||'gen';$('#gact').value=String(G().act||2);$('#gnon').value=String(G().non||0);if(G().fld)$('#gfld').value=G().fld;
+  const gr=(typeof PROFILE!=='undefined'&&PROFILE.grade)||'2',mo=new Date().getMonth()+1,sem=mo>=3&&mo<=8?1:2;if(!SD.grades.length)$('#gterm').value=`${gr}-${sem}`}
+initSel();fillRows();drawG();
+window.addEventListener('goru-sd-synced',()=>{SD.grades=SD.grades||[];SD.gset=SD.gset||{scale:5};initSel();drawG()});
+window.GORU_DRAWG=drawG;
+})();
+
+/* ===== 모의고사 다음 예상 ===== */
+(function(){const host=document.getElementById('mockchart');if(!host)return;const box=document.createElement('div');box.id='mockpred';host.after(box);
+  function draw(){const M=(SD.mocks||[]);if(M.length<1){box.innerHTML='';return}const ra=studyRatio('js');const out=['국어','수학','영어','통합사회','통합과학','한국사'].map(s=>{const v=M.map(m=>m.g[s]).filter(Boolean);if(!v.length)return '';const p=goruPredict(v,{lo:1,hi:9,low:true,ratio:ra});return `<span class="mpp"><b>${s}</b> ${(Math.round(p.v*10)/10).toFixed(1)}등급 <small>(${(Math.round(p.lo*10)/10).toFixed(1)}~${(Math.round(p.hi*10)/10).toFixed(1)})</small></span>`}).filter(Boolean);
+    box.innerHTML=out.length?`<h3 style="margin-top:14px">다음 모의고사 예상</h3><div class="mppl">${out.join('')}</div><p class="note">지난 성적 흐름과 최근 4주 수능 공부 시간으로 계산한 참고값이에요. 계산 방법은 <a href="#grades">내신 성적·수시</a> 탭에 있어요.</p>`:''}
+  const o=window.drawMock;draw();new MutationObserver(draw).observe(document.getElementById('mocklist'),{childList:true});window.addEventListener('goru-sd-synced',draw)})();
+
+/* ===== 메모장 ===== */
+(function(){const B=document.getElementById('memoboard');if(!B)return;SD.memos=SD.memos||[];let saveT=0;
+  const save=()=>{clearTimeout(saveT);saveT=setTimeout(sdSave,400)};
+  const msg=t=>{document.getElementById('memomsg').textContent=t};
+  function grow(){let mx=0;B.querySelectorAll('.mnote').forEach(n=>{mx=Math.max(mx,n.offsetTop+n.offsetHeight)});B.style.minHeight=Math.max(innerHeight*.65,mx+220)+'px'}
+  function place(el,m){el.style.left=m.x+'px';el.style.top=m.y+'px';el.style.transform=`rotate(${m.r||0}deg)`}
+  function make(m,focus){const el=document.createElement('div');el.className='mnote';el.dataset.id=m.id;
+    el.innerHTML=`<div class="mtools" aria-hidden="false"><button type="button" class="mh mmove" aria-label="메모 옮기기 (끌기)" title="끌어서 옮기기">✥</button><button type="button" class="mh mrot" aria-label="메모 기울이기 (끌기)" title="끌어서 기울이기">↻</button><button type="button" class="mh mdel" aria-label="메모 지우기" title="지우기">✕</button></div><div class="mtext" contenteditable="true" role="textbox" aria-multiline="true" aria-label="메모" spellcheck="false"></div>`;
+    el.querySelector('.mtext').textContent=m.txt||'';place(el,m);B.appendChild(el);if(focus){const t=el.querySelector('.mtext');t.focus()}return el}
+  function find(id){return SD.memos.find(m=>m.id===id)}
+  function render(){B.querySelectorAll('.mnote').forEach(n=>n.remove());SD.memos.forEach(m=>make(m));grow()}
+  function create(x,y){const m={id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),x:Math.max(0,Math.round(x)),y:Math.max(0,Math.round(y)),r:0,txt:'',t:Date.now()};SD.memos.push(m);const el=make(m,true);el.classList.add('act');return el}
+  B.addEventListener('pointerdown',e=>{if(e.target!==B)return;const a=document.activeElement;if(a&&a.closest&&a.closest('.mnote')){a.blur();e.preventDefault();return}
+    const r=B.getBoundingClientRect();e.preventDefault();create(e.clientX-r.left-6,e.clientY-r.top-14)});
+  B.addEventListener('focusin',e=>{const n=e.target.closest('.mnote');if(n)n.classList.add('act')});
+  B.addEventListener('focusout',e=>{const n=e.target.closest('.mnote');if(!n)return;setTimeout(()=>{if(n.contains(document.activeElement))return;n.classList.remove('act');const m=find(n.dataset.id);const txt=n.querySelector('.mtext').innerText.replace(/\u00a0/g,' ').replace(/\n+$/,'');
+    if(!txt.trim()){SD.memos=SD.memos.filter(x=>x.id!==n.dataset.id);gone(n.dataset.id);n.remove();save();grow();return}if(m&&m.txt!==txt){m.txt=txt.slice(0,5000);m.t=Date.now();save()}grow()},0)});
+  B.addEventListener('input',e=>{const n=e.target.closest('.mnote');if(!n)return;const m=find(n.dataset.id);if(m){m.txt=n.querySelector('.mtext').innerText.slice(0,5000);m.t=Date.now();save()}});
+  B.addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target.closest('.mtext'))e.target.blur()});
+  let drag=null;
+  B.addEventListener('pointerdown',e=>{const h=e.target.closest('.mh');if(!h)return;e.preventDefault();e.stopPropagation();const n=h.closest('.mnote'),m=find(n.dataset.id);if(!m)return;
+    if(h.classList.contains('mdel')){SD.memos=SD.memos.filter(x=>x.id!==m.id);gone(m.id);n.remove();save();grow();msg('메모를 지웠어요.');return}
+    const r=n.getBoundingClientRect();drag={n,m,mode:h.classList.contains('mmove')?'move':'rot',sx:e.clientX,sy:e.clientY,ox:m.x,oy:m.y,or:m.r||0,cx:r.left+r.width/2,cy:r.top+r.height/2};
+    drag.a0=Math.atan2(e.clientY-drag.cy,e.clientX-drag.cx);try{h.setPointerCapture(e.pointerId)}catch(_){}});
+  B.addEventListener('pointermove',e=>{if(!drag)return;e.preventDefault();const {n,m}=drag;
+    if(drag.mode==='move'){m.x=Math.max(0,Math.min(B.clientWidth-40,Math.round(drag.ox+e.clientX-drag.sx)));m.y=Math.max(0,Math.round(drag.oy+e.clientY-drag.sy))}
+    else{let d=(Math.atan2(e.clientY-drag.cy,e.clientX-drag.cx)-drag.a0)*180/Math.PI;let r=drag.or+d;r=((r+180)%360+360)%360-180;if(Math.abs(r)<3)r=0;m.r=Math.round(r)}
+    place(n,m)});
+  const end=()=>{if(!drag)return;drag.m.t=Date.now();const t=drag.n.querySelector('.mtext');drag=null;save();grow();t.focus()};
+  B.addEventListener('pointerup',end);B.addEventListener('pointercancel',end);
+  document.getElementById('memonew').addEventListener('click',()=>{const w=B.clientWidth;create(Math.max(10,w/2-90),Math.max(10,(window.scrollY+innerHeight/2)-(B.getBoundingClientRect().top+window.scrollY)-20))});
+  const clr=document.getElementById('memoclear');clr.addEventListener('click',()=>{if(!SD.memos.length){msg('지울 메모가 없어요.');return}if(clr.dataset.sure!=='1'){clr.dataset.sure='1';clr.textContent='정말 전부 지울까요?';setTimeout(()=>{clr.dataset.sure='';clr.textContent='전부 지우기'},4000);return}SD.memos.forEach(m=>gone(m.id));SD.memos=[];render();sdSave();clr.dataset.sure='';clr.textContent='전부 지우기';msg('모두 지웠어요.')});
+  render();window.addEventListener('goru-sd-synced',()=>{SD.memos=SD.memos||[];if(!B.contains(document.activeElement))render()});
+  window.addEventListener('hashchange',()=>{if(location.hash==='#memo')setTimeout(grow,30)});
+})();
+
+/* ===== 만점자 공부법 ===== */
+(function(){const el=document.getElementById('pflist');if(!el)return;
+const P=[
+ {y:'2026학년도',tag:'불수능, 전 영역 만점자 5명',p:[
+  {who:'광주 일반고 3학년',pts:['플래너에 미리 계획을 세우고, 실천한 뒤 잘 지켰는지 꼭 점검했어요.','어릴 때 많이 읽은 책이 국어 지문을 빨리 이해하는 힘이 됐다고 했어요.','사교육은 고2~고3 1학기 수학 학원 정도였고, 나머지는 학교 교육과정으로 해결했어요.','입학 때 목표는 서울 대학 진학이었는데 시험을 치를수록 목표를 높여 갔어요.'],src:[['뉴시스','https://www.newsis.com/view/NISX20251205_0003429978'],['세계일보','https://www.segye.com/newsView/20251205511636']]},
+  {who:'전북 일반고 3학년',pts:['비결로 "주체적·능동적인 공부"와 "실전 같은 연습"을 꼽았어요.','EBS·인강과 좋은 문제집이 지방에도 똑같이 있어서, 지방에서도 충분히 할 수 있다고 했어요.','교육청 주말 모의고사 같은 프로그램으로 문제 풀이 경험을 쌓았어요.'],src:[['세계일보','https://www.segye.com/newsView/20251205508798']]},
+  {who:'서울 공립 일반고 3학년',pts:['하루 공부 시간을 정해 두지 않고, 매일 할 수 있을 때 공부했어요.','아침 일찍 혼자 1~2시간 자습하고, 수업 뒤에는 밤 10시까지 학교에서 공부했어요.','한 과목만 하다 지치면 다른 과목으로 바꿔서 스트레스를 줄였어요.','수능 두 달 전부터는 밤 11시~아침 7시, 8시간 수면을 지켰어요.'],src:[['세계일보','https://www.segye.com/newsView/20251205508798'],['헤럴드경제','https://www.heraldk.com/article/2025120417412751420'],['중앙일보(코리아데일리)','https://www.koreadaily.com/article/20261015130039095']]}]},
+ {y:'2025학년도',tag:'전 영역 만점자 11명 (재학생 4명)',p:[
+  {who:'서울 일반고 3학년',pts:['해야 할 것을 제때 하고, 잠은 충분히 자는 게 비결이라고 했어요.','"4시간 자면 합격, 5시간 자면 불합격"은 말이 안 된다며 친구들에게도 푹 자라고 했어요.','친구들과 수학 문제를 직접 만들어 본 학교 활동이 도움이 됐어요.'],src:[['서울신문','https://m.seoul.co.kr/news/2024/12/07/20241207500038']]},
+  {who:'국어·수학 만점 (서울 일반고, 전 영역 1문제 차이)',pts:['수학은 어려운 문제를 빨리 푸는 것보다, 자주 하는 실수 유형을 정리해 같은 실수를 안 하는 데 집중했어요.','고3 난도 국어에서 3~4등급이 나오자, 겨울방학에 하루 4~7시간을 국어에 썼어요.','고3 올라가는 12월 무렵부터 본격적으로 수능을 준비했어요.'],src:[['내일교육','https://www.localnaeil.com/News/View/652667']]}]},
+ {y:'2024학년도',tag:'불수능, 전 영역 만점자 1명 (재수생)',p:[
+  {who:'재수생',pts:['기출문제를 최대한 많이 보고 분석했어요.','가장 어려운 과목인 국어에 시간을 가장 많이 썼어요.'],src:[['뉴시스','https://www.newsis.com/view/NISX20231207_0002550572']]},
+  {who:'국어 만점 (서울 일반고)',pts:['지문마다 구조를 도식으로 그려 보는 연습을 습관으로 만들었고, 나중에는 머릿속으로 그려졌다고 했어요.'],src:[['내일교육','https://www.localnaeil.com/News/View/651111']]}]},
+ {y:'2023학년도',tag:'전 영역 만점자 3명',p:[
+  {who:'경북 자사고 3학년',pts:['특별한 비결보다 매일 꾸준히 하는 게 중요하다고 했어요.','고3 내내 아침 7시에 학교에 와서 밤 11시까지 자습했어요.','성적을 위해 잠을 줄이지는 않았고, 쉴 때는 유튜브로 스트레스를 풀었어요.'],src:[['뉴스1(다음)','https://v.daum.net/v/20221209163108051']]}]}];
+el.innerHTML=P.map(Y=>`<div class="pfyear"><h3>${Y.y} <small class="note">${Y.tag}</small></h3><div class="pfgrid">${Y.p.map(x=>`<div class="pfcard"><b>${x.who}</b><ul>${x.pts.map(t=>`<li>${t}</li>`).join('')}</ul><p class="note">출처: ${x.src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(' · ')}</p></div>`).join('')}</div></div>`).join('')})();
+
 
 /* 타이머 */
 const TMKEY='goru-tm-v1';let TM={min:25,end:0,left:0,run:false};try{const v=JSON.parse(localStorage.getItem(TMKEY)||'null');if(v)TM={...TM,...v}}catch(_){}
