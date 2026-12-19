@@ -3123,7 +3123,9 @@ $('#tmgo').addEventListener('click',()=>{if(TM.run){TM.left=tmLeft();TM.run=fals
 $('#tmreset').addEventListener('click',()=>tmSet(TM.min));
 tmDraw();
 swDraw();wLoad();if(SD.music&&SW.run)showMusic();
-SD.visits=SD.visits||[];SD.unlocked=SD.unlocked||[];if(!SD.visits.includes(todayS())){SD.visits.push(todayS());SD.visits=SD.visits.slice(-500);sdSave()}
+SD.visits=SD.visits||[];SD.unlocked=SD.unlocked||[];
+function markVisit(){const t=todayS();SD.visits=SD.visits||[];if(SD.visits.includes(t))return;SD.visits.push(t);SD.visits=SD.visits.slice(-500);sdSave();try{window.dispatchEvent(new Event('goru-sd-synced'))}catch(_){}}
+markVisit();setInterval(markVisit,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)markVisit()});window.addEventListener('focus',markVisit);
 window.GORU_SD=()=>SD;window.GORU_SDSAVE=sdSave;
 /* ---------- 시험 계획 ---------- */
 SD.plans=SD.plans||[];SD.decks=SD.decks||[];
