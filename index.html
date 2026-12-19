@@ -2804,9 +2804,18 @@ $('#mand').value=todayS();$('#manf').addEventListener('submit',e=>{e.preventDefa
 /* 음악 */
 function musicURL(u){u=String(u||'').trim();let m;
   if((m=/open\.spotify\.com\/(?:intl-[a-z]+\/)?(playlist|album|track|artist|episode|show)\/([A-Za-z0-9]+)/.exec(u)))return {src:`https://open.spotify.com/embed/${m[1]}/${m[2]}`,h:152,open:`https://open.spotify.com/${m[1]}/${m[2]}`};
-  if((m=/[?&]list=([A-Za-z0-9_-]+)/.exec(u))&&/youtu/.test(u))return {src:`https://www.youtube.com/embed/videoseries?list=${m[1]}&rel=0&playsinline=1`,h:203,yt:1,open:`https://www.youtube.com/playlist?list=${m[1]}`};
-  if((m=/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|live\/|embed\/))([A-Za-z0-9_-]{11})/.exec(u)))return {src:`https://www.youtube.com/embed/${m[1]}?rel=0&playsinline=1`,h:203,yt:1,open:`https://youtu.be/${m[1]}`};return null}
-function showMusic(){const x=musicURL(SD.music);if(!x){$('#music').hidden=true;return}$('#mbody').innerHTML=`<iframe src="${x.src}" height="${x.h}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" title="음악 플레이어"></iframe><p class="note" style="padding:6px 10px;margin:0">${x.yt?'유튜브는 영상 주인이 막아 두었거나 이 화면(Claude 안)에서는 재생이 안 될 수 있어요. ':''}안 나오면 <a href="${x.open}" target="_blank" rel="noopener">${x.yt?'유튜브':'Spotify'} 앱에서 열기 ↗</a></p>`;$('#music').hidden=false;$('#music').classList.remove('min');document.body.classList.add('hasmusic');document.body.classList.remove('mmin')}
+  if(/youtu\.?be|youtube(-nocookie)?\.com/.test(u)){let U;try{U=new URL(/^https?:/.test(u)?u:'https://'+u)}catch(_){U=null}
+    const q=k=>U?U.searchParams.get(k):null;let id=q('v');
+    if(!id&&(m=/(?:youtu\.be\/|\/(?:live|embed|shorts|v|e)\/)([A-Za-z0-9_-]{11})/.exec(u)))id=m[1];
+    if(id&&!/^[A-Za-z0-9_-]{11}$/.test(id))id=null;
+    const list=(q('list')||'').replace(/[^A-Za-z0-9_-]/g,''),okList=list&&!/^(RD|UL|LL|WL)/.test(list);
+    let t=q('t')||q('start')||'',st=0;if(t){const mm=/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/.exec(t);if(mm)st=(+mm[1]||0)*3600+(+mm[2]||0)*60+(+mm[3]||0)}
+    const P='rel=0&playsinline=1'+(st?`&start=${st}`:'');
+    if(id)return {src:`https://www.youtube.com/embed/${id}?${P}${okList?`&list=${list}`:''}`,h:203,yt:1,vid:id,open:`https://www.youtube.com/watch?v=${id}${okList?`&list=${list}`:''}${st?`&t=${st}s`:''}`};
+    if(okList)return {src:`https://www.youtube.com/embed/videoseries?list=${list}&${P}`,h:203,yt:1,open:`https://www.youtube.com/playlist?list=${list}`};
+    return null}
+  return null}
+function showMusic(){const x=musicURL(SD.music);if(!x){$('#music').hidden=true;return}$('#mbody').innerHTML=`<iframe src="${x.src}" height="${x.h}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" title="음악 플레이어"></iframe><p class="note" style="padding:6px 10px;margin:0">${x.yt?'유튜브는 영상 주인이 막아 두었거나 이 화면(Claude 안)에서는 재생이 안 될 수 있어요. ':''}안 나오면 <a href="${x.open}" target="_blank" rel="noopener">${x.yt?'유튜브':'Spotify'} 앱에서 열기 ↗</a></p>`;$('#music').hidden=false;$('#music').classList.remove('min');document.body.classList.add('hasmusic');document.body.classList.remove('mmin');if(x.vid){const my=SD.music;fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent('https://www.youtube.com/watch?v='+x.vid)}`).then(r=>{if(SD.music!==my||r.ok)return;const n=$('#mbody .note');if(n)n.innerHTML=r.status===401||r.status===403?`이 영상은 주인이 다른 사이트에서 재생하지 못하게 막아 뒀어요(음원·뮤직비디오에 많아요). <a href="${x.open}" target="_blank" rel="noopener">유튜브에서 열기 ↗</a> 하거나 같은 곡의 다른 영상(가사·커버 영상)을 넣어 보세요.`:r.status===404||r.status===400?`영상을 찾을 수 없어요. 비공개이거나 삭제된 영상일 수 있어요.`:n.innerHTML}).catch(()=>{})}}
 $('#mlink').value=SD.music||'';
 SD.mlist=SD.mlist||[];if(SD.mrec===undefined)SD.mrec=true;
 const mKind=u=>/spotify/.test(u)?'Spotify':'유튜브';
@@ -2821,7 +2830,7 @@ $('#mlist').addEventListener('click',e=>{const row=e.target.closest('[data-m]');
   if(e.target.closest('[data-mren]')){const n=prompt('목록에 보일 이름',it.title||'');if(n!==null){it.title=n.trim().slice(0,80);it.named=!!it.title;sdSave();drawMList()}return}
   const d=e.target.closest('[data-mdel]');if(d){if(!d.dataset.sure){d.dataset.sure='1';d.textContent='정말 뺄까요?';return}SD.mlist=SD.mlist.filter(x=>x.id!==it.id);sdSave();drawMList()}});
 $('#mrec').addEventListener('change',e=>{SD.mrec=e.target.checked;sdSave()});
-$('#mf').addEventListener('submit',e=>{e.preventDefault();const v=$('#mlink').value.trim();if(!musicURL(v)){$('#mmsg').textContent='Spotify(open.spotify.com) 또는 YouTube 주소를 넣어 주세요.';return}SD.music=v;mRemember(v);sdSave();showMusic();drawMList();$('#mmsg').textContent=SD.mrec?'플레이어를 띄우고 내 음악 목록에 남겼어요. 왼쪽 아래에 있어요.':'플레이어를 띄웠어요. 왼쪽 아래에 있어요.'});
+$('#mf').addEventListener('submit',e=>{e.preventDefault();const v=$('#mlink').value.trim();if(!musicURL(v)){$('#mmsg').textContent='Spotify(open.spotify.com) 또는 YouTube 영상·재생목록 주소를 넣어 주세요. 채널 주소(@이름)는 안 돼요.';return}SD.music=v;mRemember(v);sdSave();showMusic();drawMList();$('#mmsg').textContent=SD.mrec?'플레이어를 띄우고 내 음악 목록에 남겼어요. 왼쪽 아래에 있어요.':'플레이어를 띄웠어요. 왼쪽 아래에 있어요.'});
 drawMList();
 $('#mmin').addEventListener('click',()=>{document.body.classList.toggle('mmin',$('#music').classList.toggle('min'))});$('#mclose').addEventListener('click',()=>{$('#music').hidden=true;$('#mbody').innerHTML='';document.body.classList.remove('hasmusic','mmin')});
 /* 모의고사 성적 */
