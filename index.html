@@ -920,7 +920,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 
 <style>
 .gtpane{margin-top:6px}
-.lbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 2px;max-width:420px}.lbar span{display:block;height:100%;background:var(--accent,#0d7680)}.lrow .acts{flex-wrap:wrap;gap:6px}
+.lbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 2px;max-width:420px}.lbar span{display:block;height:100%;background:var(--accent,#0d7680)}.lrow .acts{flex-wrap:wrap;gap:6px}.lplus{display:inline-flex;gap:4px;align-items:center}.lnum{width:56px}
 #tab-grades .tbtns label,#tab-memo .tbtns label{display:inline-flex;gap:6px;align-items:center}
 .grows{display:flex;flex-direction:column;gap:6px}
 .grow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
@@ -1160,7 +1160,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
     <dt>무료로 AI 기능을 쓸 수는 없나요?</dt><dd>채팅 탭의 '개인 AI 연결'에서 내 ChatGPT·Claude·Gemini 계정이나 API 키를 연결하면, 비용은 그쪽 계정 기준으로 나가고 고루는 따로 받지 않아요.</dd>
   </dl>
   <h3 class="bxh" id="privacy">내 정보는 어디에 저장되나요?</h3>
-  <ul class="privacy"><li>고루에는 따로 서버가 없어요. 보관함·활동 기록·일정·초안은 <b>이 기기의 브라우저</b>에 저장돼요. Claude 안에서 로그인해 쓰면 <b>내 Claude 계정</b>에 저장돼서 다른 기기에서도 보여요.</li>
+  <ul class="privacy"><li id="privsrv">고루가 직접 운영하는 서버는 없어요. 보관함·활동 기록·일정·초안은 <b>이 기기의 브라우저</b>에 저장돼요. Claude 안에서 로그인해 쓰면 <b>내 Claude 계정</b>에 저장돼서 다른 기기에서도 보여요.</li>
     <li>'AI로 정리하기'처럼 AI 버튼을 누를 때만, 그 내용이 <b>내가 연결한 AI</b>로 보내져요.</li>
     <li>개인 AI의 API 키는 이 기기에만 저장되고, 백업 파일에도 들어가지 않아요.</li>
     <li>내 보관함·내신 대비에 올린 <b>파일 원본</b>은 이 기기의 브라우저에만 저장되고, 백업 파일과 내 계정에는 들어가지 않아요. 내신 시험지 정보와 분석은 나만 볼 수 있어요.</li>
@@ -1809,7 +1809,8 @@ $('#aioff').addEventListener('click',()=>{AI={mode:'basic'};try{localStorage.rem
 /* 로그인: Claude 안에서는 Claude 계정으로 로그인, 로그아웃하면 이 기기에만 저장하고 문제은행·AI 기능은 잠겨요 */
 /* GitHub 주소에서는 Firebase(무료 Spark 요금제) 구글 로그인. 설정값은 공개돼도 되는 값이고, 데이터는 보안 규칙으로 본인만 읽고 써요 */
 const FB_CONFIG={apiKey:'AIzaSyC6tBKIsN3Yxdya9-X_009lWy4BygcBiFg',authDomain:'goru-ae81a.firebaseapp.com',projectId:'goru-ae81a',appId:'1:732959228067:web:8be7ac186cbacd79ca7f16'};
-const FB_ON=!IN_CLAUDE()&&!!FB_CONFIG.apiKey,FBWAS='goru-fb-was';let FBA=null,FBS=null;
+const FB_ON=!IN_CLAUDE()&&!!FB_CONFIG.apiKey,FBWAS='goru-fb-was';
+if(FB_ON){const ps=document.getElementById('privsrv');if(ps)ps.innerHTML='고루가 직접 운영하는 서버는 없고, 구글의 <b>Firebase</b>(무료 요금제)를 빌려 써요. 로그인하지 않으면 모든 기록이 <b>이 기기의 브라우저</b>에만 저장돼요. 구글로 로그인하면 공부 기록·보관함 등이 <b>Firebase의 내 계정 칸</b>에 저장돼서 다른 기기에서도 보여요. 내 칸은 나만 읽고 쓸 수 있게 막아 뒀고, 친구 그룹에 들어가면 닉네임과 이번 주 공부 시간만 그룹원에게 보여요.'}let FBA=null,FBS=null;
 let FBREADY=null;const fbReady=()=>FBREADY||(FBREADY=new Promise(r=>{const un=FBA.onAuthStateChanged(x=>{un();r(x)})}));
 async function fbLoad(){if(FBA)return;const base='https://www.gstatic.com/firebasejs/10.14.1/';
   for(const f of ['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'])await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=base+f;sc.onload=ok;sc.onerror=()=>no(new Error('로그인 도구를 불러오지 못했어요'));document.head.appendChild(sc)});
@@ -3077,6 +3078,7 @@ $('#lsub').innerHTML=$('#swsub').innerHTML;
 const SITE={'megastudy.net':'메가스터디','mimacstudy.com':'대성마이맥','ebsi.co.kr':'EBSi','etoos.com':'이투스','ingang.go.kr':'강남구청'};
 const siteName=u=>{try{const h=new URL(u).hostname;const k=Object.keys(SITE).find(k=>h===k||h.endsWith('.'+k));return k?SITE[k]:h.replace(/^www\./,'')}catch(_){return ''}};
 const safeURL=u=>{u=(u||'').trim();if(!u)return '';if(!/^https?:\/\//i.test(u))u='https://'+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:''}catch(_){return ''}};
+const isRoot=u=>{try{const x=new URL(u);return x.pathname.replace(/\/+$/,'')===''&&!x.search}catch(_){return false}};
 const wkStart=()=>{const d=new Date(todayS()+'T00:00:00');const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return d.toISOString().slice(0,10)};
 const wkDone=l=>(l.log||[]).filter(x=>x.d>=wkStart()).reduce((a,x)=>a+x.n,0);
 $('#lsite').addEventListener('change',e=>{$('#lurl').placeholder=e.target.value?'강좌 페이지 주소를 붙여 넣으면 거기로 바로 가요':'인강 사이트나 강좌 주소 (필수)'});
@@ -3087,10 +3089,11 @@ $('#lf').addEventListener('submit',e=>{e.preventDefault();const url=safeURL($('#
 function draw(){const L=SD.lecs;$('#llist').innerHTML=L.length?`<div class="plist">${L.map(l=>{const p=Math.round(l.done/l.total*100),w=wkDone(l);return `<div class="prow lrow"><div class="t"><b>${esc(l.name)}</b> <small class="note">${esc(siteName(l.url))} · ${esc(l.sub)}</small>
   <div class="lbar" role="progressbar" aria-valuemin="0" aria-valuemax="${l.total}" aria-valuenow="${l.done}" aria-label="${esc(l.name)} 진도"><span style="width:${p}%"></span></div>
   <small class="note">${l.done} / ${l.total}강 (${p}%)${l.goal?` · 이번 주 ${w}/${l.goal}강${w>=l.goal?' 달성 🎉':''}`:''}${l.done>=l.total?' · 완강!':''}</small></div>
-  <div class="acts"><button type="button" class="go lopen" data-lopen="${l.id}">열고 공부 시작</button><button type="button" class="sbtn" data-lplus="${l.id}" aria-label="${esc(l.name)} 한 강 들었어요">+1강</button><button type="button" class="sbtn" data-lminus="${l.id}" aria-label="한 강 되돌리기">−1</button><button type="button" class="rm" data-ldel="${l.id}">지우기</button></div></div>`}).join('')}</div>`:'<p class="empty2" style="margin-top:10px">아직 등록한 강좌가 없어요.</p>'}
-$('#llist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.lopen||b.dataset.lplus||b.dataset.lminus||b.dataset.ldel,l=SD.lecs.find(x=>x.id===id);if(!l)return;
-  if(b.dataset.lopen){window.open(l.url,'_blank','noopener');if(!SW.run){$('#swsub').value=l.sub;$('#swcat').value=l.cat;swToggle();$('#lmsg').textContent=`${l.sub} 스톱워치를 켰어요. 다 들으면 "+1강"을 눌러 주세요.`}else $('#lmsg').textContent='스톱워치가 이미 돌아가고 있어서 그대로 뒀어요.';return}
-  if(b.dataset.lplus){if(l.done<l.total){l.done++;const t=todayS(),x=(l.log=l.log||[]).find(y=>y.d===t);x?x.n++:l.log.push({d:t,n:1});l.log=l.log.slice(-120)}}
+  <div class="acts"><button type="button" class="go lopen" data-lopen="${l.id}">열고 공부 시작</button>${isRoot(l.url)?`<button type="button" class="sbtn" data-lfind="${l.id}" title="구글에서 이 사이트 안의 강좌를 찾아요">강좌 찾기</button>`:''}<span class="lplus"><input type="number" class="lnum" min="1" max="30" value="1" aria-label="${esc(l.name)} 들은 강 수"><button type="button" class="sbtn" data-lplus="${l.id}">강 들었어요</button></span><button type="button" class="sbtn" data-lminus="${l.id}" aria-label="한 강 되돌리기">−1</button><button type="button" class="rm" data-ldel="${l.id}">지우기</button></div></div>`}).join('')}</div>`:'<p class="empty2" style="margin-top:10px">아직 등록한 강좌가 없어요.</p>'}
+$('#llist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.lopen||b.dataset.lplus||b.dataset.lminus||b.dataset.ldel||b.dataset.lfind,l=SD.lecs.find(x=>x.id===id);if(!l)return;
+  if(b.dataset.lopen){window.open(l.url,'_blank','noopener');if(!SW.run){$('#swsub').value=l.sub;$('#swcat').value=l.cat;swToggle();$('#lmsg').textContent=`${l.sub} 스톱워치를 켰어요. 다 들으면 들은 강 수를 넣고 "강 들었어요"를 눌러 주세요.`}else $('#lmsg').textContent='스톱워치는 이미 돌아가는 중이라 그대로 셌어요. 강좌를 여러 개 같이 열어 들어도 공부 시간은 겹치지 않게 한 번만 세요.';return}
+  if(b.dataset.lfind){let h='';try{h=new URL(l.url).hostname.replace(/^www\./,'')}catch(_){}window.open('https://www.google.com/search?q='+encodeURIComponent(`site:${h} ${l.name}`),'_blank','noopener');$('#lmsg').textContent='찾은 강좌 페이지 주소를 복사해서 강좌를 다시 추가하면 다음부터 바로 열려요.';return}
+  if(b.dataset.lplus){const k=Math.min(30,Math.max(1,+(b.parentNode.querySelector('.lnum')||{}).value||1)),add=Math.min(k,l.total-l.done);if(add>0){l.done+=add;const t=todayS(),x=(l.log=l.log||[]).find(y=>y.d===t);x?x.n+=add:l.log.push({d:t,n:add});l.log=l.log.slice(-120)}}
   if(b.dataset.lminus){if(l.done>0){l.done--;const t=todayS(),x=(l.log||[]).find(y=>y.d===t&&y.n>0);if(x)x.n--}}
   if(b.dataset.ldel){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='정말 지울까요?';return}SD.lecs=SD.lecs.filter(x=>x.id!==id);gone(id)}
   l.t=Date.now();sdSave();draw()});
