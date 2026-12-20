@@ -3323,7 +3323,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-st=day]'))setTi
 /* ===== 같이 공부 중 표시 (친구 그룹) ===== */
 (function(){let blocked=false,last=0;
 async function livePush(force){if(typeof FR!=='function'||!FR()||!SD.groups||!SD.groups.length||blocked)return;const now=Date.now();if(!force&&now-last<5*60000)return;last=now;
-  const w=isoWeek(new Date()),m=weekMin(),live=SW.run?{since:now-swNow(),sub:String(SW.sub||'').slice(0,12)}:null;
+  const w=isoWeek(new Date()),m=weekMin(),live=SW.run?{since:Math.round(now-swNow()),sub:String(SW.sub||'').slice(0,12)}:null;
   for(const g of SD.groups){try{await FBS.doc(`groups/${g.code}/m/${UID}`).set({nick:g.nick,week:w,min:m,t:now,live:live?live.since:0,lsub:live?live.sub:''})}catch(e){if(e&&e.code==='permission-denied'){blocked=true;try{await FBS.doc(`groups/${g.code}/m/${UID}`).set({nick:g.nick,week:w,min:m,t:now})}catch(_){}}}}}
 window.GORU_LIVEPUSH=livePush;window.GORU_LIVEBLOCKED=()=>blocked;
 setInterval(()=>{if(SW.run)livePush()},60000);
