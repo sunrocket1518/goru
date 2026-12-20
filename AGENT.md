@@ -74,6 +74,7 @@
 ## 로그인 (GitHub 주소)
 - GitHub Pages 버전은 Firebase(프로젝트 goru-ae81a, 무료 Spark 요금제) 구글 로그인을 써요. 설정값(FB_CONFIG)은 공개돼도 되는 값이에요.
 - 데이터는 Firestore `data/users/{uid}/...`에 `{j: JSON 문자열, t}` 형태로 저장되고, 보안 규칙상 본인만 읽고 쓸 수 있어요.
-- 친구 그룹은 `groups/{code}`(name, owner, members)와 `groups/{code}/m/{uid}`(nick, week, min, t)예요. 멤버만 순위를 보고, 각자 자기 칸만 쓰며, 멤버 목록에는 자기 자신만 더하거나 뺄 수 있어요(최대 30명). 별명과 주간 공부 시간 외의 정보는 올리지 않아요.
+- 친구 그룹은 `groups/{code}`(name, owner, members)와 `groups/{code}/m/{uid}`(nick, week, min, t)예요. 멤버만 순위를 보고, 각자 자기 칸만 쓰며, 멤버 목록에는 자기 자신만 더하거나 뺄 수 있어요(최대 30명). 별명과 주간 공부 시간 외의 정보는 올리지 않아요. '같이 공부 중' 표시는 live(공부 시작 시각, 0이면 쉬는 중)와 lsub(과목 이름, 12자)를 더 써요. 보안 규칙이 이 두 칸을 허용해야 보이고, 막혀 있으면 앱은 조용히 예전 칸만 써요.
+- 학교 생활 탭의 급식·학사일정·시간표는 나이스 공개 API(open.neis.go.kr)를 브라우저에서 바로 불러요. 학교 코드만 저장하고, 인증키는 사용자 기기에만 둬요.
 - 보안 규칙과 승인된 도메인(sunrocket1518.github.io)은 Firebase 콘솔에서 주인이 관리해요. 에이전트는 바꾸지 않아요.
 - 유료 요금제(Blaze)로 올리지 않아요.
