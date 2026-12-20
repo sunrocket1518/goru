@@ -920,6 +920,12 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 
 <style>
 .gtpane{margin-top:6px}
+.exbanner{border:2px solid var(--claret,#990f3d);border-radius:14px;padding:14px 16px;margin:6px 0 14px;background:var(--paper)}
+.exhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:17px}.exhead .exd{font-size:26px;font-weight:800;color:var(--claret,#990f3d)}.exhead .sbtn{margin-left:auto}
+.exsubs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.exsub{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:14px;background:var(--bg)}
+#tab-today.exammode #td-plan{order:-2;border-color:var(--claret,#990f3d)}#tab-today.exammode #td-review{order:-1}
+#tab-today.exammode #td-pred,#tab-today.exammode #td-memo{display:none}
+.tdmemo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 2px;max-width:420px}.lbar span{display:block;height:100%;background:var(--accent,#0d7680)}.lrow .acts{flex-wrap:wrap;gap:6px}.lplus{display:inline-flex;gap:4px;align-items:center}.lnum{width:56px}
 #tab-grades .tbtns label,#tab-memo .tbtns label{display:inline-flex;gap:6px;align-items:center}
 .grows{display:flex;flex-direction:column;gap:6px}
@@ -1023,6 +1029,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 
 <section class="band panel" id="tab-today"><div class="wrap">
   <h2 id="tdh">오늘</h2>
+  <div id="td-exam"></div>
   <p class="lead2" id="tdlead">오늘 할 일, 다시 볼 문제와 카드, 이번 주 공부 시간을 한 화면에 모았어요.</p>
   <div class="tdgrid">
     <div class="tdc" id="td-dday"></div>
@@ -1030,6 +1037,9 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
     <div class="tdc" id="td-review"></div>
     <div class="tdc" id="td-week"></div>
     <div class="tdc" id="td-weak"></div>
+    <div class="tdc" id="td-lec"></div>
+    <div class="tdc" id="td-pred"></div>
+    <div class="tdc" id="td-memo"></div>
   </div>
   <p class="note" style="margin-top:16px">처음이라면 <a href="#recommend">도구 추천</a>이나 <a href="#csat">수능 대비</a>부터 둘러보세요. 공부 기록을 쓰기 시작하면 고루를 열 때 이 화면이 먼저 나와요.</p>
 </div></section>
@@ -1594,7 +1604,8 @@ function msgEl(m){
   if(m.quick){const q=document.createElement('div');q.className='quick';q.innerHTML=m.quick.map(x=>`<button type="button" class="sug qk">${esc(x)}</button>`).join('');wrap.appendChild(q)}
   return wrap;
 }
-function renderLog(){log.innerHTML='';const last=cur.msgs.length-1;cur.msgs.forEach((m,i)=>{const mm=(m.quick&&i<last)?{...m,quick:null}:m;log.appendChild(msgEl(mm))});log.scrollTop=log.scrollHeight}
+let LOGP=false;window.addEventListener('hashchange',()=>{if(LOGP&&document.getElementById('tab-recommend').classList.contains('on'))renderLog()});
+function renderLog(){const RP=document.getElementById('tab-recommend');if(RP&&!RP.classList.contains('on')){LOGP=true;return}LOGP=false;log.innerHTML='';const last=cur.msgs.length-1;cur.msgs.forEach((m,i)=>{const mm=(m.quick&&i<last)?{...m,quick:null}:m;log.appendChild(msgEl(mm))});log.scrollTop=log.scrollHeight}
 function renderSide(){
   const list=[...convs].sort((a,b)=>b.updated-a.updated);
   $('#clist').innerHTML=list.map(c=>`<div class="citem${c===cur?' on':''}"><button type="button" class="copen" data-id="${c.id}">${esc(c.title)}</button><button type="button" class="cdel" data-id="${c.id}" aria-label="대화 삭제">×</button></div>`).join('');
@@ -1829,7 +1840,7 @@ const INAPP=/KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|Line\//i.test(navigator.
 const AUTH={can:IN_CLAUDE()||FB_ON,on:false,name:''},LOKEY='goru-loggedout';
 const LNOTE_C='로그인하면 고루 문제은행과 AI 문제지를 쓸 수 있고, 대화·보관함이 내 Claude 계정에 저장돼서 다른 기기에서도 이어져요.';
 const LNOTE_G='이 주소(GitHub)의 로그인은 준비 중이에요. 지금은 대화와 보관함이 이 기기에만 저장돼요. Claude 안에서 고루를 열면 Claude 계정으로 로그인할 수 있어요.';
-const LNOTE_F='구글 계정으로 로그인하면 공부 기록·D-day·대화·설정이 내 계정에 저장돼서 다른 기기에서도 이어져요. 나만 볼 수 있어요. (오답 노트와 보관함 파일은 크기 때문에 이 기기에만 남아요)';
+const LNOTE_F='구글 계정으로 로그인하면 공부 기록·D-day·대화·설정이 내 계정에 저장돼서 다른 기기에서도 이어져요. 나만 볼 수 있어요. (오답 노트도 이어지지만, 오답 사진과 보관함에 올린 파일은 크기 때문에 이 기기에만 남아요)';
 function drawWho(){const w=$('#who'),da=$('#dacct');w.innerHTML='';da.innerHTML='';
   const sp=document.createElement('span');
   if(AUTH.on){const me=document.createElement('span');me.className='me';me.textContent=(AUTH.name||'내 계정')+' · 로그인됨';const b=document.createElement('button');b.type='button';b.className='logout';b.textContent='로그아웃';w.append(me,b);
@@ -1870,7 +1881,7 @@ async function doLogin(interactive){try{
   const saved=snap.docs.map(x=>x.data()).filter(c=>c&&c.id&&Array.isArray(c.msgs));
   if(saved.length){const local=convs.filter(c=>c.msgs.length>1&&!saved.some(s=>s.id===c.id));convs=[...saved.map(s=>({...s})),...local];local.forEach(persist);cur=[...convs].sort((a,b)=>b.updated-a.updated)[0];renderSide();renderLog()}
   else convs.filter(c=>c.msgs.length>1).forEach(persist);
-  try{window.GORU_STUDY_LOAD&&GORU_STUDY_LOAD(d,id)}catch(_){}
+  try{window.GORU_STUDY_LOAD&&GORU_STUDY_LOAD(d,id)}catch(_){}try{window.GORU_WRONG_SYNC&&GORU_WRONG_SYNC(d,id)}catch(_){}try{window.GORU_ST_SYNC&&GORU_ST_SYNC(d,id)}catch(_){}
   try{const pf=await d.doc(`data/users/${id}/lists/profile/main`).get();if(pf.exists){PROFILE={...PROFILE,...pf.data()};drawProfile();window.dispatchEvent(new Event('goru-profile-synced'));$('#tgrade').value=PROFILE.grade;topics(false)}else if((PROFILE.subjects||[]).length)saveProfile()}catch(_){}
   try{const sv=await d.doc(`data/users/${id}/lists/csat/main`).get();if(sv.exists&&Array.isArray(sv.data().items)){const it=sv.data().items;SAVED=[...it,...SAVED.filter(x=>!it.some(y=>y.t===x.t&&y.u===x.u))].slice(0,100);try{localStorage.setItem(SVKEY,JSON.stringify(SAVED))}catch(_){}window.dispatchEvent(new Event('goru-saved'))}}catch(_){}
   try{const ps=await d.collection(`data/users/${id}/lists/picks`).get();const rp=ps.docs.map(x=>x.data()).filter(p=>p&&p.id&&p.q);if(rp.length){PICKS=[...rp,...PICKS.filter(p=>!rp.some(r=>r.id===p.id))].slice(0,30);PICKS.forEach(p=>{if(!rp.some(r=>r.id===p.id))d.doc(`data/users/${id}/lists/picks/${p.id}`).set(p).catch(()=>{})});drawRecords()}else PICKS.forEach(p=>d.doc(`data/users/${id}/lists/picks/${p.id}`).set(p).catch(()=>{}))}catch(_){}
@@ -2736,7 +2747,8 @@ const ALLIN={
  js:{t:'수능(정시) 올인',up:['수능 한 시험에 공부를 모을 수 있어요','내신이 이미 많이 떨어졌을 때 역전할 길이에요'],risk:['2028학년도 전체 모집의 80.8%가 수시예요 — 정시 자리는 적어요','재수생과 함께 경쟁해요','주요대 정시도 학생부 반영이 늘고 있어요 (예: 서울대 정시 교과평가 20%→40%)']},
  gg:{t:'내신(교과) 올인',up:['학교 시험에 집중하면 결과가 비교적 분명해요','활동 부담이 적어요'],risk:['5등급제라 1등급(상위 10%) 안에서 차이를 두기 어려워요','수능 최저가 있는 전형이 많아요','서울 주요대 다수는 교과 전형을 졸업예정자만 받아요 — 재수하면 못 써요']},
  jh:{t:'생기부(학종) 올인',up:['진로에 맞는 탐구와 활동이 강점이면 잘 맞아요','내신 숫자만으로 평가받지 않아요'],risk:['내신 성적도 학종 평가에 들어가요','결과 예측이 어렵고 면접이 있는 곳이 많아요','수능을 놓으면 다른 길이 거의 막혀요']}};
-function stPersist(){try{localStorage.setItem(STKEY,JSON.stringify(ST))}catch(_){}}
+function stPersist(){ST.t=Date.now();try{localStorage.setItem(STKEY,JSON.stringify(ST))}catch(_){}if(window.__stD)window.__stD.d.doc(`data/users/${window.__stD.id}/lists/strategy/main`).set({items:[ST]}).catch(()=>{})}
+window.GORU_ST_SYNC=async(d,id)=>{window.__stD={d,id};try{const r=await d.doc(`data/users/${id}/lists/strategy/main`).get();const x=r.exists&&r.data().items&&r.data().items[0];if(x&&x.v&&(x.t||0)>(ST.t||0)){ST={...ST,...x};try{localStorage.setItem(STKEY,JSON.stringify(ST))}catch(_){}try{drawStrategy()}catch(_){}}else if((ST.t||0)>((x&&x.t)||0))stPersist()}catch(_){}};
 function stWeights(){const k=['js','gg','jh'];if(ST.commit){return Object.fromEntries(k.map(x=>[x,x===ST.commit?70:15]))}
   const raw=k.map(x=>ST.v[x]===null?2:ST.v[x]+0.5),sum=raw.reduce((a,b)=>a+b,0);let w=raw.map(r=>Math.max(15,Math.round(r/sum*100)));const d=100-w.reduce((a,b)=>a+b,0);w[w.indexOf(Math.max(...w))]+=d;return Object.fromEntries(k.map((x,i)=>[x,w[i]]))}
 function stAllinCand(){const k=['js','gg','jh'],top=k.filter(x=>ST.v[x]===3),low=k.filter(x=>ST.v[x]!==null&&ST.v[x]===0);return top.length===1&&low.length===2?top[0]:null}
@@ -2885,16 +2897,30 @@ function drawMin(){const M=SD.mocks,sel=$('#minmock'),cur=sel.value;sel.innerHTM
     return `<div class="prow"><div class="t"><b>${esc(c.n)}</b> ${!r?'':r.ok===null?`<span class="note">${esc(r.why)}</span>`:r.ok?'<span class="minok">✓ 충족</span>':'<span class="minno">✕ 미충족</span>'}<small class="note" style="display:block">${esc(cond)}</small>${r&&r.ok!==null?`<small class="note" style="display:block">${r.picked.map(([a,g])=>a+' '+g).join(' + ')} = ${r.sum}${r.ok?` (여유 ${-r.gap})`:r.gap>0?` → 합을 ${r.gap} 줄여야 해요`:''}${!r.hs?' · 한국사 기준 미달':''}</small>`:''}</div><button type="button" class="sbtn" data-ndel="${c.id}">지우기</button></div>`}).join('')}</div>`:'<p class="empty2">조건을 넣으면 여기서 충족 여부를 보여줘요.</p>'}
 $('#minf').addEventListener('submit',e=>{e.preventDefault();const area=[...document.querySelectorAll('.minfs input:checked')].map(i=>i.value);const k=Math.min(+$('#mink').value,area.length);if(!area.length)return;SD.mins.push({id:'c'+Date.now().toString(36),n:$('#minn').value.trim().slice(0,30),area,k,s:+$('#mins').value,tam:$('#mint').value,h:$('#minh').value});sdSave();$('#minn').value='';drawMin()});
 $('#minmock').addEventListener('change',drawMin);$('#minout').addEventListener('click',e=>{const b=e.target.closest('[data-ndel]');if(!b)return;SD.mins=SD.mins.filter(c=>c.id!==b.dataset.ndel);sdSave();drawMin()});
-/* 오답 노트 (사진·문제 그림이 커서 이 기기에만 저장) */
+/* 오답 노트 (사진·문제 그림은 이 기기에만, 글·복습 일정은 계정 동기화) */
 let WR=[],WF='due';const dueIn=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
 async function wLoad(){try{WR=(await FDB.all('w'))||[]}catch(_){WR=[]}WR.sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:a.id<b.id?1:-1);const n=WR.filter(w=>w.due<=todayS()).length;$('#wdue').textContent=n||'';try{$('#kdue').textContent=GORU_DECKDUE()||''}catch(_){}drawWrong();try{if(location.hash==='#today')drawToday()}catch(_){}}
+/* 오답 노트 계정 동기화: 글·정답·복습 일정만 올리고 사진은 이 기기에만 */
+const WSYNC={d:null,id:null};
+const wSlim=w=>{const o={};for(const k in w)if(k!=='img'&&k!=='pimg')o[k]=w[k];o.hasImg=!!(w.img||w.pimg||w.hasImg);return o};
+function wPush(w){if(!WSYNC.d)return;WSYNC.d.doc(`data/users/${WSYNC.id}/lists/wrong/${w.id}`).set(wSlim(w)).catch(()=>{})}
+function wKill(id){if(!WSYNC.d)return;WSYNC.d.doc(`data/users/${WSYNC.id}/lists/wrong/${id}`).set({id,del:1,t:Date.now()}).catch(()=>{})}
+{const _put=FDB.put,_del=FDB.del;FDB.__put=_put;FDB.__del=_del;FDB.put=(o,st)=>{if(st==='w'&&o&&o.id){o.t=Date.now();const r=_put(o,st);Promise.resolve(r).then(()=>wPush(o)).catch(()=>{});return r}return _put(o,st)};
+ FDB.del=(id,st)=>{const r=_del(id,st);if(st==='w')Promise.resolve(r).then(()=>wKill(id)).catch(()=>{});return r}}
+window.GORU_WRONG_SYNC=async(d,id)=>{WSYNC.d=d;WSYNC.id=id;try{const q=await d.collection(`data/users/${id}/lists/wrong`).get();const rem=q.docs.map(x=>x.data()).filter(x=>x&&x.id);
+  const loc=(await FDB.all('w'))||[];const L=new Map(loc.map(w=>[w.id,w]));let ch=0;
+  for(const r of rem){const l=L.get(r.id);if(r.del){if(l){await _wdel(r.id);ch++}continue}
+    if(!l){await _wput({...r});ch++}else if((r.t||0)>(l.t||0)){await _wput({...r,img:l.img,pimg:l.pimg});ch++}}
+  const R=new Map(rem.map(r=>[r.id,r]));for(const l of loc){const r=R.get(l.id);if(!r||(!r.del&&(l.t||0)>(r.t||0)))wPush(l)}
+  if(ch)wLoad()}catch(_){}};
+const _wput=o=>FDB.__put?FDB.__put(o,'w'):null,_wdel=id=>FDB.__del?FDB.__del(id,'w'):null;
 window.GORU_WADD=async list=>{let n=0;for(const x of list){await FDB.put({id:'w'+Date.now().toString(36)+(n++),added:todayS(),due:dueIn(1),step:0,...x},'w').catch(()=>{})}await wLoad();return n};
 function drawWrong(){const subs=[...new Set(WR.map(w=>w.sub))];const sf=$('#wsubf'),cv=sf.value;sf.innerHTML='<option value="">모든 과목</option>'+subs.map(s=>`<option>${esc(s)}</option>`).join('');sf.value=subs.includes(cv)?cv:'';
   document.querySelectorAll('[data-wf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.wf===WF));
   const L=WR.filter(w=>(WF==='all'||w.due<=todayS())&&(!sf.value||w.sub===sf.value));
   $('#wlist').innerHTML=L.length?L.slice(0,60).map(w=>`<div class="wcard" data-w="${w.id}"><b>${esc(w.sub)}${w.src?' · '+esc(w.src):''}${w.no?' '+esc(String(w.no))+'번':''}</b> <small class="note">넣은 날 ${esc(w.added)} · 다음 복습 ${esc(w.due)}${w.why?' · '+esc(w.why):''}${w.my?' · 내 답 '+esc(String(w.my)):''}</small>
     ${w.pimg?`<details><summary>지문 보기</summary><img class="qimg" alt="지문" src="data:image/jpeg;base64,${w.pimg}"></details>`:w.passage&&w.passage.trim()?`<details><summary>지문 보기</summary><div class="psgb" style="white-space:pre-wrap">${esc(w.passage.slice(0,6000))}</div></details>`:''}
-    ${w.img?`<img class="qimg" alt="문제" src="${w.img.startsWith('data:')?w.img:'data:image/jpeg;base64,'+w.img}">`:''}${w.q?`<p style="white-space:pre-wrap">${esc(w.q)}</p>`:''}${w.choices&&w.choices.length?`<p>${w.choices.map((c,i)=>'①②③④⑤'[i]+' '+esc(c)).join('<br>')}</p>`:''}${w.memo?`<p class="note" style="white-space:pre-wrap">${esc(w.memo)}</p>`:''}
+    ${w.img?`<img class="qimg" alt="문제" src="${w.img.startsWith('data:')?w.img:'data:image/jpeg;base64,'+w.img}">`:w.hasImg?'<p class="note">📷 문제 사진은 처음 넣은 기기에만 있어요.</p>':''}${w.q?`<p style="white-space:pre-wrap">${esc(w.q)}</p>`:''}${w.choices&&w.choices.length?`<p>${w.choices.map((c,i)=>'①②③④⑤'[i]+' '+esc(c)).join('<br>')}</p>`:''}${w.memo?`<p class="note" style="white-space:pre-wrap">${esc(w.memo)}</p>`:''}
     <details><summary>정답 보기</summary><p><b>${esc(w.answer?(w.mc&&/^[1-5]$/.test(String(w.answer))?'①②③④⑤'[+w.answer-1]:String(w.answer)):'(정답 없음)')}</b>${w.exp?' — '+esc(w.exp.slice(0,1500)):''}</p></details>
     <div class="wact"><button type="button" class="sbtn" data-wr="ok">다시 풀어서 맞힘</button><button type="button" class="sbtn" data-wr="no">또 틀림</button><select data-wwhy aria-label="틀린 이유">${['','개념 부족','계산 실수','문제 잘못 읽음','시간 부족','찍음','기타'].map(o=>`<option ${o===(w.why||'')?'selected':''} value="${o}">${o||'틀린 이유'}</option>`).join('')}</select><button type="button" class="sbtn" data-wr="del">지우기</button></div></div>`).join(''):`<p class="empty2">${WF==='due'?'오늘 다시 풀 문제가 없어요.':'오답 노트가 비어 있어요.'}</p>`}
 $('#st-wrong').addEventListener('click',async e=>{const f=e.target.closest('[data-wf]');if(f){WF=f.dataset.wf;drawWrong();return}const b=e.target.closest('[data-wr]');if(!b)return;const w=WR.find(x=>x.id===b.closest('[data-w]').dataset.w);if(!w)return;
@@ -3063,6 +3089,7 @@ function initSel(){$('#gscale').value=String(HI());$('#gprov').value=G().prov||'
 initSel();fillRows();drawG();
 window.addEventListener('goru-sd-synced',()=>{SD.grades=SD.grades||[];SD.gset=SD.gset||{scale:5};initSel();drawG()});
 window.GORU_DRAWG=drawG;
+window.GORU_NEXTPRED=()=>{const A=sorted().map(avgG).filter(v=>v!=null);if(!A.length)return null;const p=goruPredict(A,{lo:1,hi:HI(),low:true,ratio:studyRatio('gg')});return {label:nextLabel(),v:f2(p.v),lo:f2(p.lo),hi:f2(p.hi),trend:p.trend,last:f2(A[A.length-1])}};
 })();
 
 /* ===== 모의고사 다음 예상 ===== */
@@ -3285,11 +3312,34 @@ function drawToday(){const T=todayS(),d=new Date();$('#tdh').textContent=`오늘
   $('#td-review').innerHTML=`<h3>오늘 다시 볼 것</h3><div class="tdrow"><span class="dd">${wd}</span>오답 노트 문제 <a href="#study" data-gost="wrong">풀기</a></div><div class="tdrow"><span class="dd">${kd}</span>암기 카드 <a href="#study" data-gost="deck">외우기</a></div>`;
   const mon=new Date(d);mon.setDate(d.getDate()-((d.getDay()+6)%7));const days=[...Array(7)].map((_,i)=>{const x=new Date(mon);x.setDate(mon.getDate()+i);return ymd(x)});const per=days.map(x=>SD.sess.filter(s=>s.d===x).reduce((a,s)=>a+s.ms,0)/60000),tot=per.reduce((a,b)=>a+b,0),mx=Math.max(30,...per);
   $('#td-week').innerHTML=`<h3>이번 주 공부 <a href="#study" data-gost="friend" style="font-size:13px;font-weight:600">친구와 비교</a></h3><p class="tdbig">${tot<1?'0분':fmin(tot)}</p><div class="tdbars">${per.map((m,i)=>`<span title="${'월화수목금토일'[i]} ${fmin(m)}"><i style="height:${Math.round(m/mx*48)+2}px${days[i]===T?';background:var(--claret)':''}"></i><small>${'월화수목금토일'[i]}</small></span>`).join('')}</div><div class="tbtns"><button type="button" class="go" data-tdsw style="padding:0 16px">${SW.run?'스톱워치 보기':'스톱워치 시작'}</button><a href="#study" data-gost="sw" class="sbtn">타이머</a></div>`;
-  const wk=weakList().slice(0,3);$('#td-weak').innerHTML=`<h3>약점 단원</h3>${wk.length?wk.map(g=>`<div class="tdrow"><span class="dd">${g.n?Math.round(g.rate*100)+'%':g.w+'개'}</span>${esc(g.sub)} ${esc(g.u)}${g.sub==='수학'?` <button type="button" class="sbtn" data-wpr="${esc(g.u)}">풀기</button>`:''}</div>`).join(''):'<p class="note">문제지를 채점하면 많이 틀린 단원이 여기 나와요.</p>'}`}
+  const wk=weakList().slice(0,3);$('#td-weak').innerHTML=`<h3>약점 단원</h3>${wk.length?wk.map(g=>`<div class="tdrow"><span class="dd">${g.n?Math.round(g.rate*100)+'%':g.w+'개'}</span>${esc(g.sub)} ${esc(g.u)}${g.sub==='수학'?` <button type="button" class="sbtn" data-wpr="${esc(g.u)}">풀기</button>`:''}</div>`).join(''):'<p class="note">문제지를 채점하면 많이 틀린 단원이 여기 나와요.</p>'}`;
+  /* 인강 · 다음 시험 예상 · 메모 */
+  const LC=(SD.lecs||[]).filter(l=>l.done<l.total),wkS=(()=>{const x=new Date(mon);return ymd(x)})(),wdn=l=>(l.log||[]).filter(x=>x.d>=wkS).reduce((a,x)=>a+x.n,0);
+  $('#td-lec').innerHTML=`<h3>이번 주 인강</h3>${LC.length?LC.slice(0,4).map(l=>`<div class="tdrow"><span class="dd">${wdn(l)}${l.goal?'/'+l.goal:''}</span>${esc(l.name)} <small class="note">${l.done}/${l.total}강</small></div>`).join('')+`<a href="#study" data-gost="lec">인강 열기</a>`:'<p class="note">등록한 강좌가 없어요. <a href="#study" data-gost="lec">인강 등록</a></p>'}`;
+  const NP=window.GORU_NEXTPRED?GORU_NEXTPRED():null;
+  $('#td-pred').innerHTML=`<h3>다음 시험 예상</h3>${NP?`<p class="tdbig">${NP.v}등급</p><p class="note">${esc(NP.label)} · 지난 ${NP.last} → 예상 ${NP.lo}~${NP.hi} ${NP.trend==='up'?'▲':NP.trend==='down'?'▼':'—'}</p><a href="#grades">성적 보기</a>`:'<p class="note">내신 성적을 넣으면 다음 시험 예상이 나와요. <a href="#grades">성적 넣기</a></p>'}`;
+  const MM=(SD.memos||[]).filter(m=>(m.txt||'').trim()).sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,3);
+  $('#td-memo').innerHTML=`<h3>최근 메모</h3>${MM.length?MM.map(m=>`<div class="tdrow tdmemo">${esc(m.txt.split('\n')[0].slice(0,40))}</div>`).join(''):'<p class="note">떠오르는 걸 바로 적어 두세요.</p>'}<a href="#memo">메모장 열기</a>`;
+  /* 시험 기간 모드 */
+  const EX=SD.plans.flatMap(p=>p.subs.filter(x=>x.date>=T).map(x=>({p,s:x,d:dleft(x.date)}))).sort((a,b)=>a.d-b.d);const near=EX.find(x=>x.d<=14);
+  let off='';try{off=localStorage.getItem('goru-exammode-off')||''}catch(_){}
+  const sec=$('#tab-today'),on=near&&off!==near.p.id;sec.classList.toggle('exammode',!!on);
+  if(near&&on){const P=near.p,tk=P.tasks,dn=tk.filter(t=>t.done).length,late=tk.filter(t=>!t.done&&t.d<T).length,todayT=tk.filter(t=>t.d===T),todo=todayT.filter(t=>!t.done).length,pc=tk.length?Math.round(dn/tk.length*100):0;
+    const subs=P.subs.filter(x=>x.date>=T).sort((a,b)=>a.date<b.date?-1:1);
+    $('#td-exam').innerHTML=`<div class="exbanner"><div class="exhead"><b>시험 기간</b> · ${esc(P.name)} <span class="exd">${dlabel(near.d)}</span><button type="button" class="sbtn" data-exoff="${P.id}">보통 화면으로</button></div>
+      <div class="lbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}" aria-label="시험 계획 진행"><span style="width:${pc}%"></span></div>
+      <p class="note">계획 ${dn}/${tk.length}개 끝냄 (${pc}%)${late?` · <b>밀린 할 일 ${late}개</b>`:''} · 오늘 남은 할 일 ${todo}개</p>
+      <div class="exsubs">${subs.map(x=>`<span class="exsub"><b>${esc(x.sub)}</b> ${dlabel(dleft(x.date))}</span>`).join('')}</div>
+      <p class="note">${near.d<=1?'내일이 시험이에요. 새 내용보다 오답 노트와 암기 카드로 총복습하고 일찍 자요.':near.d<=3?'마지막 3일이에요. 오답 노트·암기 카드를 먼저 끝내고, 시험 계획의 총복습을 지켜요.':'오늘 할 일을 먼저 끝내고, 남는 시간에 밀린 할 일을 채워요. 스톱워치는 내신 공부로 켜 두세요.'}</p></div>`;
+    $('#tdlead').textContent=`${P.name}까지 ${near.d}일 남았어요. 오늘은 시험 공부 중심으로 보여 드려요.`}
+  else{$('#td-exam').innerHTML=near&&!on?`<p class="note"><button type="button" class="sbtn" data-exon>시험 기간 화면 다시 켜기</button></p>`:'';$('#tdlead').textContent='오늘 할 일, 다시 볼 문제와 카드, 이번 주 공부 시간을 한 화면에 모았어요.'}
+}
 window.drawToday=drawToday;
 $('#tab-today').addEventListener('change',e=>{const c=e.target.closest('[data-tdt]');if(!c)return;for(const p of SD.plans){const t=p.tasks.find(x=>x.id===c.dataset.tdt);if(t){t.done=c.checked;sdSave();break}}drawToday()});
 $('#tab-today').addEventListener('click',e=>{const g=e.target.closest('[data-gost]');if(g){e.preventDefault();location.hash='#study';setTimeout(()=>stShow(g.dataset.gost),30);return}
   if(e.target.closest('[data-goplan]')){e.preventDefault();location.hash='#study';setTimeout(()=>stShow('plan'),30);return}
+  const xo=e.target.closest('[data-exoff]');if(xo){try{localStorage.setItem('goru-exammode-off',xo.dataset.exoff)}catch(_){}drawToday();return}
+  if(e.target.closest('[data-exon]')){try{localStorage.removeItem('goru-exammode-off')}catch(_){}drawToday();return}
   if(e.target.closest('[data-tdsw]')){location.hash='#study';setTimeout(()=>{stShow('sw');if(!SW.run)swToggle()},30)}});
 addEventListener('hashchange',()=>{if(location.hash==='#today')drawToday()});
 drawDeckModes();drawPlans();drawDecks();if(location.hash==='#today'||!location.hash)drawToday();
