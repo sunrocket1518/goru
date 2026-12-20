@@ -1,5 +1,5 @@
 // 고루 서비스 워커: 화면은 저장해 두고 바로 열고, 도구 데이터는 항상 최신을 먼저 받아요.
-const CACHE='goru-1857eaa461';
+const CACHE='goru-26886a6538';
 const SHELL=['./','./index.html','./data.json','./bank.json','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 // 처음 설치면 바로 켜지고, 업데이트면 페이지에서 '바로 적용'을 누를 때 바뀌어요
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.registration.active?null:self.skipWaiting()))});

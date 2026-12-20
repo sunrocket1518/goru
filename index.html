@@ -936,6 +936,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 
 <style>
 .gtpane{margin-top:6px}
+.ostat{display:flex;gap:4px;align-items:flex-end;height:120px;margin:8px 0}.ostat div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:10px}.ostat span{display:block;width:70%;background:var(--accent,#0d7680);border-radius:3px 3px 0 0}
 .scpane{margin-top:6px}
 .ttwrap{overflow-x:auto}.ttgrid{border-collapse:collapse;min-width:520px;width:100%;max-width:760px}.ttgrid th,.ttgrid td{border:1px solid var(--line);padding:2px;text-align:center;font-size:14px}.ttgrid th.today,.ttgrid td.today{background:color-mix(in srgb,var(--accent,#0d7680) 12%,transparent)}.ttgrid input{width:100%;min-width:64px;border:0;background:transparent;text-align:center;padding:6px 2px;font:inherit}
 .lnrow{display:grid;grid-template-columns:110px 1fr 1fr auto;gap:6px;align-items:center;margin:6px 0}.lnrow b{font-size:15px}@media (max-width:640px){.lnrow{grid-template-columns:1fr}}
@@ -1259,6 +1260,8 @@ body.xmon{overflow:hidden}
     <li>브라우저 기록을 지우면 이 기기에 저장된 고루 데이터도 지워질 수 있어요. 아래에서 미리 백업해 두세요.</li></ul>
   <div class="tbtns"><button type="button" class="sbtn" id="bkexport">내 데이터 백업 (파일 저장)</button><label class="sbtn" style="display:inline-flex;align-items:center;cursor:pointer">백업 파일로 복원<input type="file" id="bkimport" accept=".json" hidden></label><button type="button" class="rm" id="bkwipe">이 기기의 고루 데이터 전부 지우기</button></div>
   <p class="note" id="bkmsg" aria-live="polite"></p>
+  <div id="anabox" hidden></div>
+  <div id="ownstats"></div>
 </div></section>
 
 <section class="band panel" id="tab-browse"><div class="wrap">
@@ -1915,6 +1918,20 @@ async function fbLoad(){if(FBA)return;const base='https://www.gstatic.com/fireba
   FBA.onAuthStateChanged(u=>{if(!u&&AUTH.on&&FB_ON){AUTH.on=false;AUTH.name='';UID=null;UDB=null;try{drawWho()}catch(_){}try{loginMsg('로그인이 풀렸어요. 다시 로그인하면 기록이 이어져요.')}catch(_){}}})}
 // 로그인 버튼을 누르자마자 팝업을 열 수 있게, 화면이 뜬 뒤 로그인 도구를 미리 받아 둬요
 if(FB_ON)addEventListener('load',()=>{(window.requestIdleCallback||setTimeout)(()=>fbLoad().catch(()=>{}),{timeout:3000})});
+/* 하루 방문 수: 기기마다 하루 한 번 +1 (개인정보 없이 숫자만) */
+const GA_ID='';const anaOff=()=>{try{return localStorage.getItem('goru-ana-off')==='1'}catch(_){return false}};
+const dKey=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
+if(FB_ON)addEventListener('load',()=>setTimeout(async()=>{if(anaOff())return;const d=dKey();try{if(localStorage.getItem('goru-visit-day')===d)return}catch(_){return}
+  try{await fbLoad();await FBS.collection('stats').doc(d).set({n:firebase.firestore.FieldValue.increment(1)},{merge:true});localStorage.setItem('goru-visit-day',d)}catch(_){}},5000));
+/* Google Analytics (공개 주소에서만, 끌 수 있음) */
+if(FB_ON&&GA_ID&&!anaOff()){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA_ID,{anonymize_ip:true});addEventListener('load',()=>{const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(sc)});addEventListener('hashchange',()=>{try{gtag('event','page_view',{page_location:location.href,page_title:location.hash.slice(1)||'home'})}catch(_){}})}
+if(FB_ON){const ab=document.getElementById('anabox');if(ab){ab.hidden=false;ab.innerHTML=`<p class="note">방문 통계: 고루를 더 좋게 만들려고 <b>하루 방문 수</b>(기기마다 하루 한 번, 숫자만)${GA_ID?'와 <b>Google Analytics</b>(어떤 탭을 많이 쓰는지, 기기 종류 등. 쿠키를 써요)':''}를 모아요. 이름·이메일·공부 기록은 들어가지 않아요.</p><label class="ck" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="anaoff" ${anaOff()?'checked':''}> 이 기기에서는 방문 통계 보내지 않기</label>`;
+  document.getElementById('anaoff').addEventListener('change',e=>{try{e.target.checked?localStorage.setItem('goru-ana-off','1'):localStorage.removeItem('goru-ana-off')}catch(_){}const m=document.getElementById('bkmsg');if(m)m.textContent=e.target.checked?'이 기기에서는 방문 통계를 보내지 않아요. (새로고침하면 적용돼요)':'방문 통계를 다시 보내요.'})}}
+/* 운영자만: 최근 14일 방문 수 (보안 규칙이 운영자 계정만 읽게 막아요) */
+window.GORU_OWNSTATS=async()=>{const box=document.getElementById('ownstats');if(!FB_ON||!box||!FBS)return;const days=[];for(let i=13;i>=0;i--){const t=new Date();t.setDate(t.getDate()-i);days.push(`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`)}
+  try{const first=await FBS.collection('stats').doc(days[13]).get();const v=[];for(const d of days){const x=d===days[13]?first:await FBS.collection('stats').doc(d).get();v.push(x.exists?(x.data().n||0):0)}const mx=Math.max(1,...v);
+    box.innerHTML=`<h3>운영자 보기 · 최근 14일 방문 (기기 수)</h3><div class="ostat">${v.map((n,i)=>`<div title="${days[i]} ${n}"><span style="height:${Math.round(n/mx*80)+2}px"></span><small>${n}</small><small>${days[i].slice(8)}</small></div>`).join('')}</div><p class="note">합계 ${v.reduce((a,c)=>a+c,0)} · 로그인 없이 온 사람도 포함해요.</p>`}catch(_){box.innerHTML=''}};
+
 function fbWrap(fs){const pack=o=>({j:JSON.stringify(o),t:Date.now()}),un=x=>{const v=x.data();if(v&&typeof v.j==='string'){try{return JSON.parse(v.j)}catch(_){return null}}return v};
   return {doc:p=>{const r=fs.doc(p);return {get:async()=>{const x=await r.get();return {exists:x.exists,id:x.id,data:()=>un(x)}},set:o=>r.set(pack(o)),delete:()=>r.delete()}},
     collection:p=>({get:async()=>{const q=await fs.collection(p).get();return {docs:q.docs.map(x=>({id:x.id,exists:true,data:()=>un(x)}))}}})}}
@@ -1963,7 +1980,7 @@ async function doLogin(interactive){try{
   const saved=snap.docs.map(x=>x.data()).filter(c=>c&&c.id&&Array.isArray(c.msgs));
   if(saved.length){const local=convs.filter(c=>c.msgs.length>1&&!saved.some(s=>s.id===c.id));convs=[...saved.map(s=>({...s})),...local];local.forEach(persist);cur=[...convs].sort((a,b)=>b.updated-a.updated)[0];renderSide();renderLog()}
   else convs.filter(c=>c.msgs.length>1).forEach(persist);
-  try{window.GORU_STUDY_LOAD&&GORU_STUDY_LOAD(d,id)}catch(_){}try{window.GORU_WRONG_SYNC&&GORU_WRONG_SYNC(d,id)}catch(_){}try{window.GORU_ST_SYNC&&GORU_ST_SYNC(d,id)}catch(_){}
+  try{window.GORU_STUDY_LOAD&&GORU_STUDY_LOAD(d,id)}catch(_){}try{window.GORU_WRONG_SYNC&&GORU_WRONG_SYNC(d,id)}catch(_){}try{window.GORU_ST_SYNC&&GORU_ST_SYNC(d,id)}catch(_){}try{window.GORU_OWNSTATS&&GORU_OWNSTATS()}catch(_){}
   try{const pf=await d.doc(`data/users/${id}/lists/profile/main`).get();if(pf.exists){PROFILE={...PROFILE,...pf.data()};drawProfile();window.dispatchEvent(new Event('goru-profile-synced'));$('#tgrade').value=PROFILE.grade;topics(false)}else if((PROFILE.subjects||[]).length)saveProfile()}catch(_){}
   try{const sv=await d.doc(`data/users/${id}/lists/csat/main`).get();if(sv.exists&&Array.isArray(sv.data().items)){const it=sv.data().items;SAVED=[...it,...SAVED.filter(x=>!it.some(y=>y.t===x.t&&y.u===x.u))].slice(0,100);try{localStorage.setItem(SVKEY,JSON.stringify(SAVED))}catch(_){}window.dispatchEvent(new Event('goru-saved'))}}catch(_){}
   try{const ps=await d.collection(`data/users/${id}/lists/picks`).get();const rp=ps.docs.map(x=>x.data()).filter(p=>p&&p.id&&p.q);if(rp.length){PICKS=[...rp,...PICKS.filter(p=>!rp.some(r=>r.id===p.id))].slice(0,30);PICKS.forEach(p=>{if(!rp.some(r=>r.id===p.id))d.doc(`data/users/${id}/lists/picks/${p.id}`).set(p).catch(()=>{})});drawRecords()}else PICKS.forEach(p=>d.doc(`data/users/${id}/lists/picks/${p.id}`).set(p).catch(()=>{}))}catch(_){}
