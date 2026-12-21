@@ -86,12 +86,13 @@ details.more summary::-webkit-details-marker{display:none}details.more[open] sum
   <a class="logo" href="#recommend" id="logo" aria-label="고루 홈으로">고루<span>정보를 골고루</span></a>
   <nav class="tabs" aria-label="주요 메뉴"><a href="#today">오늘</a><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로 가이드</a><a href="#strategy">입시 전략</a><a href="#study">공부 기록</a><a href="#interview">면접 준비</a><a href="#csat">수능 대비</a><a href="#box">내 보관함</a></nav>
   <span class="curtab" id="curtab"></span>
+  <button type="button" class="qfbtn" id="qfbtn" aria-label="빠른 찾기 (Ctrl+K)" title="빠른 찾기 (Ctrl+K)">🔍</button>
   <button type="button" class="burger" id="burger" aria-label="전체 메뉴" aria-expanded="false"><span></span><span></span><span></span></button>
   <div class="who" id="who"><button type="button" class="login">로그인</button><div id="loginnote" hidden>Claude 안에서 고루를 열면 Claude 계정으로 자동 로그인돼서 대화가 내 계정에 저장돼요. 이 주소(GitHub)의 자체 로그인은 준비 중이라, 지금은 대화가 이 기기에만 저장돼요.</div></div>
 </div>
 <nav class="drawer" id="drawer" aria-label="전체 메뉴" hidden>
   <p class="dh">메뉴</p>
-  <div class="dlist" id="dlist"><a href="#today">오늘</a><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로별 시작 가이드</a><a href="#strategy">정시·수시 전략</a><a href="#study">스톱워치·타이머·음악</a><a href="#interview">면접 준비</a><a href="#record">세특 초안 도우미</a><a href="#csat">수능 대비</a><a href="#naesin">내신 대비</a><a href="#school">학교 생활 (시간표·수행·급식)</a><a href="#grades">내신 성적·수시 추천</a><a href="#perfect">수능 만점자 공부법</a><a href="#memo">메모장</a>
+  <div class="dlist" id="dlist"><a href="#today">오늘</a><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로별 시작 가이드</a><a href="#strategy">정시·수시 전략</a><a href="#study">스톱워치·타이머·음악</a><a href="#interview">면접 준비</a><a href="#record">세특 초안 도우미</a><a href="#csat">수능 대비</a><a href="#naesin">내신 대비</a><a href="#school">학교 생활 (시간표·수행·급식)</a><a href="#recommend" data-gopick>AI 도구 고르기</a><a href="#policy">개인정보처리방침</a><a href="#grades">내신 성적·수시 추천</a><a href="#perfect">수능 만점자 공부법</a><a href="#memo">메모장</a>
   <hr><a href="#box">내 보관함</a><a href="#timeline">내 활동 기록</a><a href="#dday">D-day·마감 알림</a><a href="#browse">정보 목록</a><a href="#myinfo">내 학년·과목 설정·테마</a><a href="#" class="fbopen">의견 보내기 (베타)</a><a href="#how">업데이트 구조·신고</a><a href="#pricing">요금제·내 데이터</a><a href="#submit">정보 등록</a><hr><a href="#" id="installApp">홈 화면에 추가 (앱처럼 쓰기)</a></div>
   <div class="dacct" id="dacct"></div>
 </nav></header>
@@ -250,6 +251,14 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
     </div>
   </div>
   <p class="note" style="margin-top:14px">학생용 도구는 직접 확인한 실제 정보예요(이름 옆 ↗를 누르면 바로 열려요). 대회·진로체험·메이커 공간 일부도 공식 페이지로 확인한 실제 정보이고, '예시' 표시가 붙은 지원사업·공간은 가상의 예시예요. 채팅은 기본 챗봇(베타)이 답하고, 원하면 내 AI 계정을 연결할 수 있어요.</p>
+<section class="pickbox" id="pickbox" aria-labelledby="pickh"><h3 id="pickh">무엇을 써야 할지 모르겠다면: AI 도구 고르기</h3>
+  <p class="note">세 가지만 고르면 딱 맞는 도구 3~5개를 이유와 함께 추천해요.</p>
+  <form class="form" id="pickf" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+   <label>무엇을 하려고 해요?<select id="pickwhat"><option value="research">자료 조사·논문 찾기</option><option value="write">글쓰기·보고서</option><option value="slides">발표 자료·디자인</option><option value="video">영상 만들기</option><option value="code">코딩·앱 만들기</option><option value="study">공부·암기·문제 풀이</option><option value="data">데이터·그래프·실험 분석</option><option value="lang">번역·영어</option></select></label>
+   <label>얼마나 써 봤어요?<select id="picklvl"><option value="new">처음이에요</option><option value="mid">조금 써 봤어요</option><option value="pro">잘 써요</option></select></label>
+   <div style="display:flex;gap:8px;align-items:center;align-self:end;min-height:44px"><input type="checkbox" id="pickfree" checked style="width:20px;height:20px"><label for="pickfree" style="display:inline">무료만</label></div>
+   <button class="go" style="padding:0 18px;align-self:end">추천받기</button></form>
+  <div id="pickout" aria-live="polite"></div></section>
 </div></section>
 
 <style>
@@ -936,6 +945,12 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 
 <style>
 .gtpane{margin-top:6px}
+.agegate{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}.agebox{background:var(--paper);color:var(--ink);border-radius:14px;padding:18px 20px;max-width:440px;box-shadow:0 10px 40px rgba(0,0,0,.3)}.agebox h3{margin-top:0}
+.qfbtn{background:none;border:1px solid var(--line);border-radius:999px;min-width:40px;height:36px;cursor:pointer;font-size:16px;color:inherit}
+.qfind{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.35);display:flex;justify-content:center;align-items:flex-start;padding:12vh 12px 0}.qfbox{background:var(--paper);color:var(--ink);border-radius:14px;padding:12px;width:min(560px,100%);box-shadow:0 10px 40px rgba(0,0,0,.3)}.qfbox input{width:100%;font-size:18px;padding:10px 12px}.qfbox ul{list-style:none;margin:8px 0 0;padding:0;max-height:50vh;overflow:auto}.qfbox li{padding:9px 12px;border-radius:8px;cursor:pointer}.qfbox li[aria-selected=true]{background:color-mix(in srgb,var(--accent,#0d7680) 15%,transparent)}
+.pickbox{margin-top:26px;border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:var(--paper)}.pickbox h3{margin-top:0}.pickl{padding-left:22px;line-height:1.6}.pickl li{margin:8px 0}.pickfirst{background:var(--accent,#0d7680);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px}
+.policy h3{margin-top:22px}.policy ul{line-height:1.8;padding-left:20px}
+
 .ostat{display:flex;gap:4px;align-items:flex-end;height:120px;margin:8px 0}.ostat div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:10px}.ostat span{display:block;width:70%;background:var(--accent,#0d7680);border-radius:3px 3px 0 0}
 .scpane{margin-top:6px}
 .ttwrap{overflow-x:auto}.ttgrid{border-collapse:collapse;min-width:520px;width:100%;max-width:760px}.ttgrid th,.ttgrid td{border:1px solid var(--line);padding:2px;text-align:center;font-size:14px}.ttgrid th.today,.ttgrid td.today{background:color-mix(in srgb,var(--accent,#0d7680) 12%,transparent)}.ttgrid input{width:100%;min-width:64px;border:0;background:transparent;text-align:center;padding:6px 2px;font:inherit}
@@ -1108,6 +1123,42 @@ body.xmon{overflow:hidden}
 </div></section>
 <div id="xmov" class="xmov" hidden tabindex="-1" role="dialog" aria-label="수능 실전 모드"><div class="xmin"><p class="xmstep" id="xmstep"></p><p class="xmnow" id="xmnow"></p><p class="xmtime" id="xmtime" aria-live="off"></p><div class="xmbarw"><span id="xmbar"></span></div><p class="xmnext" id="xmnext"></p><div class="tbtns" style="justify-content:center"><button type="button" class="sbtn" id="xmpause">잠깐 멈춤</button><button type="button" class="sbtn" id="xmskip">다음으로 넘기기</button><button type="button" class="rm" id="xmstop">끝내기</button></div></div></div>
 <div id="wprint" class="wprint" aria-hidden="true"></div>
+<section class="band panel" id="tab-policy"><div class="wrap policy">
+  <h2>개인정보처리방침</h2>
+  <p class="note">시행일: 2026년 12월 21일 · 고루(정보를 골고루)</p>
+  <p>고루는 학생이 꿈을 찾고 공부를 이어 가도록 돕는 무료 사이트예요. 필요한 만큼만 모으고, 모은 정보는 그 학생을 돕는 데만 써요.</p>
+
+  <h3>1. 어떤 정보를 모으나요?</h3>
+  <ul>
+    <li><b>로그인하지 않으면:</b> 공부 기록·메모·성적 등 내가 넣은 모든 내용이 <b>이 기기의 브라우저</b>에만 저장되고 고루로 보내지지 않아요.</li>
+    <li><b>구글로 로그인하면 (공개 주소):</b> 구글 계정의 이름·이메일·고유 번호와, 내가 넣은 기록(공부 시간, 오답 글, 성적, 메모, 시간표, 수행평가 등)을 내 계정 칸에 저장해요. 오답 사진과 보관함에 올린 파일 원본은 저장하지 않아요.</li>
+    <li><b>Claude 안에서 쓰면:</b> Claude 계정으로 로그인되고, 기록은 내 Claude 계정의 저장 공간에 저장돼요.</li>
+    <li><b>친구 그룹에 들어가면:</b> 내가 정한 별명, 이번 주 공부 시간, 지금 공부 중인 과목만 같은 그룹 친구에게 보여요.</li>
+    <li><b>방문 통계 (공개 주소):</b> 날짜별 방문 기기 수(숫자만)와 Google Analytics 정보(쿠키, 기기·브라우저 종류, 대략적인 지역, 본 화면). IP는 익명으로 처리하고, 이름·이메일·기록은 들어가지 않아요.</li>
+  </ul>
+
+  <h3>2. 왜 모으나요?</h3>
+  <ul><li>내 기록을 다른 기기에서도 이어 쓰게 하려고</li><li>친구 그룹 기능을 위해</li><li>어떤 기능이 많이 쓰이는지 알고 고루를 더 좋게 만들려고</li></ul>
+  <p>광고나 판매에 쓰지 않고, 다른 사람에게 팔거나 넘기지 않아요.</p>
+
+  <h3>3. 누구의 서비스를 쓰나요? (처리 위탁)</h3>
+  <ul><li>Google Firebase: 로그인과 기록 저장 (서버 위치: 서울)</li><li>Google Analytics: 방문 통계 (데이터 공유 설정은 모두 껐어요)</li><li>Anthropic(Claude): Claude 안에서 쓸 때의 로그인·저장</li><li>내가 연결한 AI: 'AI로 정리하기' 같은 AI 버튼을 누를 때만 그 내용이 보내져요</li></ul>
+
+  <h3>4. 얼마나 보관하나요?</h3>
+  <p>내 계정 기록은 내가 지울 때까지 보관하고, 지우면 바로 없어져요. Google Analytics 정보는 2개월이 지나면 자동으로 지워져요.</p>
+
+  <h3>5. 만 14세 미만 학생</h3>
+  <p>개인정보 보호법에 따라 만 14세 미만은 보호자 동의 없이 개인정보를 모을 수 없어요. 그래서 고루는 만 14세 미만 학생에게 <b>로그인과 방문 통계를 끄고</b>, 모든 기록을 그 기기에만 저장하는 방식으로 서비스해요. 기능은 똑같이 쓸 수 있어요.</p>
+  <p>지금 나이 설정: <b id="agenow2"></b> <button type="button" class="sbtn" data-ageset="14+">만 14세 이상</button> <button type="button" class="sbtn" data-ageset="u14">만 14세 미만</button></p>
+
+  <h3>6. 내 권리</h3>
+  <ul><li><b>보기·옮기기:</b> 내 보관함의 '내 데이터 백업'으로 언제든 파일로 받을 수 있어요.</li><li><b>지우기:</b> 이 기기 데이터는 '이 기기의 고루 데이터 전부 지우기', 계정 기록은 아래 버튼으로 지워요.</li><li><b>방문 통계 거부:</b> 내 보관함의 '이 기기에서는 방문 통계 보내지 않기'를 켜면 돼요.</li></ul>
+  <div class="tbtns" id="delacctbox" hidden><button type="button" class="rm" id="delacct">내 계정과 저장된 기록 모두 지우기</button><span class="note" id="delacctmsg" aria-live="polite"></span></div>
+
+  <h3>7. 문의</h3>
+  <p>개인정보에 관한 문의나 삭제 요청은 화면의 <b>'의견'</b> 버튼으로 보내 주세요. 운영자: 고루 운영팀 (학생 개발자)</p>
+  <p class="note">이 방침이 바뀌면 이 페이지에 시행일과 함께 알려요.</p>
+</div></section>
 <section class="band panel" id="tab-today"><div class="wrap">
   <h2 id="tdh">오늘</h2>
   <div id="td-exam"></div>
@@ -1260,6 +1311,7 @@ body.xmon{overflow:hidden}
     <li>브라우저 기록을 지우면 이 기기에 저장된 고루 데이터도 지워질 수 있어요. 아래에서 미리 백업해 두세요.</li></ul>
   <div class="tbtns"><button type="button" class="sbtn" id="bkexport">내 데이터 백업 (파일 저장)</button><label class="sbtn" style="display:inline-flex;align-items:center;cursor:pointer">백업 파일로 복원<input type="file" id="bkimport" accept=".json" hidden></label><button type="button" class="rm" id="bkwipe">이 기기의 고루 데이터 전부 지우기</button></div>
   <p class="note" id="bkmsg" aria-live="polite"></p>
+  <p class="note"><a href="#policy">개인정보처리방침</a> · 나이 설정: <span id="agenow"></span> <button type="button" class="sbtn" id="agechg">바꾸기</button></p>
   <div id="anabox" hidden></div>
   <div id="ownstats"></div>
 </div></section>
@@ -1360,8 +1412,8 @@ footer{padding:24px max(5vw,16px);font-size:13px;color:var(--mute)}
 <script>
 {
 /* ---------- 탭 ---------- */
-const TABS=['school','grades','memo','perfect','today','pricing','recommend','topics','roadmap','strategy','study','interview','record','timeline','csat','naesin','box','dday','browse','myinfo','how','submit'];
-const TABNAME={school:'학교 생활',grades:'내신 성적·수시',memo:'메모장',perfect:'만점자 공부법',today:'오늘',pricing:'요금제',fun:'시험 끝나고',record:'세특 도우미',timeline:'내 활동 기록',roadmap:'진로 가이드',strategy:'입시 전략',study:'공부 기록',box:'내 보관함',dday:'D-day·마감',stats:'이용 통계',recommend:'도구 추천',topics:'주제 추천',interview:'면접 준비',csat:'수능 대비',browse:'정보 목록',myinfo:'내 학년·과목',how:'업데이트 구조',submit:'정보 등록'};
+const TABS=['policy','school','grades','memo','perfect','today','pricing','recommend','topics','roadmap','strategy','study','interview','record','timeline','csat','naesin','box','dday','browse','myinfo','how','submit'];
+const TABNAME={policy:'개인정보처리방침',school:'학교 생활',grades:'내신 성적·수시',memo:'메모장',perfect:'만점자 공부법',today:'오늘',pricing:'요금제',fun:'시험 끝나고',record:'세특 도우미',timeline:'내 활동 기록',roadmap:'진로 가이드',strategy:'입시 전략',study:'공부 기록',box:'내 보관함',dday:'D-day·마감',stats:'이용 통계',recommend:'도구 추천',topics:'주제 추천',interview:'면접 준비',csat:'수능 대비',browse:'정보 목록',myinfo:'내 학년·과목',how:'업데이트 구조',submit:'정보 등록'};
 function showTab(){const h=(location.hash||'').slice(1).split('?')[0];const def=(()=>{try{const s=JSON.parse(localStorage.getItem('goru-study-v1')||'{}'),d=JSON.parse(localStorage.getItem('goru-dday-v1')||'[]');return ((s.sess||[]).length||(s.plans||[]).length||(s.decks||[]).length||d.length)?'today':'recommend'}catch(_){return 'recommend'}})();const id=TABS.includes(h)?h:def;
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='tab-'+id));
   document.querySelectorAll('.tabs a,.drawer a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -1924,7 +1976,7 @@ const dKey=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMont
 if(FB_ON)addEventListener('load',()=>setTimeout(async()=>{if(anaOff())return;const d=dKey();try{if(localStorage.getItem('goru-visit-day')===d)return}catch(_){return}
   try{await fbLoad();await FBS.collection('stats').doc(d).set({n:firebase.firestore.FieldValue.increment(1)},{merge:true});localStorage.setItem('goru-visit-day',d)}catch(_){}},5000));
 /* Google Analytics (공개 주소에서만, 끌 수 있음) */
-if(FB_ON&&GA_ID&&!anaOff()){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA_ID,{anonymize_ip:true});addEventListener('load',()=>{const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(sc)});addEventListener('hashchange',()=>{try{gtag('event','page_view',{page_location:location.href,page_title:location.hash.slice(1)||'home'})}catch(_){}})}
+if(FB_ON&&GA_ID&&!anaOff()&&ageGet()!=='u14'){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA_ID,{anonymize_ip:true});addEventListener('load',()=>{const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(sc)});addEventListener('hashchange',()=>{try{gtag('event','page_view',{page_location:location.href,page_title:location.hash.slice(1)||'home'})}catch(_){}})}
 if(FB_ON){const ab=document.getElementById('anabox');if(ab){ab.hidden=false;ab.innerHTML=`<p class="note">방문 통계: 고루를 더 좋게 만들려고 <b>하루 방문 수</b>(기기마다 하루 한 번, 숫자만)${GA_ID?'와 <b>Google Analytics</b>(어떤 탭을 많이 쓰는지, 기기 종류 등. 쿠키를 써요)':''}를 모아요. 이름·이메일·공부 기록은 들어가지 않아요.</p><label class="ck" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="anaoff" ${anaOff()?'checked':''}> 이 기기에서는 방문 통계 보내지 않기</label>`;
   document.getElementById('anaoff').addEventListener('change',e=>{try{e.target.checked?localStorage.setItem('goru-ana-off','1'):localStorage.removeItem('goru-ana-off')}catch(_){}const m=document.getElementById('bkmsg');if(m)m.textContent=e.target.checked?'이 기기에서는 방문 통계를 보내지 않아요. (새로고침하면 적용돼요)':'방문 통계를 다시 보내요.'})}}
 /* 운영자만: 최근 14일 방문 수 (보안 규칙이 운영자 계정만 읽게 막아요) */
@@ -1952,6 +2004,7 @@ function doLogout(){try{localStorage.setItem(LOKEY,'1')}catch(_){}AUTH.on=false;
 function loginMsg(t){const w=$('#who');let n=$('#loginnote');if(!n){n=document.createElement('div');n.id='loginnote';w.append(n)}n.hidden=false;n.innerHTML=t;setTimeout(()=>{n.hidden=true},12000)}
 async function doLogin(interactive){try{
   if(!AUTH.can)return;
+  if(FB_ON&&interactive){let a=ageGet();if(!a)a=await ageGate();if(a!=='14+'){if(a==='u14'){try{loginMsg('만 14세 미만은 로그인 없이 이 기기에 저장하며 써요. 기능은 똑같이 쓸 수 있어요. (나이를 잘못 골랐다면 개인정보처리방침 페이지에서 바꿀 수 있어요)')}catch(_){}}return}}
   let id,name='',d;
   if(FB_ON){
     if(interactive&&INAPP){const u=location.href;loginMsg(`카톡·인스타 안의 브라우저에서는 구글 로그인이 막혀 있어요. <a href="${/Android/i.test(navigator.userAgent)?'intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end':'kakaotalk://web/openExternal?url='+encodeURIComponent(u)}">크롬(기본 브라우저)으로 열기</a> 를 누른 뒤 다시 로그인해 주세요.`);return}
@@ -3031,7 +3084,7 @@ async function shrink(file){const url=URL.createObjectURL(file);try{const im=awa
 $('#wf').addEventListener('submit',async e=>{e.preventDefault();const f=$('#wimg').files[0];let img='';if(f){try{img=await shrink(f)}catch(_){}}if(!img&&!$('#wmemo').value.trim())return;
   await GORU_WADD([{sub:$('#wsub').value,src:$('#wsrc').value.trim(),no:$('#wno').value.trim(),answer:$('#wans').value.trim(),why:$('#wwhy').value,memo:$('#wmemo').value.trim(),img}]);e.target.reset();WF='all';drawWrong()});
 /* 탭 안 메뉴 */
-function stShow(k){document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-selected',b.dataset.st===k));document.querySelectorAll('.stpane').forEach(p=>p.hidden=p.id!=='st-'+k);
+window.stShow=k=>stShow(k);function stShow(k){document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-selected',b.dataset.st===k));document.querySelectorAll('.stpane').forEach(p=>p.hidden=p.id!=='st-'+k);
   if(k==='stat')drawStat();if(k==='mock')drawMock();if(k==='min'){drawMock();drawMin()}if(k==='wrong'){wLoad();try{drawWeak()}catch(_){}}if(k==='sw')swDraw();if(k==='plan')drawPlans();if(k==='deck'){drawDeckModes();drawDecks()}if(k==='friend')try{drawFriends()}catch(_){}}
 document.querySelector('.subtabs').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)stShow(b.dataset.st)});
 function drawStudy(){stShow('sw')}
@@ -4233,6 +4286,67 @@ JSON만 출력: {"items":[{"no":번호,"from":"원본 몇 번을 변형했는지
   if(j.fun&&Array.isArray(j.fun.movies)&&typeof FUN!=='undefined'){const mv=j.fun.movies.filter(x=>x&&typeof x.n==='string').slice(0,12);if(mv.length){FUN={updated:String(j.fun.updated||''),src:String(j.fun.src||''),movies:mv};window.dispatchEvent(new Event('goru-fun'))}}
   prunePurp();render();list();
 }catch(_){}})();
+Object.defineProperty(window,'GORU_TOOLS',{get:()=>D.filter(x=>x.real),configurable:true});
+
+/* ===== 나이 확인(만 14세) ===== */
+function ageGet(){try{return localStorage.getItem('goru-age')||''}catch(_){return ''}}
+function ageSet(v){try{localStorage.setItem('goru-age',v)}catch(_){}if(v==='u14'){try{localStorage.setItem('goru-ana-off','1')}catch(_){}}}
+function ageGate(){return new Promise(res=>{const old=document.getElementById('agegate');if(old)old.remove();const d=document.createElement('div');d.id='agegate';d.className='agegate';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','ageh');
+  d.innerHTML=`<div class="agebox"><h3 id="ageh">나이를 알려 주세요</h3><p>로그인하면 내 기록을 다른 기기에서도 볼 수 있게 저장해요. 법에 따라 <b>만 14세 미만</b>은 보호자 동의 없이 개인정보를 모을 수 없어서, 로그인 없이 이 기기에만 저장하는 방식으로 써요. 기능은 똑같이 쓸 수 있어요.</p><div class="tbtns"><button type="button" class="go" data-age="14+">만 14세 이상이에요</button><button type="button" class="sbtn" data-age="u14">만 14세 미만이에요</button><button type="button" class="sbtn" data-age="">취소</button></div><p class="note"><a href="#policy">개인정보처리방침</a></p></div>`;
+  document.body.appendChild(d);d.querySelector('[data-age="14+"]').focus();d.addEventListener('click',e=>{const b=e.target.closest('[data-age]');if(!b&&!e.target.closest('a'))return;const v=b?b.dataset.age:'';if(v)ageSet(v);d.remove();res(v||ageGet())})})}
+window.GORU_AGEGATE=ageGate;
+
+/* ===== AI 도구 고르기 (3~5개) ===== */
+(function(){const $=s=>document.querySelector(s);if(!$('#pickbox'))return;
+const P={
+ research:{t:'자료 조사·논문 찾기',L:[['Perplexity','출처가 달린 답을 줘서 어디서 나온 말인지 바로 확인할 수 있어요','easy'],['RISS','국내 학위논문·학술지를 무료로 찾는 기본 사이트예요','easy'],['Google Scholar','해외 논문까지 넓게 찾을 때 좋아요','mid'],['NotebookLM','찾은 PDF를 올리면 그 자료 안에서만 답해 줘서 지어낸 말이 적어요','mid'],['Zotero','찾은 논문을 모아 두고 참고문헌을 자동으로 만들어요','pro']]},
+ write:{t:'글쓰기·보고서',L:[['ChatGPT','초안 아이디어나 구조 잡기에 쓰기 좋아요. 그대로 내지 말고 내 말로 다시 쓰세요','easy'],['Claude','긴 글을 읽고 다듬거나 논리를 점검받을 때 좋아요','easy'],['네이버 맞춤법 검사기','제출 전에 맞춤법만 빠르게 확인해요','easy'],['Notion','자료와 초안을 한곳에 모아 정리해요','mid'],['Overleaf','수식이 많은 보고서를 깔끔하게 쓸 때 써요','pro']]},
+ slides:{t:'발표 자료·디자인',L:[['미리캔버스','한국어 템플릿이 많아 발표 자료를 빨리 만들 수 있어요','easy'],['Canva','디자인 템플릿과 이미지가 풍부해요','easy'],['Gamma','글만 넣으면 발표 슬라이드 초안을 만들어 줘요. 디자인은 꼭 손보세요','easy'],['Figma','앱 화면·포스터를 직접 설계할 때 써요','pro'],['Mentimeter','발표 중 친구들 의견을 실시간으로 받아요','mid']]},
+ video:{t:'영상 만들기',L:[['Vrew','말하면 자막이 자동으로 달려서 처음 편집할 때 쉬워요','easy'],['CapCut','휴대폰으로 짧은 영상을 빠르게 편집해요','easy'],['Clipchamp','설치 없이 브라우저에서 편집해요','easy'],['DaVinci Resolve','무료지만 전문가용이라 제대로 배우고 싶을 때 좋아요','pro'],['OBS Studio','화면 녹화·발표 녹화에 써요','mid']]},
+ code:{t:'코딩·앱 만들기',L:[['엔트리','블록 코딩이라 처음 배우기 좋아요','easy'],['Google Colab','설치 없이 파이썬을 바로 돌려 봐요','mid'],['Visual Studio Code','본격적으로 코드를 쓸 때 쓰는 편집기예요','mid'],['MIT App Inventor','블록으로 안드로이드 앱을 만들어요','easy'],['백준 온라인 저지','알고리즘 문제를 풀며 실력을 올려요','pro']]},
+ study:{t:'공부·암기·문제 풀이',L:[['EBSi','무료 수능 강의와 교재, 기출 해설','easy'],['Anki','간격 반복으로 오래 외워요. 고루 암기 카드도 같은 방식이에요','mid'],['콴다','문제 사진으로 비슷한 문제와 풀이를 찾아요. 답만 베끼지 말고 풀이 과정을 따라가 보세요','easy'],['칸아카데미','개념이 약한 단원을 기초부터 다시 봐요','easy'],['Quizlet','단어장을 만들어 퀴즈로 외워요','easy']]},
+ data:{t:'데이터·그래프·실험 분석',L:[['Google 스프레드시트','표 정리와 그래프를 가장 쉽게 만들어요','easy'],['KOSIS 국가통계포털','믿을 수 있는 국가 통계를 받아요','mid'],['공공데이터포털','공공기관 데이터를 파일로 받아요','mid'],['Desmos','함수·그래프를 바로 그려 봐요','easy'],['Google Colab','데이터가 크면 파이썬으로 분석해요','pro']]},
+ lang:{t:'번역·영어',L:[['DeepL','자연스러운 번역이 필요할 때 좋아요','easy'],['Papago','한국어와 영어를 빠르게 오갈 때 써요','easy'],['네이버 사전','단어 뜻과 예문을 확인해요','easy'],['Duolingo','매일 조금씩 외국어를 연습해요','easy']]}};
+const TN=n=>(window.GORU_TOOLS||[]).find(t=>t.n===n);
+$('#pickf').addEventListener('submit',e=>{e.preventDefault();const k=$('#pickwhat').value,lvl=$('#picklvl').value,free=$('#pickfree').checked;const g=P[k];if(!g)return;
+  let L=g.L.filter(x=>!free||!TN(x[0])||!(TN(x[0]).c>0));
+  const order={easy:0,mid:1,pro:2};L=L.slice().sort((a,b)=>lvl==='new'?order[a[2]]-order[b[2]]:lvl==='pro'?order[b[2]]-order[a[2]]:0).slice(0,5);if(L.length<3)L=g.L.slice(0,Math.max(3,L.length));
+  $('#pickout').innerHTML=`<h3>${esc(g.t)}에 맞는 도구 ${L.length}개</h3><ol class="pickl">${L.map((x,i)=>{const t=TN(x[0]);return `<li><b>${t&&t.url?`<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(x[0])} ↗</a>`:esc(x[0])}</b>${i===0?' <small class="pickfirst">처음이면 이것부터</small>':''}<br><span>${esc(x[1])}</span>${t&&t.paid?`<br><small class="note">요금: ${esc(t.paid)}</small>`:''}</li>`}).join('')}</ol>
+  <p class="note">하나만 정해서 끝까지 써 보는 게 여러 개를 조금씩 쓰는 것보다 나아요. AI로 만든 결과를 과제에 쓸 때는 학교 규칙을 먼저 확인하고, 썼다면 썼다고 밝혀요.</p>`});
+})();
+
+/* ===== 빠른 찾기 (Ctrl+K) ===== */
+(function(){const F=[['오늘','#today','할 일 오늘 요약'],['도구 추천','#recommend','AI 앱 사이트 추천 채팅'],['AI 도구 고르기','#recommend','무슨 도구 써야 고르기','pickbox'],['주제 추천','#topics','탐구 주제 세특'],['진로 가이드','#roadmap','진로 꿈 로드맵'],['입시 전략','#strategy','정시 수시'],['공부 기록 · 스톱워치','#study','스톱워치 타이머 음악','sw'],['오답 노트','#study','오답 틀린 문제 복습','wrong'],['시험 계획','#study','시험 계획 범위','plan'],['암기 카드','#study','암기 단어 카드','deck'],['하루 계획','#study','시간 계획 실제','day'],['인강','#study','인강 강좌 진도','lec'],['친구','#study','친구 그룹 같이 공부','friend'],['모의고사 성적','#study','모의고사 등급','mock'],['수능 대비','#csat','실모 기출 문제지 실전 모드'],['내신 대비','#naesin','내신 시험지 분석'],['내 보관함','#box','저장 백업 개인정보'],['학교 생활','#school','시간표 수업 기록 수행평가 급식 학사일정'],['내신 성적·수시 추천','#grades','성적 예측 수시 전형 학과'],['메모장','#memo','메모'],['수능 만점자 공부법','#perfect','만점자 공부법'],['면접 준비','#interview','면접'],['세특 도우미','#record','세특 생기부'],['D-day','#dday','디데이 일정'],['테마','#skin','테마 눈 밝기'],['개인정보처리방침','#policy','개인정보 약관 14세']];
+const ov=document.createElement('div');ov.id='qfind';ov.className='qfind';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','빠른 찾기');
+ov.innerHTML=`<div class="qfbox"><input id="qfin" placeholder="어디로 갈까요? 예: 오답, 급식, 논문" autocomplete="off" aria-label="찾을 기능" role="combobox" aria-controls="qfl" aria-expanded="true"><ul id="qfl" role="listbox"></ul><p class="note">↑↓로 고르고 Enter · Esc로 닫기</p></div>`;document.body.appendChild(ov);
+let sel=0,res=[];const inp=ov.querySelector('#qfin'),ul=ov.querySelector('#qfl');
+function run(){const q=inp.value.trim().toLowerCase();const T=(window.GORU_TOOLS||[]).map(t=>[t.n+' (도구)','#recommend','',null,t.url]);
+  res=(q?[...F,...T].filter(x=>(x[0]+' '+x[2]).toLowerCase().includes(q)):F).slice(0,10);sel=0;draw()}
+function draw(){ul.innerHTML=res.map((x,i)=>`<li role="option" id="qf${i}" aria-selected="${i===sel}" data-i="${i}">${esc(x[0])}${x[4]?' <small class="note">새 탭</small>':''}</li>`).join('')||'<li class="note">찾는 기능이 없어요</li>';inp.setAttribute('aria-activedescendant',res.length?'qf'+sel:'')}
+function go(i){const x=res[i];if(!x)return;close();if(x[4]){window.open(x[4],'_blank','noopener');return}location.hash=x[1];if(x[3])setTimeout(()=>{try{if(x[1]==='#study')(window.stShow||function(){})(x[3]);else{const el=document.getElementById(x[3]);if(el)el.scrollIntoView({behavior:'smooth'})}}catch(_){}},60)}
+function open(){ov.hidden=false;inp.value='';run();inp.focus()}function close(){ov.hidden=true}
+window.GORU_QFIND=open;
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();ov.hidden?open():close()}else if(!ov.hidden){if(e.key==='Escape')close();else if(e.key==='ArrowDown'){sel=Math.min(res.length-1,sel+1);draw();e.preventDefault()}else if(e.key==='ArrowUp'){sel=Math.max(0,sel-1);draw();e.preventDefault()}else if(e.key==='Enter'){go(sel);e.preventDefault()}}});
+inp.addEventListener('input',run);ul.addEventListener('click',e=>{const li=e.target.closest('[data-i]');if(li)go(+li.dataset.i)});ov.addEventListener('click',e=>{if(e.target===ov)close()});
+document.addEventListener('click',e=>{if(e.target.closest('#qfbtn')){e.preventDefault();open()}});
+})();
+
+/* ===== 계정 데이터 지우기 (공개 주소) ===== */
+window.GORU_DELACCT=async()=>{if(!FB_ON||!FBA||!FBA.currentUser)return '로그인한 상태에서만 지울 수 있어요.';const uid=FBA.currentUser.uid,fs=firebase.firestore();
+  const mains=['drafts','log','csatbank','sheets','results','exams','nsteach','csat','dday','exam','profile','study','tools','strategy'];
+  for(const k of mains){try{await fs.doc(`data/users/${uid}/lists/${k}/main`).delete()}catch(_){}}
+  for(const c of ['picks','chats','wrong']){try{const q=await fs.collection(`data/users/${uid}/lists/${c}`).get();for(const x of q.docs)await x.ref.delete()}catch(_){}}
+  try{for(const g of (SD.groups||[])){try{await fs.doc(`groups/${g.code}/m/${uid}`).delete()}catch(_){}}}catch(_){}
+  try{await FBA.currentUser.delete();return '계정과 저장된 기록을 모두 지웠어요.'}catch(e){return e&&e.code==='auth/requires-recent-login'?'기록은 지웠어요. 계정까지 지우려면 로그아웃 후 다시 로그인하고 한 번 더 눌러 주세요.':'기록은 지웠지만 계정 삭제는 실패했어요.'}};
+/* 나이 설정 표시·변경, 계정 삭제 버튼, AI 도구 고르기 바로가기 */
+(function(){const lab=()=>({'14+':'만 14세 이상','u14':'만 14세 미만'}[ageGet()]||'아직 안 정했어요');
+function upd(){['agenow','agenow2'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=lab()});const b=document.getElementById('delacctbox');if(b)b.hidden=!(FB_ON&&FBA&&FBA.currentUser)}
+document.addEventListener('click',async e=>{const s=e.target.closest('[data-ageset]');if(s){ageSet(s.dataset.ageset);if(s.dataset.ageset==='14+'){try{localStorage.removeItem('goru-ana-off')}catch(_){}}upd();return}
+  if(e.target.id==='agechg'){await ageGate();upd();return}
+  if(e.target.closest('[data-gopick]')){setTimeout(()=>{const p=document.getElementById('pickbox');if(p){p.scrollIntoView({behavior:'smooth'});const w=document.getElementById('pickwhat');if(w)w.focus()}},120);return}
+  if(e.target.id==='delacct'){const b=e.target;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='정말 지울까요? 되돌릴 수 없어요';return}b.disabled=true;document.getElementById('delacctmsg').textContent='지우는 중…';const m=await GORU_DELACCT();document.getElementById('delacctmsg').textContent=m;b.disabled=false;b.dataset.sure='';b.textContent='내 계정과 저장된 기록 모두 지우기'}});
+upd();addEventListener('hashchange',upd);setTimeout(upd,4000)})();
+
 
 }
 </script>
