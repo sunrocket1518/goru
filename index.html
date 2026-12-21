@@ -945,6 +945,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 
 <style>
 .gtpane{margin-top:6px}
+.trl{line-height:1.7;padding-left:20px;margin:6px 0}.trl a{font-size:13px}#trendrec,#trendfld{margin:12px 0}
 .rspane{margin-top:6px}.lkl{line-height:1.9;padding-left:20px}.cite{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;padding-left:2.2em;text-indent:-1.4em}
 .pjcols{display:grid;grid-template-columns:repeat(6,minmax(120px,1fr));gap:8px;overflow-x:auto;margin:12px 0}.pjcol{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px;min-height:90px}.pjcol h4{margin:0 0 6px;font-size:14px}.pjcard{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:8px;padding:6px 8px;margin:4px 0;cursor:pointer;font:inherit;font-size:14px}.pjcard small{display:block;color:var(--mute);font-size:12px}.pjcard.on{border-color:var(--accent,#0d7680);box-shadow:0 0 0 2px var(--accent,#0d7680)}
 .pjed{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px}#pjnote{width:100%}
@@ -1210,7 +1211,7 @@ body.xmon{overflow:hidden}
   <h2>꿈 찾기</h2>
   <p class="lead2">아직 꿈이 없어도, 자주 바뀌어도 괜찮아요. 작은 미션을 하나씩 하면서 나를 알아 가요. 직업에서 학과, 고등학교 과목까지 한 줄로 이어 볼 수 있어요.</p>
   <div class="subtabs" role="tablist" aria-label="꿈 찾기 메뉴"><button type="button" data-dr="journey" aria-selected="true">꿈 탐색 여정</button><button type="button" data-dr="quiz">관심 알아보기</button><button type="button" data-dr="map">꿈 지도</button></div>
-  <div class="drpane" id="dr-journey"><div id="drjourney"></div></div>
+  <div class="drpane" id="dr-journey"><div id="drjourney"></div><div id="trendfld"></div></div>
   <div class="drpane" id="dr-quiz" hidden><div id="drquiz"></div></div>
   <div class="drpane" id="dr-map" hidden>
     <div class="tbtns"><label>계열<select id="drfld"></select></label><label>찾기<input id="drq" maxlength="20" placeholder="예: 약사, 화학, 코딩"></label></div>
@@ -1320,6 +1321,7 @@ body.xmon{overflow:hidden}
 <section class="band panel" id="tab-record"><div class="wrap">
   <h2>세특 초안 도우미</h2>
   <p class="lead2">내가 실제로 한 활동을 적으면 학생부 문체(~함, ~임)로 정리해 줘요. 세특은 선생님이 쓰시는 것이라, 이 초안은 <b>선생님께 드릴 활동 요약</b>으로 쓰세요. 적지 않은 내용은 만들어 넣지 않아요.</p>
+  <div id="trendrec"></div>
   <form class="form" id="rcf" style="margin-top:20px">
     <div class="g2"><label>과목<input id="rcsub" maxlength="30" placeholder="예: 세포와 물질대사"></label>
     <label>탐구 주제<select id="rcpick"><option value="">직접 입력</option></select></label></div>
@@ -3755,6 +3757,17 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-pjopen]');
   const d=e.target.closest('[data-pjdel]');if(d){if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='정말 지울까요?';return}SD.proj=SD.proj.filter(x=>x.id!==p.id);gone(p.id);OPEN=null;sdSave();drawBoard()}});
 document.addEventListener('change',e=>{const c=e.target.closest('[data-pjck]');const p=SD.proj.find(x=>x.id===OPEN);if(c&&p){(p.ck[p.st]=p.ck[p.st]||[])[+c.dataset.pjck]=c.checked;p.t=Date.now();sdSave();drawEditor();drawBoard()}if(e.target.id==='pjnote'&&p){p.nt[p.st]=e.target.value.slice(0,2000);p.t=Date.now();sdSave()}});
 drawBoard();window.addEventListener('goru-sd-synced',()=>{SD.proj=SD.proj||[];drawBoard()});
+})();
+
+
+/* ===== 트렌드 (trends.json, 한 달에 한 번 갱신) ===== */
+(function(){const FB={"updated": "2026-12-21", "note": "고루가 기사·보고서를 읽고 직접 요약한 흐름이에요. 한 달에 한 번 고쳐요. 원문은 출처에서 확인하세요.", "fields": {"의약·생명": [{"t": "지방 의대가 그 지역 학생을 뽑는 규모가 2027학년도 약 1700명에서 2028학년도 약 1800명으로 더 늘 전망이에요", "src": "https://www.metroseoul.co.kr/article/20260517500090"}, {"t": "졸업 뒤 지역에서 일하는 조건의 '지역의사' 선발이 2027학년도 466명에서 2028학년도 583명으로 늘어요", "src": "https://www.metroseoul.co.kr/article/20261012500430"}, {"t": "지역의사전형은 대부분 수시로 뽑아서 학생부 관리와 면접 준비가 사실상 필수예요", "src": "https://www.heraldk.com/article/2026051220450061653"}, {"t": "항암·면역·대사질환 치료제가 제약·바이오 성장을 이끌고, 국내에선 바이오의약품 수출이 크게 늘고 있어요", "src": "https://kpmg.com/kr/ko/media/newsletter/202612/emerging-trends.html"}], "공학·AI": [{"t": "2026년 하반기 제조업 가운데 반도체가 일자리 증가율과 증가 인원 모두 1위로 전망됐어요", "src": "https://www.jobplanet.co.kr/contents/news-8408"}, {"t": "AI 서버·데이터센터 투자가 늘면서 반도체 고용도 계속 늘 것으로 보여요", "src": "https://eiec.kdi.re.kr/policy/materialView.do?num=285542"}, {"t": "AI 데이터센터와 전력망 투자 때문에 변압기·케이블이 부족할 만큼 전력·인프라 수요가 커요", "src": "https://kpmg.com/kr/ko/media/newsletter/202612/emerging-trends.html"}], "자연과학": [{"t": "전력 수요가 늘고 전력망을 새로 고치는 투자가 이어져 에너지·소재 연구가 중요해지고 있어요", "src": "https://kpmg.com/kr/ko/media/newsletter/202612/emerging-trends.html"}], "인문·사회": [], "경영·경제": [{"t": "2027년 전망에서는 반도체·조선·전력·제약바이오·화장품·은행·디지털자산이 '긍정'으로 꼽혔어요", "src": "https://www.hankyung.com/article/202612023751r"}, {"t": "K-화장품 수출이 2026년 10월에 이미 지난해 1년 치를 넘을 만큼 최대 기록을 이어 가요", "src": "https://kpmg.com/kr/ko/media/newsletter/202612/emerging-trends.html"}], "교육": [], "예체능·디자인": []}, "record": [{"t": "2028학년도엔 주요 11개 대학 중 10곳이 정시 일반전형에서도 학생부를 10~40% 반영해요. 정시만 준비해도 학생부를 놓으면 안 돼요", "src": "https://sgsg.hankyung.com/article/202611274288m"}, {"t": "서울대는 서류평가를 '종합역량평가'로 바꿔 비판적 사고, 지식을 잇고 넓히는 탐구, 소통·공감을 봐요", "src": "https://www.localnaeil.com/News/View/652280"}, {"t": "수시 인재상의 핵심어는 진로, 선택과목, 심화·확장 탐구예요. 무엇을 골라 얼마나 깊게 팠는지가 중요해요", "src": "https://www.localnaeil.com/News/View/652280"}, {"t": "서울대는 전공 권장과목을 이수했는지를 수시 서류평가와 정시 교과역량평가에 반영해요", "src": "https://sgsg.hankyung.com/article/2025081524961"}, {"t": "서울대는 2028 수시 일반전형을 모두 수능 최저 없이 뽑고, 고려대도 절반 넘게 최저 없이 뽑아요", "src": "https://www.sedaily.com/article/20042124"}, {"t": "교과전형에도 정성평가를 더하는 대학이 늘어요. 예: 경희대 교과전형은 학생부 70%와 교과종합평가 30%", "src": "https://sanedu.com/%EC%9E%85%EC%8B%9C%EB%A6%AC%ED%8F%AC%ED%8A%B8-%EA%B2%BD%ED%9D%AC%EB%8C%80-2028%ED%95%99%EB%85%84%EB%8F%84-%EC%9E%85%ED%95%99%EC%A0%84%ED%98%95-%EC%A3%BC%EC%9A%94%EC%82%AC%ED%95%AD-%EB%B0%9C%ED%91%9C/"}, {"t": "고려대 학교추천전형은 의학과 말고는 수능 최저를 없애고 서류 비중을 20%로 올렸어요", "src": "https://m.sedaily.com/article/20042451"}, {"t": "2028학년도 전국 수시 비율이 80%를 넘어 내신과 학생부 부담이 더 커졌어요", "src": "https://heraldk.com/?p=2732622"}]};window.GORU_TRENDS=FB;
+const host=u=>{try{return new URL(u).hostname.replace(/^www\.|^m\./,'')}catch(_){return '출처'}};
+const item=x=>`<li>${esc(x.t)} <a href="${esc(x.src)}" target="_blank" rel="noopener" class="note">${esc(host(x.src))} ↗</a></li>`;
+function draw(){const T=window.GORU_TRENDS;const r=document.getElementById('trendrec');if(r)r.innerHTML=`<details class="gbox" open><summary><b>요즘 생기부·입시 흐름</b> <small class="note">(${esc(T.updated)} 기준)</small></summary><ul class="trl">${(T.record||[]).map(item).join('')}</ul><p class="note">${esc(T.note||'')}</p></details>`;
+  const f=document.getElementById('trendfld');if(f)f.innerHTML=`<details class="gbox"><summary><b>요즘 분야별 흐름</b> <small class="note">(${esc(T.updated)} 기준)</small></summary>${Object.entries(T.fields||{}).filter(e=>e[1].length).map(e=>`<h4>${esc(e[0])}</h4><ul class="trl">${e[1].map(item).join('')}</ul>`).join('')}<p class="note">${esc(T.note||'')}</p></details>`;
+  try{window.GORU_DRAWMAP&&GORU_DRAWMAP()}catch(_){}}
+draw();(async()=>{try{const r=await fetch('trends.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.updated&&j.fields&&Array.isArray(j.record)&&j.updated>=FB.updated){window.GORU_TRENDS=j;draw()}}catch(_){}})();
 })();
 
 /* ===== 메모장 ===== */

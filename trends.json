@@ -1,0 +1,91 @@
+{
+ "updated": "2026-12-21",
+ "note": "고루가 기사·보고서를 읽고 직접 요약한 흐름이에요. 한 달에 한 번 고쳐요. 원문은 출처에서 확인하세요.",
+ "fields": {
+  "의약·생명": [
+   {
+    "t": "지방 의대가 그 지역 학생을 뽑는 규모가 2027학년도 약 1700명에서 2028학년도 약 1800명으로 더 늘 전망이에요",
+    "src": "https://www.metroseoul.co.kr/article/20260517500090"
+   },
+   {
+    "t": "졸업 뒤 지역에서 일하는 조건의 '지역의사' 선발이 2027학년도 466명에서 2028학년도 583명으로 늘어요",
+    "src": "https://www.metroseoul.co.kr/article/20261012500430"
+   },
+   {
+    "t": "지역의사전형은 대부분 수시로 뽑아서 학생부 관리와 면접 준비가 사실상 필수예요",
+    "src": "https://www.heraldk.com/article/2026051220450061653"
+   },
+   {
+    "t": "항암·면역·대사질환 치료제가 제약·바이오 성장을 이끌고, 국내에선 바이오의약품 수출이 크게 늘고 있어요",
+    "src": "https://kpmg.com/kr/ko/media/newsletter/202612/emerging-trends.html"
+   }
+  ],
+  "공학·AI": [
+   {
+    "t": "2026년 하반기 제조업 가운데 반도체가 일자리 증가율과 증가 인원 모두 1위로 전망됐어요",
+    "src": "https://www.jobplanet.co.kr/contents/news-8408"
+   },
+   {
+    "t": "AI 서버·데이터센터 투자가 늘면서 반도체 고용도 계속 늘 것으로 보여요",
+    "src": "https://eiec.kdi.re.kr/policy/materialView.do?num=285542"
+   },
+   {
+    "t": "AI 데이터센터와 전력망 투자 때문에 변압기·케이블이 부족할 만큼 전력·인프라 수요가 커요",
+    "src": "https://kpmg.com/kr/ko/media/newsletter/202612/emerging-trends.html"
+   }
+  ],
+  "자연과학": [
+   {
+    "t": "전력 수요가 늘고 전력망을 새로 고치는 투자가 이어져 에너지·소재 연구가 중요해지고 있어요",
+    "src": "https://kpmg.com/kr/ko/media/newsletter/202612/emerging-trends.html"
+   }
+  ],
+  "인문·사회": [],
+  "경영·경제": [
+   {
+    "t": "2027년 전망에서는 반도체·조선·전력·제약바이오·화장품·은행·디지털자산이 '긍정'으로 꼽혔어요",
+    "src": "https://www.hankyung.com/article/202612023751r"
+   },
+   {
+    "t": "K-화장품 수출이 2026년 10월에 이미 지난해 1년 치를 넘을 만큼 최대 기록을 이어 가요",
+    "src": "https://kpmg.com/kr/ko/media/newsletter/202612/emerging-trends.html"
+   }
+  ],
+  "교육": [],
+  "예체능·디자인": []
+ },
+ "record": [
+  {
+   "t": "2028학년도엔 주요 11개 대학 중 10곳이 정시 일반전형에서도 학생부를 10~40% 반영해요. 정시만 준비해도 학생부를 놓으면 안 돼요",
+   "src": "https://sgsg.hankyung.com/article/202611274288m"
+  },
+  {
+   "t": "서울대는 서류평가를 '종합역량평가'로 바꿔 비판적 사고, 지식을 잇고 넓히는 탐구, 소통·공감을 봐요",
+   "src": "https://www.localnaeil.com/News/View/652280"
+  },
+  {
+   "t": "수시 인재상의 핵심어는 진로, 선택과목, 심화·확장 탐구예요. 무엇을 골라 얼마나 깊게 팠는지가 중요해요",
+   "src": "https://www.localnaeil.com/News/View/652280"
+  },
+  {
+   "t": "서울대는 전공 권장과목을 이수했는지를 수시 서류평가와 정시 교과역량평가에 반영해요",
+   "src": "https://sgsg.hankyung.com/article/2025081524961"
+  },
+  {
+   "t": "서울대는 2028 수시 일반전형을 모두 수능 최저 없이 뽑고, 고려대도 절반 넘게 최저 없이 뽑아요",
+   "src": "https://www.sedaily.com/article/20042124"
+  },
+  {
+   "t": "교과전형에도 정성평가를 더하는 대학이 늘어요. 예: 경희대 교과전형은 학생부 70%와 교과종합평가 30%",
+   "src": "https://sanedu.com/%EC%9E%85%EC%8B%9C%EB%A6%AC%ED%8F%AC%ED%8A%B8-%EA%B2%BD%ED%9D%AC%EB%8C%80-2028%ED%95%99%EB%85%84%EB%8F%84-%EC%9E%85%ED%95%99%EC%A0%84%ED%98%95-%EC%A3%BC%EC%9A%94%EC%82%AC%ED%95%AD-%EB%B0%9C%ED%91%9C/"
+  },
+  {
+   "t": "고려대 학교추천전형은 의학과 말고는 수능 최저를 없애고 서류 비중을 20%로 올렸어요",
+   "src": "https://m.sedaily.com/article/20042451"
+  },
+  {
+   "t": "2028학년도 전국 수시 비율이 80%를 넘어 내신과 학생부 부담이 더 커졌어요",
+   "src": "https://heraldk.com/?p=2732622"
+  }
+ ]
+}
