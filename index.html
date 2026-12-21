@@ -1915,7 +1915,7 @@ async function fbLoad(){if(FBA)return;const base='https://www.gstatic.com/fireba
   // 예전에 리다이렉트 방식으로 로그인하다 돌아온 경우 마무리
   try{await FBA.getRedirectResult()}catch(_){}
   // 다른 탭에서 로그아웃하거나 로그인이 풀리면 화면도 맞춰요 (갑자기 튕긴 것처럼 보이지 않게 안내)
-  FBA.onAuthStateChanged(u=>{if(!u&&AUTH.on&&FB_ON){AUTH.on=false;AUTH.name='';UID=null;UDB=null;try{drawWho()}catch(_){}try{loginMsg('로그인이 풀렸어요. 다시 로그인하면 기록이 이어져요.')}catch(_){}}})}
+  FBA.onAuthStateChanged(u=>{if(u)setTimeout(()=>{try{window.GORU_OWNSTATS&&GORU_OWNSTATS()}catch(_){}},2500);if(!u&&AUTH.on&&FB_ON){AUTH.on=false;AUTH.name='';UID=null;UDB=null;try{drawWho()}catch(_){}try{loginMsg('로그인이 풀렸어요. 다시 로그인하면 기록이 이어져요.')}catch(_){}}})}
 // 로그인 버튼을 누르자마자 팝업을 열 수 있게, 화면이 뜬 뒤 로그인 도구를 미리 받아 둬요
 if(FB_ON)addEventListener('load',()=>{(window.requestIdleCallback||setTimeout)(()=>fbLoad().catch(()=>{}),{timeout:3000})});
 /* 하루 방문 수: 기기마다 하루 한 번 +1 (개인정보 없이 숫자만) */
