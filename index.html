@@ -84,7 +84,7 @@ details.more summary::-webkit-details-marker{display:none}details.more[open] sum
 </style>
 <header class="top"><div class="wrap">
   <a class="logo" href="#recommend" id="logo" aria-label="고루 홈으로">고루<span>정보를 골고루</span></a>
-  <nav class="tabs" aria-label="주요 메뉴"><a href="#today">오늘</a><a href="#coach">코치</a><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로 가이드</a><a href="#strategy">입시 전략</a><a href="#study">공부 기록</a><a href="#interview">면접 준비</a><a href="#csat">수능 대비</a><a href="#box">내 보관함</a></nav>
+  <nav class="tabs" aria-label="주요 메뉴"><a href="#today">오늘</a><a href="#dream">꿈 찾기</a><a href="#coach">코치</a><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로 가이드</a><a href="#strategy">입시 전략</a><a href="#study">공부 기록</a><a href="#interview">면접 준비</a><a href="#csat">수능 대비</a><a href="#box">내 보관함</a></nav>
   <span class="curtab" id="curtab"></span>
   <button type="button" class="qfbtn" id="qfbtn" aria-label="빠른 찾기 (Ctrl+K)" title="빠른 찾기 (Ctrl+K)">🔍</button>
   <button type="button" class="burger" id="burger" aria-label="전체 메뉴" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -92,7 +92,7 @@ details.more summary::-webkit-details-marker{display:none}details.more[open] sum
 </div>
 <nav class="drawer" id="drawer" aria-label="전체 메뉴" hidden>
   <p class="dh">메뉴</p>
-  <div class="dlist" id="dlist"><a href="#today">오늘</a><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로별 시작 가이드</a><a href="#strategy">정시·수시 전략</a><a href="#study">스톱워치·타이머·음악</a><a href="#interview">면접 준비</a><a href="#record">세특 초안 도우미</a><a href="#csat">수능 대비</a><a href="#naesin">내신 대비</a><a href="#coach">고루 코치 (한마디·마음 이야기·타임라인)</a><a href="#school">학교 생활 (시간표·수행·급식)</a><a href="#recommend" data-gopick>AI 도구 고르기</a><a href="#policy">개인정보처리방침</a><a href="#grades">내신 성적·수시 추천</a><a href="#perfect">수능 만점자 공부법</a><a href="#memo">메모장</a>
+  <div class="dlist" id="dlist"><a href="#today">오늘</a><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로별 시작 가이드</a><a href="#strategy">정시·수시 전략</a><a href="#study">스톱워치·타이머·음악</a><a href="#interview">면접 준비</a><a href="#record">세특 초안 도우미</a><a href="#csat">수능 대비</a><a href="#naesin">내신 대비</a><a href="#dream">꿈 찾기 (여정·관심·꿈 지도)</a><a href="#coach">고루 코치 (한마디·마음 이야기·타임라인)</a><a href="#school">학교 생활 (시간표·수행·급식)</a><a href="#recommend" data-gopick>AI 도구 고르기</a><a href="#policy">개인정보처리방침</a><a href="#grades">내신 성적·수시 추천</a><a href="#perfect">수능 만점자 공부법</a><a href="#memo">메모장</a>
   <hr><a href="#box">내 보관함</a><a href="#timeline">내 활동 기록</a><a href="#dday">D-day·마감 알림</a><a href="#browse">정보 목록</a><a href="#myinfo">내 학년·과목 설정·테마</a><a href="#" class="fbopen">의견 보내기 (베타)</a><a href="#how">업데이트 구조·신고</a><a href="#pricing">요금제·내 데이터</a><a href="#submit">정보 등록</a><hr><a href="#" id="installApp">홈 화면에 추가 (앱처럼 쓰기)</a></div>
   <div class="dacct" id="dacct"></div>
 </nav></header>
@@ -195,7 +195,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 @media(max-width:700px){.combos{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.tool{grid-template-columns:minmax(0,1fr)}.top .wrap{flex-wrap:nowrap}.logo span{display:none}.top nav.tabs{display:none}.curtab{display:block}}
 </style>
-<section class="band hero panel" id="tab-recommend"><div class="wrap">
+<section class="band hero panel" id="tab-recommend"><div class="wrap"><div class="stagebox"></div>
   <h1>예산과 목적만 말하면, 쓸 수 있는 조합 세 개</h1>
   <p>어느 지역에 살든 같은 정보로 시작할 수 있게, 고루의 데이터 안에서만 골라 출처와 함께 추천해요.</p>
   <div class="modes" role="group" aria-label="추천 방식">
@@ -945,6 +945,15 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 
 <style>
 .gtpane{margin-top:6px}
+.drpane{margin-top:6px}.msl{padding-left:22px;line-height:1.6}.msl li{margin:8px 0}.msl li.done b{text-decoration:line-through;color:var(--mute)}.msnote{display:block;margin-top:4px;width:100%;max-width:520px}
+.tyq{border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:8px 12px;background:var(--paper)}.tyq legend{font-weight:700;padding:0 4px}.tyq label{margin-right:14px}
+.chip{border:1px solid var(--accent,#0d7680);background:var(--paper);color:var(--accent,#0d7680);border-radius:999px;padding:4px 12px;margin:3px 2px;cursor:pointer;font:inherit;font-size:14px}
+.drc{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}.drc summary{cursor:pointer;display:flex;gap:8px;align-items:center}.drc .star{margin-left:auto;background:none;border:0;font-size:22px;color:#c98a10;cursor:pointer}
+.drflow{display:grid;grid-template-columns:minmax(120px,200px) auto 1fr;gap:10px;align-items:start;margin:8px 0}.drflow small{display:block;color:var(--mute)}.drflow>span{font-size:22px;color:var(--mute);align-self:center}.sj{display:block;margin:2px 0}.sj em{font-style:normal;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-right:4px;color:var(--mute)}
+@media (max-width:640px){.drflow{grid-template-columns:1fr}.drflow>span{transform:rotate(90deg);justify-self:start}}
+.drtrend{border-top:1px dashed var(--line);margin-top:8px;padding-top:6px;font-size:14px}.drtrend ul{margin:4px 0;padding-left:18px}
+.stg{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 14px}.stgl{margin:6px 0 0;padding-left:22px;line-height:1.8}.linkbtn{background:none;border:0;color:var(--accent,#0d7680);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px}
+
 .copane{margin-top:6px}.cobox{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent,#0d7680);border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.7}.cobox.slump{border-left-color:#c98a10}.cobox p{margin:4px 0}.cogoal{margin-top:10px!important;padding-top:8px;border-top:1px dashed var(--line)}
 .moods{display:flex;gap:8px;margin:8px 0}.moods button{font-size:28px;background:var(--paper);border:1px solid var(--line);border-radius:12px;width:54px;height:54px;cursor:pointer}.moods button[aria-pressed=true]{border-color:var(--accent,#0d7680);box-shadow:0 0 0 2px var(--accent,#0d7680)}
 #htxt{width:100%}.hchat{display:flex;flex-direction:column;gap:8px;margin:12px 0}.hm{max-width:80%;padding:9px 13px;border-radius:14px;line-height:1.6;font-size:15px;white-space:pre-wrap}.hm.me{align-self:flex-end;background:color-mix(in srgb,var(--accent,#0d7680) 14%,var(--paper));}.hm.ai{color:var(--ink);font-weight:400;align-self:flex-start;background:var(--paper);border:1px solid var(--line)}
@@ -979,7 +988,7 @@ body.xmon{overflow:hidden}
 #tab-today.exammode #td-pred,#tab-today.exammode #td-memo{display:none}
 .tdmemo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 2px;max-width:420px}.lbar span{display:block;height:100%;background:var(--accent,#0d7680)}.lrow .acts{flex-wrap:wrap;gap:6px}.lplus{display:inline-flex;gap:4px;align-items:center}.lnum{width:56px}
-#tab-grades .tbtns label,#tab-memo .tbtns label{display:inline-flex;gap:6px;align-items:center}
+#tab-grades .tbtns label,#tab-memo .tbtns label,#tab-dream .tbtns label,#tab-coach .tbtns label,#tab-school .tbtns label{display:inline-flex;gap:6px;align-items:center}
 .grows{display:flex;flex-direction:column;gap:6px}
 .grow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .grow .gn{flex:1 1 140px;min-width:0}
@@ -1192,9 +1201,23 @@ body.xmon{overflow:hidden}
     <div id="tllist" class="tl"></div>
   </div>
 </div></section>
+<section class="band panel" id="tab-dream"><div class="wrap">
+  <h2>꿈 찾기</h2>
+  <p class="lead2">아직 꿈이 없어도, 자주 바뀌어도 괜찮아요. 작은 미션을 하나씩 하면서 나를 알아 가요. 직업에서 학과, 고등학교 과목까지 한 줄로 이어 볼 수 있어요.</p>
+  <div class="subtabs" role="tablist" aria-label="꿈 찾기 메뉴"><button type="button" data-dr="journey" aria-selected="true">꿈 탐색 여정</button><button type="button" data-dr="quiz">관심 알아보기</button><button type="button" data-dr="map">꿈 지도</button></div>
+  <div class="drpane" id="dr-journey"><div id="drjourney"></div></div>
+  <div class="drpane" id="dr-quiz" hidden><div id="drquiz"></div></div>
+  <div class="drpane" id="dr-map" hidden>
+    <div class="tbtns"><label>계열<select id="drfld"></select></label><label>찾기<input id="drq" maxlength="20" placeholder="예: 약사, 화학, 코딩"></label></div>
+    <div id="drlikes"></div>
+    <p class="note">과목 이름은 2022 개정 교육과정(2025년 고1부터) 기준이에요. 학교마다 열리는 과목이 다르고, 대학별 권장 과목은 대학 발표를 꼭 확인하세요.</p>
+    <div id="drlist"></div>
+  </div>
+</div></section>
 <section class="band panel" id="tab-today"><div class="wrap">
   <h2 id="tdh">오늘</h2>
   <div id="td-exam"></div>
+  <div class="stagebox"></div>
   <div id="td-coach" class="tdcoach"></div>
   <p class="lead2" id="tdlead">오늘 할 일, 다시 볼 문제와 카드, 이번 주 공부 시간을 한 화면에 모았어요.</p>
   <div class="tdgrid">
@@ -1446,8 +1469,8 @@ footer{padding:24px max(5vw,16px);font-size:13px;color:var(--mute)}
 <script>
 {
 /* ---------- 탭 ---------- */
-const TABS=['coach','policy','school','grades','memo','perfect','today','pricing','recommend','topics','roadmap','strategy','study','interview','record','timeline','csat','naesin','box','dday','browse','myinfo','how','submit'];
-const TABNAME={coach:'고루 코치',policy:'개인정보처리방침',school:'학교 생활',grades:'내신 성적·수시',memo:'메모장',perfect:'만점자 공부법',today:'오늘',pricing:'요금제',fun:'시험 끝나고',record:'세특 도우미',timeline:'내 활동 기록',roadmap:'진로 가이드',strategy:'입시 전략',study:'공부 기록',box:'내 보관함',dday:'D-day·마감',stats:'이용 통계',recommend:'도구 추천',topics:'주제 추천',interview:'면접 준비',csat:'수능 대비',browse:'정보 목록',myinfo:'내 학년·과목',how:'업데이트 구조',submit:'정보 등록'};
+const TABS=['dream','coach','policy','school','grades','memo','perfect','today','pricing','recommend','topics','roadmap','strategy','study','interview','record','timeline','csat','naesin','box','dday','browse','myinfo','how','submit'];
+const TABNAME={dream:'꿈 찾기',coach:'고루 코치',policy:'개인정보처리방침',school:'학교 생활',grades:'내신 성적·수시',memo:'메모장',perfect:'만점자 공부법',today:'오늘',pricing:'요금제',fun:'시험 끝나고',record:'세특 도우미',timeline:'내 활동 기록',roadmap:'진로 가이드',strategy:'입시 전략',study:'공부 기록',box:'내 보관함',dday:'D-day·마감',stats:'이용 통계',recommend:'도구 추천',topics:'주제 추천',interview:'면접 준비',csat:'수능 대비',browse:'정보 목록',myinfo:'내 학년·과목',how:'업데이트 구조',submit:'정보 등록'};
 function showTab(){const h=(location.hash||'').slice(1).split('?')[0];const def=(()=>{try{const s=JSON.parse(localStorage.getItem('goru-study-v1')||'{}'),d=JSON.parse(localStorage.getItem('goru-dday-v1')||'[]');return ((s.sess||[]).length||(s.plans||[]).length||(s.decks||[]).length||d.length)?'today':'recommend'}catch(_){return 'recommend'}})();const id=TABS.includes(h)?h:def;
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='tab-'+id));
   document.querySelectorAll('.tabs a,.drawer a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -2982,7 +3005,7 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#dday'||location.h
 (()=>{
 const SDKEY='goru-study-v1';let SD={sess:[],mocks:[],mins:[],music:''};try{const v=JSON.parse(localStorage.getItem(SDKEY)||'null');if(v)SD={...SD,...v}}catch(_){}
 function sdSave(){try{localStorage.setItem(SDKEY,JSON.stringify(SD))}catch(_){}if(UDB&&UID)UDB.doc(`data/users/${UID}/lists/study/main`).set(JSON.parse(JSON.stringify(SD))).catch(()=>{})}
-window.GORU_STUDY_LOAD=async(d,id)=>{try{const r=await d.doc(`data/users/${id}/lists/study/main`).get();if(r.exists){const x=r.data(),mg=(a,b)=>[...(a||[]),...(b||[]).filter(y=>!(a||[]).some(z=>z.id===y.id))];const un=(a,b)=>[...new Set([...(a||[]),...(b||[])])].sort();const mgT=(a,b)=>{const m=new Map();[...(a||[]),...(b||[])].forEach(y=>{const o=m.get(y.id);if(!o||(y.t||0)>(o.t||0))m.set(y.id,y)});return [...m.values()]};SD={sess:mg(x.sess,SD.sess).slice(-400),mocks:mg(x.mocks,SD.mocks),mins:mg(x.mins,SD.mins),music:x.music||SD.music,visits:un(x.visits,SD.visits).slice(-500),unlocked:un(x.unlocked,SD.unlocked),plans:mg(x.plans,SD.plans),decks:mg(x.decks,SD.decks),groups:[...(x.groups||[]),...(SD.groups||[]).filter(g=>!(x.groups||[]).some(y=>y.code===g.code))],mlist:mg(x.mlist,SD.mlist).slice(0,40),mrec:x.mrec===undefined?SD.mrec:x.mrec,mmode:x.mmode||SD.mmode,gone:un(x.gone,SD.gone).slice(-400),gset:x.gset||SD.gset,grades:mgT(x.grades,SD.grades),memos:mgT(x.memos,SD.memos),lecs:mgT(x.lecs,SD.lecs),lnotes:mgT(x.lnotes,SD.lnotes),tl:mgT(x.tl,SD.tl),coach:x.coach||SD.coach,sh:mgT(x.sh,SD.sh),tt:(x.tt&&(x.tt.t||0)>=((SD.tt&&SD.tt.t)||0))?x.tt:SD.tt,school:x.school||SD.school,dplan:{...(SD.dplan||{}),...(x.dplan||{})}};SD.lnotes=SD.lnotes.filter(r=>!SD.gone.includes(r.id));SD.tl=(SD.tl||[]).filter(r=>!SD.gone.includes(r.id));SD.sh=SD.sh.filter(r=>!SD.gone.includes(r.id));SD.lecs=SD.lecs.filter(r=>!SD.gone.includes(r.id));SD.grades=SD.grades.filter(r=>!SD.gone.includes(r.id));SD.memos=SD.memos.filter(r=>!SD.gone.includes(r.id));try{drawMList();mmodeUI()}catch(_){}window.dispatchEvent(new Event('goru-sd-synced'));try{localStorage.setItem(SDKEY,JSON.stringify(SD))}catch(_){}drawStudy()}else if(SD.sess.length||SD.mocks.length)sdSave()}catch(_){}};
+window.GORU_STUDY_LOAD=async(d,id)=>{try{const r=await d.doc(`data/users/${id}/lists/study/main`).get();if(r.exists){const x=r.data(),mg=(a,b)=>[...(a||[]),...(b||[]).filter(y=>!(a||[]).some(z=>z.id===y.id))];const un=(a,b)=>[...new Set([...(a||[]),...(b||[])])].sort();const mgT=(a,b)=>{const m=new Map();[...(a||[]),...(b||[])].forEach(y=>{const o=m.get(y.id);if(!o||(y.t||0)>(o.t||0))m.set(y.id,y)});return [...m.values()]};SD={sess:mg(x.sess,SD.sess).slice(-400),mocks:mg(x.mocks,SD.mocks),mins:mg(x.mins,SD.mins),music:x.music||SD.music,visits:un(x.visits,SD.visits).slice(-500),unlocked:un(x.unlocked,SD.unlocked),plans:mg(x.plans,SD.plans),decks:mg(x.decks,SD.decks),groups:[...(x.groups||[]),...(SD.groups||[]).filter(g=>!(x.groups||[]).some(y=>y.code===g.code))],mlist:mg(x.mlist,SD.mlist).slice(0,40),mrec:x.mrec===undefined?SD.mrec:x.mrec,mmode:x.mmode||SD.mmode,gone:un(x.gone,SD.gone).slice(-400),gset:x.gset||SD.gset,grades:mgT(x.grades,SD.grades),memos:mgT(x.memos,SD.memos),lecs:mgT(x.lecs,SD.lecs),lnotes:mgT(x.lnotes,SD.lnotes),tl:mgT(x.tl,SD.tl),dream:x.dream||SD.dream,coach:x.coach||SD.coach,sh:mgT(x.sh,SD.sh),tt:(x.tt&&(x.tt.t||0)>=((SD.tt&&SD.tt.t)||0))?x.tt:SD.tt,school:x.school||SD.school,dplan:{...(SD.dplan||{}),...(x.dplan||{})}};SD.lnotes=SD.lnotes.filter(r=>!SD.gone.includes(r.id));SD.tl=(SD.tl||[]).filter(r=>!SD.gone.includes(r.id));SD.sh=SD.sh.filter(r=>!SD.gone.includes(r.id));SD.lecs=SD.lecs.filter(r=>!SD.gone.includes(r.id));SD.grades=SD.grades.filter(r=>!SD.gone.includes(r.id));SD.memos=SD.memos.filter(r=>!SD.gone.includes(r.id));try{drawMList();mmodeUI()}catch(_){}window.dispatchEvent(new Event('goru-sd-synced'));try{localStorage.setItem(SDKEY,JSON.stringify(SD))}catch(_){}drawStudy()}else if(SD.sess.length||SD.mocks.length)sdSave()}catch(_){}};
 const fmt=(ms,dec)=>{const t=Math.max(0,ms),h=Math.floor(t/3600000),m=Math.floor(t/60000)%60,s=Math.floor(t/1000)%60,d=Math.floor(t/100)%10;return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(s).padStart(2,'0')+(dec?'.'+d:'')};
 const fmin=m=>m<1?`${Math.round(m*60)}초`:m>=60?`${Math.floor(m/60)}시간${m%60?' '+Math.round(m%60)+'분':''}`:`${Math.round(m)}분`;
 const SWKEY='goru-sw-v1';let SW={run:false,base:0,t0:0,laps:[],sub:'국어',cat:'js',no:1,goal:120};try{const v=JSON.parse(localStorage.getItem(SWKEY)||'null');if(v)SW={...SW,...v}}catch(_){}
@@ -3574,6 +3597,82 @@ function drawTL(){const L=SD.tl.slice().sort((a,b)=>a.d<b.d?1:-1);$('#tllist').i
 $('#tllist').addEventListener('click',e=>{const b=e.target.closest('[data-tldel]');if(!b)return;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='?';return}SD.tl=SD.tl.filter(x=>x.id!==b.dataset.tldel);gone(b.dataset.tldel);sdSave();drawTL()});
 function drawAll(){drawTalk();drawTL()}
 drawAll();addEventListener('hashchange',()=>{if(location.hash==='#coach')drawAll()});window.addEventListener('goru-sd-synced',()=>{SD.coach=SD.coach||{tone:'mid'};SD.tl=SD.tl||[];drawAll()});
+})();
+
+
+/* ===== 꿈 찾기: 여정 · 관심 알아보기 · 꿈 지도 ===== */
+(function(){const $=s=>document.querySelector(s);SD.dream=SD.dream||{m:{},like:[],ty:null};
+/* 관심 유형 (고루가 만든 간단 질문, 공식 검사 아님) */
+const TY={R:['만들기·움직이기','손으로 만들고 고치거나 몸을 쓰는 일을 좋아해요'],I:['탐구하기','왜 그런지 파고들고 실험·분석하는 걸 좋아해요'],A:['표현하기','글·그림·영상·음악으로 생각을 표현하는 걸 좋아해요'],S:['돕기·가르치기','사람을 돕고 가르치고 돌보는 일이 즐거워요'],E:['이끌기·설득하기','앞장서서 일을 꾸리고 사람을 설득하는 게 재밌어요'],C:['정리하기','계획·기록·숫자를 꼼꼼하게 정리하는 게 편해요']};
+const Q=[['R','고장 난 물건을 직접 뜯어보고 고쳐 보고 싶다'],['I','과학 영상이나 다큐를 보면 더 찾아보게 된다'],['A','내 생각을 그림·글·영상으로 표현하는 게 즐겁다'],['S','친구가 모르는 걸 설명해 줄 때 뿌듯하다'],['E','모둠 활동에서 역할을 나누고 이끄는 편이다'],['C','일정이나 자료를 깔끔하게 정리하면 기분이 좋다'],['R','실험 도구나 기계를 직접 다루는 수업이 좋다'],['I','수학·과학 문제를 오래 붙잡고 풀어도 괜찮다'],['A','남들과 다른 새로운 방식으로 해 보고 싶다'],['S','다른 사람의 고민을 들어주는 일이 익숙하다'],['E','내가 만든 걸 사람들에게 소개하고 팔아 보고 싶다'],['C','숫자나 표를 보고 틀린 곳을 잘 찾는다']];
+/* 꿈 지도: [이름, 계열, 유형, 학과, 추천 과목(일반·진로·융합), 한 줄] — 과목명은 2022 개정 교육과정 기준 */
+const DR=[
+ ['의사','의약·생명','IS','의예과','생명과학·화학·미적분Ⅰ·확률과 통계 / 세포와 물질대사·생물의 유전·화학 반응의 세계·미적분Ⅱ','사람의 몸과 병을 다뤄요. 공부 기간이 길고 수능 최저가 높아요'],
+ ['약사·신약 연구원','의약·생명','IC','약학과·제약공학과','화학·생명과학 / 물질과 에너지·화학 반응의 세계·세포와 물질대사·미적분Ⅱ','약을 만들고 안전하게 쓰도록 도와요'],
+ ['간호사','의약·생명','SI','간호학과','생명과학·화학 / 세포와 물질대사·생물의 유전 / 실용 통계','환자 곁에서 돌보는 의료 전문가예요'],
+ ['생명공학 연구원','의약·생명','IR','생명과학과·생명공학과','생명과학·화학 / 세포와 물질대사·생물의 유전 / 융합과학 탐구','유전자·세포를 연구해 새 기술을 만들어요'],
+ ['수의사','의약·생명','IR','수의예과','생명과학·화학 / 세포와 물질대사·생물의 유전','동물의 건강을 지켜요'],
+ ['AI 개발자','공학·AI','IR','컴퓨터공학과·인공지능학과','대수·미적분Ⅰ·확률과 통계·정보 / 인공지능 수학·인공지능 기초·데이터 과학·미적분Ⅱ','데이터로 스스로 배우는 프로그램을 만들어요'],
+ ['게임 개발자','공학·AI','IA','컴퓨터공학과·게임공학과','정보·대수 / 기하·인공지능 기초 / 소프트웨어와 생활','게임을 기획하고 코드로 만들어요'],
+ ['데이터 과학자','공학·AI','IC','통계학과·데이터사이언스학과','확률과 통계·정보 / 데이터 과학·인공지능 수학 / 실용 통계','숫자에서 의미를 찾아 결정을 도와요'],
+ ['반도체 엔지니어','공학·AI','IR','전자공학과·반도체공학과','물리학·화학·미적분Ⅰ / 전자기와 양자·물질과 에너지·미적분Ⅱ','칩을 설계하고 만드는 공정을 다뤄요'],
+ ['로봇 공학자','공학·AI','RI','기계공학과·로봇공학과','물리학·정보 / 역학과 에너지·기하·인공지능 기초','움직이는 기계를 설계하고 프로그래밍해요'],
+ ['건축가','공학·AI','AR','건축학과','물리학·미술 / 기하·역학과 에너지 / 도시의 미래 탐구','건물과 공간을 설계해요'],
+ ['환경 연구원','자연과학','IR','환경공학과·지구환경과학과','지구과학·화학 / 지구시스템과학 / 기후변화와 환경생태','기후와 환경 문제를 연구하고 해결해요'],
+ ['화학자','자연과학','IR','화학과·화학공학과','화학·물리학 / 물질과 에너지·화학 반응의 세계','물질의 성질과 반응을 연구해요'],
+ ['천문·우주 연구원','자연과학','I','천문우주학과·물리학과','물리학·지구과학 / 행성우주과학·전자기와 양자·미적분Ⅱ','우주와 별을 관측하고 연구해요'],
+ ['수학자·통계학자','자연과학','IC','수학과·통계학과','대수·미적분Ⅰ·확률과 통계 / 기하·미적분Ⅱ / 수학과제 탐구','수학으로 세상을 설명하고 문제를 풀어요'],
+ ['기자·PD','인문·사회','AE','언론정보학과·미디어학과','화법과 언어·독서와 작문·사회와 문화 / 문학과 영상 / 매체 의사소통','사실을 취재해 글과 영상으로 알려요'],
+ ['변호사','인문·사회','ES','법학 관련 학과(자유전공 등)','독서와 작문·현대사회와 윤리 / 법과 사회·정치 / 독서 토론과 글쓰기','법으로 사람의 권리를 지켜요'],
+ ['심리상담사','인문·사회','SI','심리학과·상담심리학과','사회와 문화·생명과학·확률과 통계 / 윤리와 사상 / 실용 통계','마음이 힘든 사람의 이야기를 듣고 도와요'],
+ ['외교관','인문·사회','ES','정치외교학과·국제학부','영어Ⅰ·세계사·현대사회와 윤리 / 국제 관계의 이해·정치 / 세계 문화와 영어','나라를 대표해 다른 나라와 협상해요'],
+ ['작가·웹소설가','인문·사회','A','국어국문학과·문예창작학과','문학·독서와 작문 / 주제 탐구 독서·문학과 영상','이야기를 만들어 글로 써요'],
+ ['경영 컨설턴트','경영·경제','EC','경영학과','확률과 통계·사회와 문화 / 경제·경제 수학 / 금융과 경제생활','기업의 문제를 분석하고 해결책을 제안해요'],
+ ['창업가','경영·경제','EA','경영학과·창업학과(전공 무관)','정보·확률과 통계 / 경제 / 금융과 경제생활·소프트웨어와 생활','문제를 찾아 새로운 서비스와 회사를 만들어요'],
+ ['회계사','경영·경제','CE','경영학과·회계학과','대수·확률과 통계 / 경제·경제 수학','회사의 돈 흐름을 정확하게 검토해요'],
+ ['마케터','경영·경제','EA','경영학과·광고홍보학과','사회와 문화·확률과 통계 / 경제 / 매체 의사소통·미디어 영어','사람들이 원하는 걸 찾아 알리는 방법을 짜요'],
+ ['초등교사','교육','SC','초등교육과(교대)','공통 과목 고르게 / 주제 탐구 독서 / 수학과 문화','아이들이 배우고 자라도록 가르쳐요'],
+ ['중등 과학교사','교육','SI','과학교육과','물리학·화학·생명과학·지구과학 중 전공 / 해당 진로선택 / 융합과학 탐구','청소년에게 과학을 가르쳐요'],
+ ['특수교사','교육','S','특수교육과','사회와 문화·생명과학 / 윤리와 사상','장애가 있는 학생의 배움을 도와요'],
+ ['디자이너','예체능·디자인','AR','시각디자인과·산업디자인과','미술·정보 / 미술 창작 / 매체 의사소통','보기 좋고 쓰기 편한 것을 디자인해요'],
+ ['영상 크리에이터','예체능·디자인','AE','영상학과·미디어학과','정보·문학 / 문학과 영상 / 매체 의사소통','기획부터 촬영·편집까지 영상을 만들어요'],
+ ['스포츠 과학자·트레이너','예체능·디자인','RS','체육교육과·스포츠과학과','체육·생명과학 / 세포와 물질대사·스포츠 생활','운동 능력과 건강을 과학적으로 키워요']];
+const MS=[['m1','관심 있는 직업 3개를 적어 보기','꿈 지도에서 ☆를 눌러 3개 고르면 돼요'],['m2','관심 알아보기 12문항 하기','나에게 맞는 일의 유형을 알아봐요'],['m3','관심 직업인 인터뷰 영상 1개 보기','"직업인 인터뷰 ○○"로 찾아보세요. 느낀 점 한 줄 남기기'],['m4','그 직업이 하루에 하는 일 3가지 찾기','커리어넷 직업 정보에서 찾을 수 있어요'],['m5','관련 학과 하나 골라 배우는 과목 보기','대학 학과 홈페이지의 교육과정을 봐요'],['m6','고등학교에서 들을 과목 미리 골라 보기','꿈 지도의 추천 과목을 참고해요'],['m7','그 분야 최신 뉴스 1개 읽기','트렌드 칸이나 뉴스에서 찾아요'],['m8','주변 어른 한 명에게 그 일에 대해 물어보기','부모님·선생님·친척 누구든 좋아요'],['m9','짧은 체험 해 보기','꿈길·청소년활동 사이트의 체험 프로그램이나 관련 영상 따라 하기'],['m10','궁금한 점으로 작은 탐구 질문 만들기','주제 추천 탭에서 다듬어요'],['m11','한 달 돌아보기','꿈이 그대로인지, 바뀌었는지 타임라인에 남겨요'],['m12','다음 목표 하나 정하기','코치 타임라인의 목표로 남겨요']];
+function dShow(k){document.querySelectorAll('[data-dr]').forEach(b=>b.setAttribute('aria-selected',b.dataset.dr===k));document.querySelectorAll('.drpane').forEach(p=>p.hidden=p.id!=='dr-'+k)}
+document.querySelectorAll('[data-dr]').forEach(b=>b.addEventListener('click',()=>dShow(b.dataset.dr)));window.GORU_DRSHOW=dShow;
+function drawJourney(){const M=SD.dream.m||{},n=MS.filter(m=>M[m[0]]).length;
+  $('#drjourney').innerHTML=`<div class="lbar" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="${n}" aria-label="꿈 탐색 여정 진행"><span style="width:${n/12*100}%"></span></div><p class="note">${n}/12 미션 · 일주일에 하나씩 해도 석 달이면 꿈이 훨씬 선명해져요. 꿈이 바뀌어도 괜찮아요. 그것도 기록이에요.</p>
+  <ol class="msl">${MS.map(m=>{const x=M[m[0]];return `<li class="${x?'done':''}"><label><input type="checkbox" data-ms="${m[0]}" ${x?'checked':''}> <b>${esc(m[1])}</b></label><br><small class="note">${esc(m[2])}</small>${x?`<input class="msnote" data-msn="${m[0]}" maxlength="120" placeholder="느낀 점 한 줄 (선택)" value="${esc(x.n||'')}">`:''}</li>`}).join('')}</ol>`}
+$('#drjourney').addEventListener('change',e=>{const c=e.target.closest('[data-ms]');const M=SD.dream.m=SD.dream.m||{};if(c){if(c.checked)M[c.dataset.ms]={d:todayS(),n:''};else delete M[c.dataset.ms];sdSave();drawJourney();return}const nn=e.target.closest('[data-msn]');if(nn&&M[nn.dataset.msn]){M[nn.dataset.msn].n=nn.value.slice(0,120);sdSave()}});
+function drawQuiz(){const r=SD.dream.ty;$('#drquiz').innerHTML=`<p class="note">고루가 만든 간단한 질문이에요(공식 심리검사가 아니에요). 정확한 검사는 <a href="https://www.career.go.kr" target="_blank" rel="noopener">커리어넷</a>이나 고용24 청소년 직업심리검사를 해 보세요.</p><form id="tyf">${Q.map((q,i)=>`<fieldset class="tyq"><legend>${i+1}. ${esc(q[1])}</legend>${[['2','그래요'],['1','조금'],['0','아니요']].map(v=>`<label><input type="radio" name="q${i}" value="${v[0]}" required> ${v[1]}</label>`).join('')}</fieldset>`).join('')}<button class="go" style="padding:0 18px">결과 보기</button></form><div id="tyout" aria-live="polite">${r?tyResult(r):''}</div>`;
+  $('#tyf').addEventListener('submit',e=>{e.preventDefault();const sc={R:0,I:0,A:0,S:0,E:0,C:0};Q.forEach((q,i)=>{const v=e.target.querySelector(`[name=q${i}]:checked`);sc[q[0]]+=v?+v.value:0});const top=Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0]).join('');SD.dream.ty={top,sc,d:todayS()};if(!SD.dream.m.m2)SD.dream.m.m2={d:todayS(),n:''};sdSave();$('#tyout').innerHTML=tyResult(SD.dream.ty);drawJourney();$('#tyout').scrollIntoView({behavior:'smooth'})})}
+function tyResult(r){const t=r.top.split('');const fit=DR.filter(d=>t.some(x=>d[2].includes(x))).sort((a,b)=>(b[2].includes(t[0])?2:0)+(b[2].includes(t[1])?1:0)-((a[2].includes(t[0])?2:0)+(a[2].includes(t[1])?1:0))).slice(0,8);
+  return `<h3>나는 ${t.map(x=>`<b>${TY[x][0]}</b>`).join(' + ')} 유형에 가까워요</h3>${li(t.map(x=>TY[x][1]))}<p>이런 꿈을 살펴보세요: ${fit.map(d=>`<button type="button" class="chip" data-drgo="${esc(d[0])}">${esc(d[0])}</button>`).join(' ')}</p><p class="note">${esc(r.d)}에 한 결과예요. 관심은 자라면서 바뀌니 몇 달 뒤에 다시 해 보세요.</p>`}
+const li=a=>'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+function drawMap(){const f=$('#drfld').value,q=$('#drq').value.trim(),like=SD.dream.like||[];const L=DR.filter(d=>(!f||d[1]===f)&&(!q||(d[0]+d[3]+d[4]+d[5]).includes(q)));
+  $('#drlist').innerHTML=L.length?L.map(d=>{const [g,j,c]=d[4].split(' / ').concat(['','']);const on=like.includes(d[0]);return `<details class="drc" data-dn="${esc(d[0])}"><summary><b>${esc(d[0])}</b> <small class="note">${esc(d[1])}</small><button type="button" class="star${on?' on':''}" data-like="${esc(d[0])}" aria-pressed="${on}" aria-label="${esc(d[0])} 관심 표시">${on?'★':'☆'}</button></summary>
+   <p>${esc(d[5])}</p><div class="drflow"><div><small>학과</small><b>${esc(d[3])}</b></div><span>→</span><div><small>고등학교에서 들으면 좋은 과목</small><span class="sj"><em>일반</em> ${esc(g)}</span>${j?`<span class="sj"><em>진로</em> ${esc(j)}</span>`:''}${c?`<span class="sj"><em>융합</em> ${esc(c)}</span>`:''}</div></div>
+   <p class="note"><a href="https://www.youtube.com/results?search_query=${encodeURIComponent('직업인 인터뷰 '+d[0])}" target="_blank" rel="noopener">직업인 인터뷰 영상 찾기 ↗</a> · <a href="https://www.career.go.kr" target="_blank" rel="noopener">커리어넷 직업 정보 ↗</a> · <a href="https://www.ggoomgil.go.kr" target="_blank" rel="noopener">꿈길 체험 ↗</a> · <a href="https://www.adiga.kr" target="_blank" rel="noopener">학과·대학 정보(어디가) ↗</a></p>${trendFor(d[1])}</details>`}).join(''):'<p class="empty2">맞는 꿈이 없어요. 다른 말로 찾아보세요.</p>';
+  $('#drlikes').innerHTML=like.length?`<p>⭐ 내 관심 꿈: ${like.map(x=>`<button type="button" class="chip" data-drgo="${esc(x)}">${esc(x)}</button>`).join(' ')}</p>`:'<p class="note">☆를 눌러 관심 꿈을 모아 보세요. 3개 모으면 여정 첫 미션이 끝나요.</p>'}
+function trendFor(f){const T=(window.GORU_TRENDS&&GORU_TRENDS.fields&&GORU_TRENDS.fields[f])||null;return T&&T.length?`<div class="drtrend"><b>요즘 이 분야 흐름</b> <small class="note">(${esc(GORU_TRENDS.updated||'')} 기준)</small>${li(T.slice(0,3).map(t=>t.t))}</div>`:''}
+window.GORU_DRAWMAP=()=>{try{drawMap()}catch(_){}};
+$('#drfld').innerHTML='<option value="">모든 계열</option>'+[...new Set(DR.map(d=>d[1]))].map(f=>`<option>${f}</option>`).join('');
+$('#drfld').addEventListener('change',drawMap);$('#drq').addEventListener('input',drawMap);
+document.addEventListener('click',e=>{const lk=e.target.closest('[data-like]');if(lk){e.preventDefault();const n=lk.dataset.like,L=SD.dream.like=SD.dream.like||[];const i=L.indexOf(n);i>=0?L.splice(i,1):L.push(n);if(L.length>=3&&!SD.dream.m.m1)SD.dream.m.m1={d:todayS(),n:''};sdSave();drawMap();drawJourney();return}
+  const g=e.target.closest('[data-drgo]');if(g){location.hash='#dream';dShow('map');$('#drfld').value='';$('#drq').value=g.dataset.drgo;drawMap();setTimeout(()=>{const d=document.querySelector(`.drc[data-dn="${CSS.escape(g.dataset.drgo)}"]`);if(d){d.open=true;d.scrollIntoView({behavior:'smooth'})}},60)}});
+function drawAll(){drawJourney();drawQuiz();drawMap()}drawAll();
+window.addEventListener('goru-sd-synced',()=>{SD.dream=SD.dream||{m:{},like:[],ty:null};drawAll()});
+})();
+
+/* ===== 학년별 시작 경로 ===== */
+(function(){const $=s=>document.querySelector(s);const K='goru-stage';const get=()=>{try{return localStorage.getItem(K)||''}catch(_){return ''}};
+const PATH={mid:['중학생',[['#dream','꿈 찾기 여정 시작','관심 알아보기 12문항부터'],['#dream','꿈 지도에서 관심 꿈 3개 고르기','직업 → 학과 → 고등학교 과목까지 이어 봐요'],['#study','공부 기록 켜기','스톱워치로 공부 습관 만들기'],['#coach','코치에게 한마디 듣기','매주 칭찬과 쓴소리'],['#recommend','AI 도구 고르기','숙제·발표에 맞는 도구 3~5개']]],
+ h1:['고1',[['#dream','꿈 지도로 과목 고르기','고교학점제 과목 선택 전에 꼭 보기'],['#topics','탐구 주제 찾기','관심 꿈과 이어지는 주제'],['#school','학교 생활 정리','시간표·수업 기록·수행평가'],['#record','세특 도우미','수업 기록을 세특 문장으로'],['#grades','내신 성적 넣기','추이와 다음 시험 예상']]],
+ h23:['고2·고3',[['#strategy','입시 전략 정하기','정시·수시 방향'],['#grades','내신 성적·수시 추천','전형과 학과 추천'],['#csat','수능 대비','실모·기출·실전 모드'],['#study','오답 노트·시험 계획','약점부터 채우기'],['#interview','면접 준비','학종 면접 연습']]]};
+function draw(){const st=get();document.querySelectorAll('.stagebox').forEach(box=>{if(!st){box.innerHTML=`<div class="stg"><b>처음 왔다면, 지금 학년을 골라 주세요</b> <span class="note">학년에 맞는 순서대로 안내해요</span><div class="tbtns"><button type="button" class="sbtn" data-stage="mid">중학생</button><button type="button" class="sbtn" data-stage="h1">고1 (예비 고1 포함)</button><button type="button" class="sbtn" data-stage="h23">고2·고3</button><button type="button" class="sbtn" data-stage="none">괜찮아요</button></div></div>`;return}
+  if(st==='none'){box.innerHTML='';return}const P=PATH[st];box.innerHTML=`<div class="stg"><b>${P[0]} 추천 순서</b> <button type="button" class="linkbtn" data-stage="">학년 바꾸기</button><ol class="stgl">${P[1].map(x=>`<li><a href="${x[0]}">${esc(x[1])}</a> <small class="note">${esc(x[2])}</small></li>`).join('')}</ol></div>`})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-stage]');if(!b)return;try{b.dataset.stage?localStorage.setItem(K,b.dataset.stage):localStorage.removeItem(K)}catch(_){}draw()});
+draw();addEventListener('hashchange',draw);
 })();
 
 /* ===== 메모장 ===== */
@@ -4435,7 +4534,7 @@ $('#pickf').addEventListener('submit',e=>{e.preventDefault();const k=$('#pickwha
 })();
 
 /* ===== 빠른 찾기 (Ctrl+K) ===== */
-(function(){const F=[['오늘','#today','할 일 오늘 요약'],['도구 추천','#recommend','AI 앱 사이트 추천 채팅'],['AI 도구 고르기','#recommend','무슨 도구 써야 고르기','pickbox'],['주제 추천','#topics','탐구 주제 세특'],['진로 가이드','#roadmap','진로 꿈 로드맵'],['입시 전략','#strategy','정시 수시'],['공부 기록 · 스톱워치','#study','스톱워치 타이머 음악','sw'],['오답 노트','#study','오답 틀린 문제 복습','wrong'],['시험 계획','#study','시험 계획 범위','plan'],['암기 카드','#study','암기 단어 카드','deck'],['하루 계획','#study','시간 계획 실제','day'],['인강','#study','인강 강좌 진도','lec'],['친구','#study','친구 그룹 같이 공부','friend'],['모의고사 성적','#study','모의고사 등급','mock'],['수능 대비','#csat','실모 기출 문제지 실전 모드'],['내신 대비','#naesin','내신 시험지 분석'],['내 보관함','#box','저장 백업 개인정보'],['학교 생활','#school','시간표 수업 기록 수행평가 급식 학사일정'],['내신 성적·수시 추천','#grades','성적 예측 수시 전형 학과'],['메모장','#memo','메모'],['수능 만점자 공부법','#perfect','만점자 공부법'],['면접 준비','#interview','면접'],['세특 도우미','#record','세특 생기부'],['D-day','#dday','디데이 일정'],['테마','#skin','테마 눈 밝기'],['개인정보처리방침','#policy','개인정보 약관 14세']];
+(function(){const F=[['오늘','#today','할 일 오늘 요약'],['꿈 찾기','#dream','꿈 진로 직업 학과 과목 선택 관심 검사'],['고루 코치','#coach','코치 칭찬 쓴소리 위로 마음 기분 타임라인 목표'],['도구 추천','#recommend','AI 앱 사이트 추천 채팅'],['AI 도구 고르기','#recommend','무슨 도구 써야 고르기','pickbox'],['주제 추천','#topics','탐구 주제 세특'],['진로 가이드','#roadmap','진로 꿈 로드맵'],['입시 전략','#strategy','정시 수시'],['공부 기록 · 스톱워치','#study','스톱워치 타이머 음악','sw'],['오답 노트','#study','오답 틀린 문제 복습','wrong'],['시험 계획','#study','시험 계획 범위','plan'],['암기 카드','#study','암기 단어 카드','deck'],['하루 계획','#study','시간 계획 실제','day'],['인강','#study','인강 강좌 진도','lec'],['친구','#study','친구 그룹 같이 공부','friend'],['모의고사 성적','#study','모의고사 등급','mock'],['수능 대비','#csat','실모 기출 문제지 실전 모드'],['내신 대비','#naesin','내신 시험지 분석'],['내 보관함','#box','저장 백업 개인정보'],['학교 생활','#school','시간표 수업 기록 수행평가 급식 학사일정'],['내신 성적·수시 추천','#grades','성적 예측 수시 전형 학과'],['메모장','#memo','메모'],['수능 만점자 공부법','#perfect','만점자 공부법'],['면접 준비','#interview','면접'],['세특 도우미','#record','세특 생기부'],['D-day','#dday','디데이 일정'],['테마','#skin','테마 눈 밝기'],['개인정보처리방침','#policy','개인정보 약관 14세']];
 const ov=document.createElement('div');ov.id='qfind';ov.className='qfind';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','빠른 찾기');
 ov.innerHTML=`<div class="qfbox"><input id="qfin" placeholder="어디로 갈까요? 예: 오답, 급식, 논문" autocomplete="off" aria-label="찾을 기능" role="combobox" aria-controls="qfl" aria-expanded="true"><ul id="qfl" role="listbox"></ul><p class="note">↑↓로 고르고 Enter · Esc로 닫기</p></div>`;document.body.appendChild(ov);
 let sel=0,res=[];const inp=ov.querySelector('#qfin'),ul=ov.querySelector('#qfl');
