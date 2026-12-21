@@ -1919,7 +1919,7 @@ async function fbLoad(){if(FBA)return;const base='https://www.gstatic.com/fireba
 // 로그인 버튼을 누르자마자 팝업을 열 수 있게, 화면이 뜬 뒤 로그인 도구를 미리 받아 둬요
 if(FB_ON)addEventListener('load',()=>{(window.requestIdleCallback||setTimeout)(()=>fbLoad().catch(()=>{}),{timeout:3000})});
 /* 하루 방문 수: 기기마다 하루 한 번 +1 (개인정보 없이 숫자만) */
-const GA_ID='';const anaOff=()=>{try{return localStorage.getItem('goru-ana-off')==='1'}catch(_){return false}};
+const GA_ID='G-XT7CF12YB6';const anaOff=()=>{try{return localStorage.getItem('goru-ana-off')==='1'}catch(_){return false}};
 const dKey=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
 if(FB_ON)addEventListener('load',()=>setTimeout(async()=>{if(anaOff())return;const d=dKey();try{if(localStorage.getItem('goru-visit-day')===d)return}catch(_){return}
   try{await fbLoad();await FBS.collection('stats').doc(d).set({n:firebase.firestore.FieldValue.increment(1)},{merge:true});localStorage.setItem('goru-visit-day',d)}catch(_){}},5000));
