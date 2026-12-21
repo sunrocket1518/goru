@@ -84,7 +84,7 @@ details.more summary::-webkit-details-marker{display:none}details.more[open] sum
 </style>
 <header class="top"><div class="wrap">
   <a class="logo" href="#recommend" id="logo" aria-label="고루 홈으로">고루<span>정보를 골고루</span></a>
-  <nav class="tabs" aria-label="주요 메뉴"><a href="#today">오늘</a><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로 가이드</a><a href="#strategy">입시 전략</a><a href="#study">공부 기록</a><a href="#interview">면접 준비</a><a href="#csat">수능 대비</a><a href="#box">내 보관함</a></nav>
+  <nav class="tabs" aria-label="주요 메뉴"><a href="#today">오늘</a><a href="#coach">코치</a><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로 가이드</a><a href="#strategy">입시 전략</a><a href="#study">공부 기록</a><a href="#interview">면접 준비</a><a href="#csat">수능 대비</a><a href="#box">내 보관함</a></nav>
   <span class="curtab" id="curtab"></span>
   <button type="button" class="qfbtn" id="qfbtn" aria-label="빠른 찾기 (Ctrl+K)" title="빠른 찾기 (Ctrl+K)">🔍</button>
   <button type="button" class="burger" id="burger" aria-label="전체 메뉴" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -92,7 +92,7 @@ details.more summary::-webkit-details-marker{display:none}details.more[open] sum
 </div>
 <nav class="drawer" id="drawer" aria-label="전체 메뉴" hidden>
   <p class="dh">메뉴</p>
-  <div class="dlist" id="dlist"><a href="#today">오늘</a><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로별 시작 가이드</a><a href="#strategy">정시·수시 전략</a><a href="#study">스톱워치·타이머·음악</a><a href="#interview">면접 준비</a><a href="#record">세특 초안 도우미</a><a href="#csat">수능 대비</a><a href="#naesin">내신 대비</a><a href="#school">학교 생활 (시간표·수행·급식)</a><a href="#recommend" data-gopick>AI 도구 고르기</a><a href="#policy">개인정보처리방침</a><a href="#grades">내신 성적·수시 추천</a><a href="#perfect">수능 만점자 공부법</a><a href="#memo">메모장</a>
+  <div class="dlist" id="dlist"><a href="#today">오늘</a><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로별 시작 가이드</a><a href="#strategy">정시·수시 전략</a><a href="#study">스톱워치·타이머·음악</a><a href="#interview">면접 준비</a><a href="#record">세특 초안 도우미</a><a href="#csat">수능 대비</a><a href="#naesin">내신 대비</a><a href="#coach">고루 코치 (한마디·마음 이야기·타임라인)</a><a href="#school">학교 생활 (시간표·수행·급식)</a><a href="#recommend" data-gopick>AI 도구 고르기</a><a href="#policy">개인정보처리방침</a><a href="#grades">내신 성적·수시 추천</a><a href="#perfect">수능 만점자 공부법</a><a href="#memo">메모장</a>
   <hr><a href="#box">내 보관함</a><a href="#timeline">내 활동 기록</a><a href="#dday">D-day·마감 알림</a><a href="#browse">정보 목록</a><a href="#myinfo">내 학년·과목 설정·테마</a><a href="#" class="fbopen">의견 보내기 (베타)</a><a href="#how">업데이트 구조·신고</a><a href="#pricing">요금제·내 데이터</a><a href="#submit">정보 등록</a><hr><a href="#" id="installApp">홈 화면에 추가 (앱처럼 쓰기)</a></div>
   <div class="dacct" id="dacct"></div>
 </nav></header>
@@ -945,6 +945,11 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 
 <style>
 .gtpane{margin-top:6px}
+.copane{margin-top:6px}.cobox{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent,#0d7680);border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.7}.cobox.slump{border-left-color:#c98a10}.cobox p{margin:4px 0}.cogoal{margin-top:10px!important;padding-top:8px;border-top:1px dashed var(--line)}
+.moods{display:flex;gap:8px;margin:8px 0}.moods button{font-size:28px;background:var(--paper);border:1px solid var(--line);border-radius:12px;width:54px;height:54px;cursor:pointer}.moods button[aria-pressed=true]{border-color:var(--accent,#0d7680);box-shadow:0 0 0 2px var(--accent,#0d7680)}
+#htxt{width:100%}.hchat{display:flex;flex-direction:column;gap:8px;margin:12px 0}.hm{max-width:80%;padding:9px 13px;border-radius:14px;line-height:1.6;font-size:15px;white-space:pre-wrap}.hm.me{align-self:flex-end;background:color-mix(in srgb,var(--accent,#0d7680) 14%,var(--paper));}.hm.ai{color:var(--ink);font-weight:400;align-self:flex-start;background:var(--paper);border:1px solid var(--line)}
+.tl{border-left:2px solid var(--line);margin:12px 0 0 8px;padding-left:14px}.tli{position:relative;display:grid;grid-template-columns:96px 1fr auto;gap:8px;align-items:start;margin:10px 0}.tli::before{content:"";position:absolute;left:-21px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent,#0d7680)}.tl-dream::before{background:#3a9a4a}.tl-win::before{background:#c98a10}.tl-look::before{background:#6b7fa8}.tld{font-size:13px;color:var(--mute)}
+.tdcoach p{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px}
 .agegate{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}.agebox{background:var(--paper);color:var(--ink);border-radius:14px;padding:18px 20px;max-width:440px;box-shadow:0 10px 40px rgba(0,0,0,.3)}.agebox h3{margin-top:0}
 .qfbtn{background:none;border:1px solid var(--line);border-radius:999px;min-width:40px;height:36px;cursor:pointer;font-size:16px;color:inherit}
 .qfind{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.35);display:flex;justify-content:center;align-items:flex-start;padding:12vh 12px 0}.qfbox{background:var(--paper);color:var(--ink);border-radius:14px;padding:12px;width:min(560px,100%);box-shadow:0 10px 40px rgba(0,0,0,.3)}.qfbox input{width:100%;font-size:18px;padding:10px 12px}.qfbox ul{list-style:none;margin:8px 0 0;padding:0;max-height:50vh;overflow:auto}.qfbox li{padding:9px 12px;border-radius:8px;cursor:pointer}.qfbox li[aria-selected=true]{background:color-mix(in srgb,var(--accent,#0d7680) 15%,transparent)}
@@ -1159,9 +1164,38 @@ body.xmon{overflow:hidden}
   <p>개인정보에 관한 문의나 삭제 요청은 화면의 <b>'의견'</b> 버튼으로 보내 주세요. 운영자: 고루 운영팀 (학생 개발자)</p>
   <p class="note">이 방침이 바뀌면 이 페이지에 시행일과 함께 알려요.</p>
 </div></section>
+<section class="band panel" id="tab-coach"><div class="wrap">
+  <h2>고루 코치</h2>
+  <p class="lead2">내 기록을 보고 잘한 건 칭찬하고, 미룬 건 솔직하게 말해 줘요. 힘든 날엔 이야기를 들어 줄게요.</p>
+  <div class="subtabs" role="tablist" aria-label="코치 메뉴"><button type="button" data-co="talk" aria-selected="true">이번 주 한마디</button><button type="button" data-co="heart">마음 이야기</button><button type="button" data-co="tl">성장 타임라인</button></div>
+
+  <div class="copane" id="co-talk">
+    <div class="tbtns"><label>말투<select id="cotone"><option value="soft">다정하게</option><option value="mid" selected>반반</option><option value="hard">직설적으로</option></select></label></div>
+    <div id="coout" aria-live="polite"></div>
+  </div>
+
+  <div class="copane" id="co-heart" hidden>
+    <p class="note">오늘 기분은 어때요? 하고 싶은 말을 편하게 적어도 돼요. 여기 적은 내용은 <b>이 기기에만</b> 저장되고, 내 AI를 연결했다면 답을 만들 때만 그 AI로 보내져요.</p>
+    <div class="moods" role="radiogroup" aria-label="오늘 기분"><button type="button" data-mood="5" aria-label="아주 좋아요">😄</button><button type="button" data-mood="4" aria-label="좋아요">🙂</button><button type="button" data-mood="3" aria-label="그냥 그래요">😐</button><button type="button" data-mood="2" aria-label="안 좋아요">😔</button><button type="button" data-mood="1" aria-label="많이 힘들어요">😢</button></div>
+    <form id="hf"><textarea id="htxt" rows="3" maxlength="1000" placeholder="무슨 일이 있었는지, 어떤 마음인지 적어 보세요" aria-label="하고 싶은 말"></textarea><div class="tbtns"><button class="go" style="padding:0 18px">보내기</button><button type="button" class="sbtn" id="hclear">대화 지우기</button></div></form>
+    <div id="hchat" class="hchat" aria-live="polite"></div>
+    <div id="hmoodweek"></div>
+  </div>
+
+  <div class="copane" id="co-tl" hidden>
+    <form class="form" id="tlf" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <label>종류<select id="tltype"><option value="goal">목표</option><option value="look">돌아보기</option><option value="dream">꿈이 바뀌었어요</option><option value="win">해냈어요</option></select></label>
+      <label style="grid-column:span 2">내용<input id="tltxt" maxlength="200" required placeholder="예: 이번 학기 수학 2등급 만들기"></label>
+      <button class="go" style="padding:0 18px;align-self:end">남기기</button>
+    </form>
+    <p class="note" id="tlmsg" aria-live="polite"></p>
+    <div id="tllist" class="tl"></div>
+  </div>
+</div></section>
 <section class="band panel" id="tab-today"><div class="wrap">
   <h2 id="tdh">오늘</h2>
   <div id="td-exam"></div>
+  <div id="td-coach" class="tdcoach"></div>
   <p class="lead2" id="tdlead">오늘 할 일, 다시 볼 문제와 카드, 이번 주 공부 시간을 한 화면에 모았어요.</p>
   <div class="tdgrid">
     <div class="tdc" id="td-dday"></div>
@@ -1412,8 +1446,8 @@ footer{padding:24px max(5vw,16px);font-size:13px;color:var(--mute)}
 <script>
 {
 /* ---------- 탭 ---------- */
-const TABS=['policy','school','grades','memo','perfect','today','pricing','recommend','topics','roadmap','strategy','study','interview','record','timeline','csat','naesin','box','dday','browse','myinfo','how','submit'];
-const TABNAME={policy:'개인정보처리방침',school:'학교 생활',grades:'내신 성적·수시',memo:'메모장',perfect:'만점자 공부법',today:'오늘',pricing:'요금제',fun:'시험 끝나고',record:'세특 도우미',timeline:'내 활동 기록',roadmap:'진로 가이드',strategy:'입시 전략',study:'공부 기록',box:'내 보관함',dday:'D-day·마감',stats:'이용 통계',recommend:'도구 추천',topics:'주제 추천',interview:'면접 준비',csat:'수능 대비',browse:'정보 목록',myinfo:'내 학년·과목',how:'업데이트 구조',submit:'정보 등록'};
+const TABS=['coach','policy','school','grades','memo','perfect','today','pricing','recommend','topics','roadmap','strategy','study','interview','record','timeline','csat','naesin','box','dday','browse','myinfo','how','submit'];
+const TABNAME={coach:'고루 코치',policy:'개인정보처리방침',school:'학교 생활',grades:'내신 성적·수시',memo:'메모장',perfect:'만점자 공부법',today:'오늘',pricing:'요금제',fun:'시험 끝나고',record:'세특 도우미',timeline:'내 활동 기록',roadmap:'진로 가이드',strategy:'입시 전략',study:'공부 기록',box:'내 보관함',dday:'D-day·마감',stats:'이용 통계',recommend:'도구 추천',topics:'주제 추천',interview:'면접 준비',csat:'수능 대비',browse:'정보 목록',myinfo:'내 학년·과목',how:'업데이트 구조',submit:'정보 등록'};
 function showTab(){const h=(location.hash||'').slice(1).split('?')[0];const def=(()=>{try{const s=JSON.parse(localStorage.getItem('goru-study-v1')||'{}'),d=JSON.parse(localStorage.getItem('goru-dday-v1')||'[]');return ((s.sess||[]).length||(s.plans||[]).length||(s.decks||[]).length||d.length)?'today':'recommend'}catch(_){return 'recommend'}})();const id=TABS.includes(h)?h:def;
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='tab-'+id));
   document.querySelectorAll('.tabs a,.drawer a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -2948,7 +2982,7 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#dday'||location.h
 (()=>{
 const SDKEY='goru-study-v1';let SD={sess:[],mocks:[],mins:[],music:''};try{const v=JSON.parse(localStorage.getItem(SDKEY)||'null');if(v)SD={...SD,...v}}catch(_){}
 function sdSave(){try{localStorage.setItem(SDKEY,JSON.stringify(SD))}catch(_){}if(UDB&&UID)UDB.doc(`data/users/${UID}/lists/study/main`).set(JSON.parse(JSON.stringify(SD))).catch(()=>{})}
-window.GORU_STUDY_LOAD=async(d,id)=>{try{const r=await d.doc(`data/users/${id}/lists/study/main`).get();if(r.exists){const x=r.data(),mg=(a,b)=>[...(a||[]),...(b||[]).filter(y=>!(a||[]).some(z=>z.id===y.id))];const un=(a,b)=>[...new Set([...(a||[]),...(b||[])])].sort();const mgT=(a,b)=>{const m=new Map();[...(a||[]),...(b||[])].forEach(y=>{const o=m.get(y.id);if(!o||(y.t||0)>(o.t||0))m.set(y.id,y)});return [...m.values()]};SD={sess:mg(x.sess,SD.sess).slice(-400),mocks:mg(x.mocks,SD.mocks),mins:mg(x.mins,SD.mins),music:x.music||SD.music,visits:un(x.visits,SD.visits).slice(-500),unlocked:un(x.unlocked,SD.unlocked),plans:mg(x.plans,SD.plans),decks:mg(x.decks,SD.decks),groups:[...(x.groups||[]),...(SD.groups||[]).filter(g=>!(x.groups||[]).some(y=>y.code===g.code))],mlist:mg(x.mlist,SD.mlist).slice(0,40),mrec:x.mrec===undefined?SD.mrec:x.mrec,mmode:x.mmode||SD.mmode,gone:un(x.gone,SD.gone).slice(-400),gset:x.gset||SD.gset,grades:mgT(x.grades,SD.grades),memos:mgT(x.memos,SD.memos),lecs:mgT(x.lecs,SD.lecs),lnotes:mgT(x.lnotes,SD.lnotes),sh:mgT(x.sh,SD.sh),tt:(x.tt&&(x.tt.t||0)>=((SD.tt&&SD.tt.t)||0))?x.tt:SD.tt,school:x.school||SD.school,dplan:{...(SD.dplan||{}),...(x.dplan||{})}};SD.lnotes=SD.lnotes.filter(r=>!SD.gone.includes(r.id));SD.sh=SD.sh.filter(r=>!SD.gone.includes(r.id));SD.lecs=SD.lecs.filter(r=>!SD.gone.includes(r.id));SD.grades=SD.grades.filter(r=>!SD.gone.includes(r.id));SD.memos=SD.memos.filter(r=>!SD.gone.includes(r.id));try{drawMList();mmodeUI()}catch(_){}window.dispatchEvent(new Event('goru-sd-synced'));try{localStorage.setItem(SDKEY,JSON.stringify(SD))}catch(_){}drawStudy()}else if(SD.sess.length||SD.mocks.length)sdSave()}catch(_){}};
+window.GORU_STUDY_LOAD=async(d,id)=>{try{const r=await d.doc(`data/users/${id}/lists/study/main`).get();if(r.exists){const x=r.data(),mg=(a,b)=>[...(a||[]),...(b||[]).filter(y=>!(a||[]).some(z=>z.id===y.id))];const un=(a,b)=>[...new Set([...(a||[]),...(b||[])])].sort();const mgT=(a,b)=>{const m=new Map();[...(a||[]),...(b||[])].forEach(y=>{const o=m.get(y.id);if(!o||(y.t||0)>(o.t||0))m.set(y.id,y)});return [...m.values()]};SD={sess:mg(x.sess,SD.sess).slice(-400),mocks:mg(x.mocks,SD.mocks),mins:mg(x.mins,SD.mins),music:x.music||SD.music,visits:un(x.visits,SD.visits).slice(-500),unlocked:un(x.unlocked,SD.unlocked),plans:mg(x.plans,SD.plans),decks:mg(x.decks,SD.decks),groups:[...(x.groups||[]),...(SD.groups||[]).filter(g=>!(x.groups||[]).some(y=>y.code===g.code))],mlist:mg(x.mlist,SD.mlist).slice(0,40),mrec:x.mrec===undefined?SD.mrec:x.mrec,mmode:x.mmode||SD.mmode,gone:un(x.gone,SD.gone).slice(-400),gset:x.gset||SD.gset,grades:mgT(x.grades,SD.grades),memos:mgT(x.memos,SD.memos),lecs:mgT(x.lecs,SD.lecs),lnotes:mgT(x.lnotes,SD.lnotes),tl:mgT(x.tl,SD.tl),coach:x.coach||SD.coach,sh:mgT(x.sh,SD.sh),tt:(x.tt&&(x.tt.t||0)>=((SD.tt&&SD.tt.t)||0))?x.tt:SD.tt,school:x.school||SD.school,dplan:{...(SD.dplan||{}),...(x.dplan||{})}};SD.lnotes=SD.lnotes.filter(r=>!SD.gone.includes(r.id));SD.tl=(SD.tl||[]).filter(r=>!SD.gone.includes(r.id));SD.sh=SD.sh.filter(r=>!SD.gone.includes(r.id));SD.lecs=SD.lecs.filter(r=>!SD.gone.includes(r.id));SD.grades=SD.grades.filter(r=>!SD.gone.includes(r.id));SD.memos=SD.memos.filter(r=>!SD.gone.includes(r.id));try{drawMList();mmodeUI()}catch(_){}window.dispatchEvent(new Event('goru-sd-synced'));try{localStorage.setItem(SDKEY,JSON.stringify(SD))}catch(_){}drawStudy()}else if(SD.sess.length||SD.mocks.length)sdSave()}catch(_){}};
 const fmt=(ms,dec)=>{const t=Math.max(0,ms),h=Math.floor(t/3600000),m=Math.floor(t/60000)%60,s=Math.floor(t/1000)%60,d=Math.floor(t/100)%10;return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(s).padStart(2,'0')+(dec?'.'+d:'')};
 const fmin=m=>m<1?`${Math.round(m*60)}초`:m>=60?`${Math.floor(m/60)}시간${m%60?' '+Math.round(m%60)+'분':''}`:`${Math.round(m)}분`;
 const SWKEY='goru-sw-v1';let SW={run:false,base:0,t0:0,laps:[],sub:'국어',cat:'js',no:1,goal:120};try{const v=JSON.parse(localStorage.getItem(SWKEY)||'null');if(v)SW={...SW,...v}}catch(_){}
@@ -3458,6 +3492,90 @@ document.getElementById('wlist').addEventListener('click',async e=>{const b=e.ta
   catch(err){out.innerHTML=`<p class="note">안 됐어요: ${esc(String(err&&err.message||err).slice(0,120))}</p>`}finally{b.disabled=false}});
 })();
 
+
+/* ===== 고루 코치 ===== */
+(function(){const $=s=>document.querySelector(s);SD.coach=SD.coach||{tone:'mid'};SD.tl=SD.tl||[];
+function coShow(k){document.querySelectorAll('[data-co]').forEach(b=>b.setAttribute('aria-selected',b.dataset.co===k));document.querySelectorAll('.copane').forEach(p=>p.hidden=p.id!=='co-'+k);if(k==='heart')drawHeart()}
+document.querySelectorAll('[data-co]').forEach(b=>b.addEventListener('click',()=>coShow(b.dataset.co)));window.GORU_COSHOW=coShow;
+const D0=s=>new Date(s+'T00:00:00'),DAY=864e5;
+function minsBetween(a,b){return (SD.sess||[]).filter(s=>s.d>=a&&s.d<=b).reduce((t,s)=>t+s.ms/60000,0)}
+function addD(s,n){const x=D0(s);x.setDate(x.getDate()+n);return ymd(x)}
+function analyze(){const T=todayS(),w=(D0(T).getDay()+6)%7,mon=addD(T,-w);
+  const W=minsBetween(mon,T),L=minsBetween(addD(mon,-7),addD(mon,-1)),A=minsBetween(addD(T,-27),T)/4;
+  let streak=0;for(let i=0;i<60;i++){const d=addD(T,-i);if((SD.sess||[]).some(s=>s.d===d))streak++;else if(i>0)break}
+  const last=(SD.sess||[]).map(s=>s.d).sort().pop()||'',gap=last?Math.round((D0(T)-D0(last))/DAY):99;
+  const tasks=(SD.plans||[]).flatMap(p=>p.tasks||[]),late=tasks.filter(t=>!t.done&&t.d<T).length,todayLeft=tasks.filter(t=>!t.done&&t.d===T).length;
+  let wdue=0;try{wdue=(WR||[]).filter(x=>x.due<=T).length}catch(_){}
+  const shSoon=(SD.sh||[]).filter(h=>!h.done&&h.due>=T&&(D0(h.due)-D0(T))/DAY<=3);
+  const lecs=(SD.lecs||[]).filter(l=>l.goal&&l.done<l.total),lecMiss=lecs.filter(l=>(l.log||[]).filter(x=>x.d>=mon).reduce((a,x)=>a+x.n,0)<l.goal);
+  const look=(SD.tl||[]).some(x=>x.type==='look'&&x.d.slice(0,7)===T.slice(0,7));
+  return {T,W,L,A,streak,gap,late,todayLeft,wdue,shSoon,lecMiss,look,has:(SD.sess||[]).length>0||tasks.length>0}}
+const fm=m=>m>=60?`${Math.floor(m/60)}시간${m%60>=1?' '+Math.round(m%60)+'분':''}`:`${Math.round(m)}분`;
+function coach(){const a=analyze(),tone=SD.coach.tone||'mid';
+  if(!a.has)return {slump:false,lines:[['hi','아직 기록이 없어서 할 말이 많지 않아요. 공부 기록에서 스톱워치를 한 번 켜 보거나, 시험 계획을 하나 만들어 보세요. 그때부터 제가 옆에서 같이 볼게요.']],goal:'오늘 25분 스톱워치 켜 보기'};
+  const slump=a.A>=120&&a.W<a.A*0.5&&a.gap>=3;
+  if(slump)return {slump:true,lines:[['soft',`요즘 공부 기록이 ${a.gap}일째 멈춰 있어. 많이 지쳤어? 쉬어 가는 것도 필요해. 다시 시작할 땐 아주 작게, 10분만 해 보자.`]],goal:'오늘 10분만, 제일 쉬운 과목으로'};
+  const P=[],N=[];
+  if(a.W>a.L&&a.L>0)P.push([3,`이번 주 공부 시간이 지난주보다 ${fm(a.W-a.L)} 늘었어 (${fm(a.W)})`]);
+  if(a.streak>=3)P.push([2,`${a.streak}일 연속으로 공부했어`]);
+  if(a.W>=600)P.push([2,`이번 주에 벌써 ${fm(a.W)}을 공부했어`]);
+  if(!a.late&&(SD.plans||[]).length)P.push([2,'시험 계획에 밀린 할 일이 하나도 없어']);
+  if(a.wdue===0&&(typeof WR!=='undefined'&&WR.length))P.push([1,'오늘 다시 풀 오답을 다 끝냈어']);
+  if(a.look)P.push([1,'이번 달 돌아보기를 했어']);
+  if(a.late)N.push([3,`시험 계획에 밀린 할 일이 ${a.late}개 있어`,`밀린 할 일 ${Math.min(2,a.late)}개 끝내기`]);
+  if(a.shSoon.length)N.push([3,`수행평가 '${a.shSoon[0].name}' 마감이 ${dlabel(dleft(a.shSoon[0].due))}야`,`'${a.shSoon[0].name}' 체크리스트 하나 끝내기`]);
+  if(a.wdue>=5)N.push([2,`다시 풀어야 할 오답이 ${a.wdue}개 쌓였어`,'오답 3개 다시 풀기']);
+  if(a.L>0&&a.W<a.L*0.7)N.push([2,`이번 주 공부 시간이 지난주보다 ${fm(a.L-a.W)} 줄었어`,`오늘 ${fm(Math.max(30,Math.round((a.L/7)/10)*10))} 채우기`]);
+  if(a.lecMiss.length)N.push([1,`인강 '${a.lecMiss[0].name}' 이번 주 목표를 아직 못 채웠어`,`'${a.lecMiss[0].name}' 1강 듣기`]);
+  if(!a.look&&new Date().getDate()>=20)N.push([1,'이번 달 돌아보기를 아직 안 했어','이번 달 돌아보기 한 줄 쓰기']);
+  P.sort((x,y)=>y[0]-x[0]);N.sort((x,y)=>y[0]-x[0]);
+  const pr=P[0],ng=N[0];const L=[];
+  if(pr)L.push(['good',tone==='soft'?`${pr[1]}. 정말 잘하고 있어, 스스로 칭찬해 줘!`:tone==='hard'?`${pr[1]}. 좋아. 이 속도를 유지해.`:`${pr[1]}. 잘했어!`]);
+  if(ng)L.push(['push',tone==='soft'?`그리고… ${ng[1]}. 괜찮아, 오늘 하나만 해 볼까?`:tone==='hard'?`${ng[1]}. 미루면 시험 앞두고 한꺼번에 몰려. 오늘 끝내.`:`${ng[1]}. 오늘 안에 정리하자.`]);
+  if(!pr&&!ng)L.push(['good','이번 주는 무난하게 가고 있어. 지금처럼만 꾸준히 하자.']);
+  return {slump:false,lines:L,goal:ng?ng[2]:pr?'지금 흐름 그대로 오늘도 공부 시간 채우기':'25분 집중 한 번'}}
+window.GORU_COACHLINE=()=>{try{const c=coach();return {text:c.lines[0][1],slump:c.slump}}catch(_){return null}};
+function drawTalk(){$('#cotone').value=SD.coach.tone||'mid';const c=coach();
+  $('#coout').innerHTML=`<div class="cobox${c.slump?' slump':''}">${c.lines.map(l=>`<p class="co-${l[0]}">${l[0]==='good'?'👏 ':l[0]==='push'?'📌 ':l[0]==='soft'?'🫂 ':'👋 '}${esc(l[1])}</p>`).join('')}<p class="cogoal"><b>이번 주 작은 목표</b> · ${esc(c.goal)}</p>${c.slump?'<p><button type="button" class="sbtn" data-cogo="heart">이야기하고 싶어요</button> <a href="#study">10분 타이머 켜기</a></p>':''}</div>
+  <p class="note">공부 시간·시험 계획·오답·수행평가·인강 기록을 보고 매번 새로 계산해요. 기록이 많을수록 정확해져요.</p>`}
+$('#cotone').addEventListener('change',e=>{SD.coach.tone=e.target.value;sdSave();drawTalk()});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-cogo]');if(g){location.hash='#coach';setTimeout(()=>coShow(g.dataset.cogo),40)}});
+
+/* 마음 이야기 (이 기기에만 저장) */
+const HK='goru-heart-v1',MK='goru-mood-v1';const lsg=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(_){return d}},lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
+let mood=0;
+const RISK=/죽고\s*싶|자살|자해|죽을\s*래|죽어\s*버리|사라지고\s*싶|살기\s*싫|살고\s*싶지\s*않|목숨|뛰어내리|손목/;
+function crisisReply(){return '그렇게까지 힘든 마음을 꺼내 줘서 고마워. 혼자 얼마나 버거웠을지 생각하면 마음이 아파. 지금 너는 안전한 곳에 있어? 이 마음은 혼자 견디지 않아도 돼. 지금 바로 이야기 나눌 사람이 필요하면 <b>109</b>(자살예방상담전화, 24시간)나 <b>1388</b>(청소년상담, 전화·문자·카카오톡)에 연락하면 너를 도와줄 사람이 바로 받아 줘. 곁에 믿을 만한 어른이 있다면 그 사람에게도 꼭 말해 줘. 나도 여기서 계속 들을게.'}
+const POOL={exam:['시험이나 성적 때문에 많이 속상했겠다. 그만큼 잘하고 싶었다는 뜻이야. 결과가 네 가치를 정하지는 않아.','점수가 기대만큼 안 나오면 진짜 허탈하지. 오늘은 마음부터 추스르고, 내일 어디서 틀렸는지 하나만 같이 보자.'],
+ friend:['친구 일로 마음이 쓰이는구나. 사람 사이 일은 정답이 없어서 더 지치지. 네 마음이 상한 건 당연해.','관계 때문에 속상할 땐 마음이 계속 그쪽으로 가지. 지금 느끼는 감정을 그대로 적어 본 것만으로도 잘한 거야.'],
+ home:['집에서 있었던 일 때문에 힘들구나. 가장 편해야 할 곳에서 마음이 무거우면 정말 지치지.','가족한테 서운한 마음이 드는 건 이상한 게 아니야. 그만큼 가까운 사람이라 더 아픈 거야.'],
+ tired:['많이 지쳤구나. 쉬는 것도 공부의 일부야. 오늘은 일찍 자고, 내일 10분만 다시 시작해 보자.','몸도 마음도 지칠 땐 억지로 밀어붙이기보다 잠깐 멈추는 게 더 멀리 가는 방법이야.'],
+ good:['기분 좋은 날이구나! 그 마음 오래 기억해 두자. 오늘 같은 날 해낸 걸 타임라인에 한 줄 남겨 보는 건 어때?','좋은 하루였다니 나도 기뻐. 이 기운으로 오늘 할 일 하나만 가볍게 끝내 볼까?'],
+ low:['오늘 마음이 무겁구나. 무슨 일이 있었는지 더 이야기하고 싶으면 편하게 적어 줘. 들을게.','그런 날이 있지. 꼭 이유가 없어도 괜찮아. 오늘은 너한테 조금 너그러워져도 돼.']};
+function ruleReply(t,m){if(RISK.test(t))return crisisReply();const k=/시험|성적|점수|등급|모의|내신|수능/.test(t)?'exam':/친구|반 애|따돌|싸웠|서운/.test(t)?'friend':/엄마|아빠|부모|집에|가족|형|누나|언니|오빠|동생/.test(t)?'home':/피곤|지쳤|지친|힘들|졸려|잠|번아웃|하기 싫/.test(t)?'tired':(m>=4?'good':'low');const L=POOL[k];return esc(L[Math.floor(Math.random()*L.length)])+(m&&m<=2?' 그리고 힘든 마음이 오래가면 믿을 만한 사람과도 나눠 봐. 혼자 다 짊어지지 않아도 돼.':'')}
+const SYS='너는 학습 사이트 "고루"의 따뜻한 코치야. 상대는 한국 중고등학생이야. 규칙: 1) 먼저 감정을 그대로 알아주고 공감해. 판단·훈계·비교·진단은 하지 마. 2) 3~5문장으로 짧고 다정하게, 친근한 말투(반말 섞어도 됨)로. 3) 해결책은 학생이 원할 때만, 아주 작은 한 걸음으로 제안해. 4) 너는 AI라서 사람의 도움을 대신할 수 없어. 가끔 자연스럽게 믿을 만한 사람(친구·가족·선생님)과도 나눠 보길 권해. 5) 자해·자살·학대·폭력 같은 위험 신호가 보이면, 따뜻하게 걱정을 표현하고 지금 안전한지 물어본 뒤, 혼자 견디지 않도록 자살예방상담전화 109(24시간)와 청소년상담 1388(전화·문자·카카오톡)에 바로 연락할 수 있다고 부드럽게 알려 줘. 위험한 방법이나 정보는 절대 주지 마. 6) 의학적 진단이나 약 이야기는 하지 마.';
+function drawHeart(){const H=lsg(HK,[]);$('#hchat').innerHTML=H.slice(-20).map(x=>`<div class="hm ${x.r==='go'?'ai':'me'}">${x.r==='go'?x.t:esc(x.t)}</div>`).join('');
+  const M=lsg(MK,{}),T=todayS();const days=Array.from({length:7},(_,i)=>addD(T,i-6));const E=['','😢','😔','😐','🙂','😄'];
+  $('#hmoodweek').innerHTML=Object.keys(M).length?`<p class="note">최근 7일 기분: ${days.map(d=>`<span title="${d}">${E[M[d]]||'·'}</span>`).join(' ')}</p>`:'';
+  document.querySelectorAll('[data-mood]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.mood===(M[T]||0))))}
+document.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>{mood=+b.dataset.mood;const M=lsg(MK,{});M[todayS()]=mood;const ks=Object.keys(M).sort();while(ks.length>60)delete M[ks.shift()];lss(MK,M);drawHeart();$('#htxt').focus()}));
+$('#hf').addEventListener('submit',async e=>{e.preventDefault();const t=$('#htxt').value.trim();if(!t&&!mood)return;const H=lsg(HK,[]);const m=mood||lsg(MK,{})[todayS()]||0;const said=t||['','많이 힘들어요','안 좋아요','그냥 그래요','좋아요','아주 좋아요'][m];
+  H.push({r:'me',t:said});$('#htxt').value='';lss(HK,H.slice(-60));drawHeart();
+  let reply='';const risk=RISK.test(said);
+  if(!risk&&typeof aiReady==='function'&&aiReady()){try{const hist=H.slice(-8).map(x=>({role:x.r==='me'?'user':'assistant',content:x.r==='me'?x.t:x.t.replace(/<[^>]+>/g,'')}));const r=await callLLM(SYS,hist,()=>{});reply=esc(String(r||'').trim())}catch(_){reply=''}}
+  if(!reply)reply=risk?crisisReply():ruleReply(said,m);
+  H.push({r:'go',t:reply});lss(HK,H.slice(-60));drawHeart()});
+$('#hclear').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='정말 지울까요?';return}lss(HK,[]);b.dataset.sure='';b.textContent='대화 지우기';drawHeart()});
+
+/* 성장 타임라인 */
+const TI={goal:'🎯',look:'🔁',dream:'🌱',win:'🏆'},TN={goal:'목표',look:'돌아보기',dream:'꿈 변화',win:'해냈어요'};
+$('#tlf').addEventListener('submit',e=>{e.preventDefault();const txt=$('#tltxt').value.trim().slice(0,200);if(!txt)return;SD.tl.push({id:'t'+Date.now().toString(36),d:todayS(),type:$('#tltype').value,txt,t:Date.now()});sdSave();$('#tltxt').value='';$('#tlmsg').textContent='남겼어요.';drawTL()});
+function drawTL(){const L=SD.tl.slice().sort((a,b)=>a.d<b.d?1:-1);$('#tllist').innerHTML=L.length?L.map(x=>`<div class="tli tl-${x.type}"><span class="tld">${esc(x.d)}</span><span class="tlb">${TI[x.type]||'•'} <b>${TN[x.type]||''}</b> ${esc(x.txt)}</span><button type="button" class="rm" data-tldel="${x.id}" aria-label="지우기">✕</button></div>`).join(''):'<p class="empty2">학기 목표 하나부터 남겨 보세요. 한 달에 한 번 돌아보기를 쓰면 코치가 알려 줘요. 쌓인 기록은 생기부 진로 칸을 쓸 때 큰 재료가 돼요.</p>'}
+$('#tllist').addEventListener('click',e=>{const b=e.target.closest('[data-tldel]');if(!b)return;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='?';return}SD.tl=SD.tl.filter(x=>x.id!==b.dataset.tldel);gone(b.dataset.tldel);sdSave();drawTL()});
+function drawAll(){drawTalk();drawTL()}
+drawAll();addEventListener('hashchange',()=>{if(location.hash==='#coach')drawAll()});window.addEventListener('goru-sd-synced',()=>{SD.coach=SD.coach||{tone:'mid'};SD.tl=SD.tl||[];drawAll()});
+})();
+
 /* ===== 메모장 ===== */
 (function(){const B=document.getElementById('memoboard');if(!B)return;SD.memos=SD.memos||[];let saveT=0;
   const save=()=>{clearTimeout(saveT);saveT=setTimeout(sdSave,400)};
@@ -3654,6 +3772,7 @@ function drawToday(){const T=todayS(),d=new Date();$('#tdh').textContent=`오늘
   const CL=window.GORU_TODAYCLASSES?GORU_TODAYCLASSES():[],lnT=(SD.lnotes||[]).filter(x=>x.d===T).map(x=>x.sub);
   $('#td-class').innerHTML=`<h3>오늘 수업</h3>${CL.length?CL.map(c=>`<div class="tdrow"><span class="dd">${c.p}</span>${esc(c.s)}${lnT.includes(c.s)?' <small class="note">✓ 기록함</small>':''}</div>`).join('')+`<a href="#school">수업 한 줄 기록</a>`:`<p class="note">${new Date().getDay()%6===0?'오늘은 주말이에요.':'시간표를 넣으면 오늘 수업이 나와요.'} <a href="#school">시간표</a></p>`}`;
   const tm=$('#td-meal');if(!SD.school){tm.innerHTML='<h3>오늘 급식</h3><p class="note">우리 학교를 고르면 급식이 나와요. <a href="#school" data-gosc="neis">학교 고르기</a></p>'}else{tm.innerHTML='<h3>오늘 급식</h3><p class="note">불러오는 중…</p>';(window.GORU_MEAL?GORU_MEAL():Promise.resolve(null)).then(L=>{tm.innerHTML=`<h3>오늘 급식</h3>${L===null?'<p class="note">급식을 불러오지 못했어요.</p>':L.length?L.map(m=>`<p class="note"><b>${esc(m.k)}</b> ${m.d.map(esc).join(', ')}</p>`).join(''):'<p class="note">오늘은 급식 정보가 없어요.</p>'}`})}
+  {const cl=window.GORU_COACHLINE?GORU_COACHLINE():null;$('#td-coach').innerHTML=cl?`<p>${cl.slump?'🫂':'💬'} <b>코치 한마디</b> · ${esc(cl.text)} <a href="#coach">더 보기</a></p>`:''}
   /* 시험 기간 모드 */
   const EX=SD.plans.flatMap(p=>p.subs.filter(x=>x.date>=T).map(x=>({p,s:x,d:dleft(x.date)}))).sort((a,b)=>a.d-b.d);const near=EX.find(x=>x.d<=14);
   let off='';try{off=localStorage.getItem('goru-exammode-off')||''}catch(_){}
