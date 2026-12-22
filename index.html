@@ -28,7 +28,7 @@
 :root[data-skin=neon]{--bg:light-dark(#0b0b14,#0b0b14);--paper:light-dark(#15151f,#15151f);--ink:light-dark(#eafff4,#eafff4);--mute:light-dark(#9fb0b8,#9fb0b8);--line:light-dark(#2f3345,#2f3345);--teal:light-dark(#2bf5a0,#2bf5a0);--claret:light-dark(#ff6ad5,#ff6ad5);--tealbg:light-dark(#0f3327,#0f3327);--onteal:light-dark(#04170f,#04170f)}
 :root[data-skin=space]{--bg:light-dark(#0a0a1f,#0a0a1f);--paper:light-dark(#14142e,#14142e);--ink:light-dark(#f3f0ff,#f3f0ff);--mute:light-dark(#aeabd0,#aeabd0);--line:light-dark(#2e2d57,#2e2d57);--teal:light-dark(#ffc36b,#ffc36b);--claret:light-dark(#ff9ad0,#ff9ad0);--tealbg:light-dark(#33280f,#33280f);--onteal:light-dark(#1d1300,#1d1300)}
 :root[data-skin=ocean]{--bg:light-dark(#e3f3f2,#0b1a1d);--paper:light-dark(#f4fbfb,#122428);--ink:light-dark(#0f2a2e,#e0f2f1);--mute:light-dark(#44615f,#9ec0bd);--line:light-dark(#bfe0dd,#24414a);--teal:light-dark(#00666a,#5fd6d2);--claret:light-dark(#9a3b00,#ffb27a);--tealbg:light-dark(#d3eeec,#123a3d);--onteal:light-dark(#ffffff,#06201f)}
-.snowcv{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none}.snowcv.back{z-index:-1}.snowcv.front{z-index:45}
+.snowcv{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none}.snowcv.back{z-index:44;opacity:.8}.snowcv.front{z-index:45}
 @media print{.snowcv{display:none}}
 .skin[disabled]{cursor:default;opacity:.85}.skin .prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.skin .prog i{display:block;height:100%;background:var(--teal)}
 .skin .tag.ach{background:color-mix(in srgb,var(--claret) 15%,transparent);color:var(--claret)}
@@ -575,10 +575,11 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
   <h2>꾸미기</h2>
   <p class="lead2">시계와 사이트를 내 취향대로 바꿔요. 고르면 바로 적용돼요.</p>
   <div class="lkpv" id="lkpv" aria-label="전체화면 시계 미리보기"><canvas id="lkpvb"></canvas><canvas id="lkpvc" hidden></canvas><span id="lkpvt" class="fsd">17:42</span></div>
-  <p class="note">스톱워치나 타이머의 ⛶ 전체화면이 이렇게 보여요.</p>
+  <div class="tbtns" style="margin-top:12px"><button type="button" class="go" data-fs="tm" style="padding:0 20px">⛶ 지금 전체화면으로 보기</button><a class="sbtn" href="#study" style="text-decoration:none;display:inline-flex;align-items:center">공부 기록으로 가기</a></div>
+  <p class="note">배경은 시계를 <b>전체화면으로 켰을 때</b> 나와요. 공부 기록, 한 판 공부, 탐구 도구의 시계에 있는 ⛶ 버튼을 눌러도 똑같이 보여요.</p>
   <h3>한 번에 꾸미기</h3><div class="tbtns" id="lkpre"></div>
   <h3>시계 모양</h3><div class="lkg" id="lkface" role="group" aria-label="시계 모양"></div>
-  <h3>전체화면 배경</h3><div class="lkg" id="lkscene" role="group" aria-label="전체화면 배경"></div>
+  <h3>전체화면 배경</h3><p class="note" style="margin-top:-4px">하나를 누르면 바로 저장되고, 위 미리보기에 먼저 보여요. 사이트 바탕색은 아래 '사이트 테마'에서 바꿔요.</p><div class="lkg" id="lkscene" role="group" aria-label="전체화면 배경"></div>
   <div class="tbtns"><label class="sbtn lkph">내 사진 고르기<input type="file" id="lkphoto" accept="image/*"></label><button type="button" class="sbtn" id="lkphdel" hidden>사진 지우기</button><span class="note">사진은 이 기기에만 저장돼요.</span></div><p class="note" id="lkphmsg" aria-live="polite"></p>
   <div class="lk2"><div><h3>시계 숫자 색</h3><div class="lkcs" id="lkfg" role="group" aria-label="시계 숫자 색"></div></div><div><h3>포인트 색</h3><div class="lkcs" id="lkacc" role="group" aria-label="포인트 색"></div></div></div>
   <p class="note">고른 색이 바탕에 묻혀 안 보이면 읽힐 만큼 자동으로 진하게 바꿔요.</p>
@@ -4678,8 +4679,8 @@ function skinOpen(sk){const n=sk[4];if(!n)return true;const d=SDget();if((d.unlo
 /* 눈: 뒤쪽 캔버스엔 내리는 눈, 앞쪽 캔버스엔 아래·모서리에 조금 쌓인 눈. 기기 온도는 웹에서 읽을 수 없어서, 오래 켜 두거나 무거운 작업을 하면 '따뜻해진' 것으로 쳐서 녹여요 */
 const SN={spawn:false,flakes:[],spray:[],pile:null,heat:0,raf:0,W:0,H:0,dpr:1,back:null,front:null,dirty:true,last:0};
 const RM=matchMedia('(prefers-reduced-motion: reduce)'),snDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
-function snSize(){const W=innerWidth,H=innerHeight,dpr=Math.min(2,devicePixelRatio||1);const old=SN.pile;SN.W=W;SN.H=H;SN.dpr=dpr;
-  for(const c of [SN.back,SN.front])if(c){c.width=W*dpr;c.height=H*dpr;c.getContext('2d').setTransform(dpr,0,0,dpr,0,0)}
+function snSize(){const bt=document.getElementById('btab'),W=innerWidth,H=innerHeight-(bt?bt.offsetHeight:0),dpr=Math.min(2,devicePixelRatio||1);const old=SN.pile;SN.W=W;SN.H=H;SN.dpr=dpr;
+  for(const c of [SN.back,SN.front])if(c){c.width=W*dpr;c.height=H*dpr;c.style.height=H+'px';c.getContext('2d').setTransform(dpr,0,0,dpr,0,0)}
   const n=Math.ceil(W/4)+1;SN.pile=new Float32Array(n);if(old)for(let i=0;i<n;i++)SN.pile[i]=old[Math.min(old.length-1,Math.round(i*old.length/n))]||0;SN.dirty=true}
 const snCap=x=>6+34*Math.max(Math.exp(-x/90),Math.exp(-(SN.W-x)/90));
 function snAdd(x,amt){const c=Math.round(x/4);for(let d=-3;d<=3;d++){const k=c+d;if(k<0||k>=SN.pile.length)continue;const cap=snCap(k*4);SN.pile[k]=Math.min(cap,SN.pile[k]+amt*(1-Math.abs(d)/4))}SN.dirty=true}
@@ -4719,7 +4720,7 @@ function drawSkins(){const cur=document.documentElement.dataset.skin||'base';let
     if(open)return `<button type="button" class="skin" data-skin="${k}" aria-pressed="${k===cur}">${sw}<b>${n}</b><small>${need.what} ${need.goal}${need.unit} 달성으로 열었어요</small><span class="tag ach">달성</span></button>`;
     const v=Math.min(need.goal,need.get(D));return `<button type="button" class="skin" disabled aria-label="${n} 테마 잠김, ${need.what} ${v}/${need.goal}${need.unit}">${sw}<b>🔒 ${n}</b><small>${d}</small><span class="prog"><i style="width:${Math.round(v/need.goal*100)}%"></i></span><small>${need.what} ${v} / ${need.goal}${need.unit}</small></button>`}).join('');
   document.querySelectorAll('#modeseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===md));$('#snowsw').style.display=cur==='winter'?'':'none'}
-$('#skins').addEventListener('click',e=>{const b=e.target.closest('[data-skin]');if(b)applySkin(b.dataset.skin)});
+$('#skins').addEventListener('click',e=>{const b=e.target.closest('[data-skin]');if(!b)return;applySkin(b.dataset.skin);if(b.dataset.skin==='winter'&&LOOK.scene==='black'){LOOK.scene='snow';useLook(true);drawLook()}});
 $('#modeseg').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)applyMode(b.dataset.m)});
 $('#snowon').addEventListener('change',e=>{try{localStorage.setItem('goru-snow-v1',e.target.checked?'1':'0')}catch(_){}snow(e.target.checked&&(document.documentElement.dataset.skin==='winter'))});
 (()=>{let k='base';try{k=localStorage.getItem(SKKEY)||PROFILE.skin||'base'}catch(_){}applySkin(k,true)})();
@@ -4728,7 +4729,7 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#look')drawSkins()
 const LKKEY='goru-look-v1';let LOOK={face:'basic',scene:'black',fg:'',acc:'',pat:'none',rad:'mid',font:'base'};try{const v=JSON.parse(localStorage.getItem(LKKEY)||'null');if(v)LOOK={...LOOK,...v}}catch(_){}
 const GSTAR=d=>(d.rounds||[]).reduce((a,r)=>a+(r.star||0),0),GWIN=d=>(d.rem||[]).reduce((a,r)=>a+(r.w||0),0);
 const FACES=[['basic','숫자'],['led','전자시계'],['serif','명조'],['round','둥근 글씨'],['flip','플립'],['ring','링'],['pie','타임타이머'],['fill','물 채우기'],['dots','한 칸 1분']],ART=['flip','ring','pie','fill','dots'];
-const SCENES=[['black','검정','#f4f6f6','#0b0d0e'],['paper','종이','#2a2420','#f3ecdf'],['sunset','노을','#fff6ec','linear-gradient(#2b2350,#8c3f63 55%,#d9744f)'],['dawnsky','새벽','#ffffff','linear-gradient(#101b3d,#34508a 60%,#8a6f9c)'],['woods','숲속','#f2f8ee','linear-gradient(#12291f,#1f4a35 60%,#33644a)'],['stars','별밤','#f3f4ff','linear-gradient(#070a1c,#171c45)'],['rain','비 오는 창','#eef4f8','linear-gradient(#1c2830,#33454f)'],['wave','파도','#f0fbff','linear-gradient(#0a2b3f,#0d4a63)'],['photo','내 사진','#ffffff','#1b1d20'],
+const SCENES=[['black','검정','#f4f6f6','#0b0d0e'],['paper','종이','#2a2420','#f3ecdf'],['sunset','노을','#fff6ec','linear-gradient(#2b2350,#8c3f63 55%,#d9744f)'],['dawnsky','새벽','#ffffff','linear-gradient(#101b3d,#34508a 60%,#8a6f9c)'],['woods','숲속','#f2f8ee','linear-gradient(#12291f,#1f4a35 60%,#33644a)'],['stars','별밤','#f3f4ff','linear-gradient(#070a1c,#171c45)'],['rain','비 오는 창','#eef4f8','linear-gradient(#1c2830,#33454f)'],['wave','파도','#f0fbff','linear-gradient(#0a2b3f,#0d4a63)'],['snow','눈 내리는 밤','#f4f9ff','linear-gradient(#0f1c30,#29425f 70%,#3f5c7c)'],['photo','내 사진','#ffffff','#1b1d20'],
  ['galaxy','은하수','#f6f1ff','linear-gradient(#08061a,#1b1240)',{goal:15,unit:'개',what:'한 판 별',get:GSTAR}],['aurora','오로라','#effff8','linear-gradient(#051420,#0a2632)',{goal:10,unit:'번',what:'리매치 승리',get:GWIN}],['fire','불꽃놀이','#fff8ea','linear-gradient(#0a0a20,#1d1638)',{goal:1,unit:'번',what:'빙고 한 줄',get:d=>(d.bingo||[]).length}]];
 const scOf=k=>SCENES.find(s=>s[0]===k)||SCENES[0],scOpen=s=>{const n=s[4];if(!n)return true;const d=SDget(),id='sc-'+s[0];if((d.unlocked||[]).includes(id))return true;if(n.get(d)>=n.goal){d.unlocked=[...(d.unlocked||[]),id];try{GORU_SDSAVE()}catch(_){}return true}return false};
 /* 색 대비: 고른 색이 바탕에 묻히면 읽히는 데까지 어둡게/밝게 */
@@ -4764,10 +4765,11 @@ function sceneDraw(cv,k,t){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)re
   if(k==='stars'||k==='galaxy'){const n=k==='galaxy'?420:150;if(k==='galaxy'){x.save();x.translate(w/2,h/2);x.rotate(-.5);for(let i=0;i<3;i++){const g=x.createRadialGradient(0,0,0,0,0,w*.5);g.addColorStop(0,['rgba(190,140,255,.20)','rgba(110,160,255,.16)','rgba(255,150,200,.10)'][i]);g.addColorStop(1,'transparent');x.save();x.translate((i-1)*w*.2,0);x.scale(1,.24);x.fillStyle=g;x.beginPath();x.arc(0,0,w*.5,0,7);x.fill();x.restore()}x.restore()}
     for(let i=0;i<n;i++){let X=R()*w,Y=R()*h;const s=R();if(k==='galaxy'&&i%2){const u=(R()-.5)*w*1.2,v=(R()+R()-1)*h*.22;X=w/2+u*.88+v*.48;Y=h/2-u*.48+v*.88}x.globalAlpha=.35+.6*Math.abs(Math.sin(T*(.3+s)+i));x.fillStyle='#fff';x.beginPath();x.arc(X,Y,.5+s*1.3,0,7);x.fill()}x.globalAlpha=1;const c=(T%11)/1.1;if(c<1&&!RM.matches){const X=w*(.2+.5*((Math.floor(T/11)*.37)%1))+c*w*.25,Y=h*.12+c*h*.2;x.strokeStyle='rgba(255,255,255,'+(1-c)*.8+')';x.lineWidth=1.6;x.beginPath();x.moveTo(X,Y);x.lineTo(X-w*.05,Y-h*.045);x.stroke()}}
   else if(k==='rain'){x.strokeStyle='rgba(200,222,235,.34)';x.lineWidth=1.1;for(let i=0;i<130;i++){const X=R()*w*1.1,v=.5+R()*.6,Y=((R()+T*v)%1.1)*h,l=12+v*14;x.beginPath();x.moveTo(X,Y);x.lineTo(X-l*.16,Y+l);x.stroke()}}
+  else if(k==='snow'){const base=u=>h*(.05+.022*Math.sin(u*5+1)+.012*Math.sin(u*13)+.05*Math.exp(-u*9)+.06*Math.exp(-(1-u)*9));for(let i=0;i<150;i++){const s=R(),X0=R(),v=.035+s*.05,Y=((R()+T*v)%1)*h*1.02,X=((X0+Math.sin(T*(.25+s*.4)+i)*.012)%1)*w,r=(1+s*2.6)*Math.max(.55,Math.min(1.3,h/700));x.globalAlpha=.4+s*.5;x.fillStyle='#fff';x.beginPath();x.arc(X,Y,r,0,7);x.fill()}x.globalAlpha=1;x.fillStyle='#eaf3fc';x.beginPath();x.moveTo(0,h);for(let i=0;i<=80;i++)x.lineTo(w*i/80,h-base(i/80));x.lineTo(w,h);x.fill()}
   else if(k==='wave'){for(let j=0;j<4;j++){x.fillStyle=`rgba(${90+j*10},${190-j*8},215,${.13+j*.05})`;x.beginPath();x.moveTo(0,h);for(let i=0;i<=60;i++)x.lineTo(w*i/60,h*(.66+j*.08)+Math.sin(i/60*(5+j)+T*(.35+j*.12)+j*2)*h*.03);x.lineTo(w,h);x.fill()}}
   else if(k==='aurora'){for(let j=0;j<3;j++){for(let i=0;i<=70;i++){const X=w*i/70,Y=h*(.18+j*.08)+Math.sin(i*.12+T*.25+j*2)*h*.07,H=h*(.32+.1*Math.sin(i*.3+T*.4+j)),g=x.createLinearGradient(0,Y,0,Y+H);const c=['80,255,180','90,200,255','190,120,255'][j];g.addColorStop(0,`rgba(${c},0)`);g.addColorStop(.35,`rgba(${c},.13)`);g.addColorStop(1,`rgba(${c},0)`);x.fillStyle=g;x.fillRect(X,Y,w/70+1,H)}}}
   else if(k==='fire'){for(let j=0;j<4;j++){const q=T/3.4+j*.27,c=RM.matches?.45:q%1,S=rnd(Math.floor(q)*13+j*5+3),X=w*(.12+.76*S()),Y=h*(.12+.26*S()),hue=S()*360;for(let i=0;i<34;i++){const a=i/34*6.283,r=Math.min(w,h)*.2*(1-(1-c)**3)*(.65+.35*S());x.fillStyle=`hsla(${hue+S()*40},90%,72%,${(1-c)*.85})`;x.beginPath();x.arc(X+Math.cos(a)*r,Y+Math.sin(a)*r+c*c*h*.05,1.9,0,7);x.fill()}}}}
-const ANIM=['stars','galaxy','rain','wave','aurora','fire'];
+const ANIM=['snow','stars','galaxy','rain','wave','aurora','fire'];
 window.GORU_LOOK={get:()=>LOOK,art:()=>ART.includes(LOOK.face),clk:clkOf,draw:drawClock,css:sceneCss,scene:sceneDraw,anim:k=>ANIM.includes(k),fg:()=>{const s=scOf(LOOK.scene);if(!LOOK.fg)return s[2];const solid=LOOK.scene==='photo'?'#4a4a4a':(s[3].match(/#\w{6}/g)||['#111']).at(LOOK.scene==='paper'?0:Math.min(1,s[3].split('#').length-2));return readable(LOOK.fg,solid,3)},bg:()=>(scOf(LOOK.scene)[3].match(/#\w{6}/)||['#111'])[0],
   next:w=>{if(w==='face'){const i=FACES.findIndex(f=>f[0]===LOOK.face);LOOK.face=FACES[(i+1)%FACES.length][0];useLook(true);drawLook();return FACES.find(f=>f[0]===LOOK.face)[1]}const O=SCENES.filter(s=>scOpen(s)&&(s[0]!=='photo'||PHOTO)),i=O.findIndex(s=>s[0]===LOOK.scene);LOOK.scene=O[(i+1)%O.length][0];useLook(true);drawLook();return scOf(LOOK.scene)[1]}};
 /* 꾸미기 화면 */
