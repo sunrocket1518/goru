@@ -969,7 +969,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 .lbsw{font:700 44px/1.1 ui-monospace,monospace;font-variant-numeric:tabular-nums;margin:8px 0}
 #lbvid{width:100%;max-width:520px;border-radius:10px;background:#000;display:block;margin:8px 0}#lbvid[hidden]{display:none}
 .lbgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}.lbgal figure{margin:0;border:1px solid var(--line);border-radius:8px;padding:6px;position:relative}.lbgal img{width:100%;border-radius:6px;display:block}.lbgal figcaption{font-size:12px;margin:4px 0;word-break:break-all}.lbgal p{grid-column:1/-1}
-.lbtw{overflow-x:auto}.lbt{border-collapse:collapse;width:100%;font-size:14px}.lbt th,.lbt td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}.lbt td:nth-child(n+2){font-variant-numeric:tabular-nums}
+.lbtw{overflow-x:auto}.lbmode{margin:4px 0 8px}.lbg{border-collapse:collapse}.lbg th,.lbg td{border:1px solid var(--line);padding:0}.lbg th{background:color-mix(in srgb,var(--ink) 6%,var(--paper));font-weight:600;font-size:13px;padding:0 6px}.lbg thead th{padding:0;white-space:nowrap}.lbg thead th:first-child,.lbg tbody th{padding:0 8px;color:var(--mute)}.lbg input{width:96px;min-height:34px;border:0;border-radius:0;padding:4px 6px;background:transparent;color:var(--ink);font:inherit;font-variant-numeric:tabular-nums}.lbg thead input{font-weight:700;width:86px}.lbg input:focus{outline:2px solid var(--accent,#0d7680);outline-offset:-2px;background:var(--paper)}.lbg td:last-child{border:0;padding-left:4px}.lbt{border-collapse:collapse;width:100%;font-size:14px}.lbt th,.lbt td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}.lbt td:nth-child(n+2){font-variant-numeric:tabular-nums}
 #lbdata{width:100%;font-family:ui-monospace,monospace}#lbcv{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin-top:8px;max-width:720px;display:block}
 .lbchk{list-style:none;padding-left:0;line-height:2}.lbqs{line-height:1.6;padding-left:22px}.lbqs li{margin:6px 0}
 .lbrep{display:grid;gap:8px}.lbrep label{display:flex;flex-direction:column;gap:4px;font-weight:600}.lbrep textarea{font-weight:400;width:100%}
@@ -1284,12 +1284,14 @@ body.xmon{overflow:hidden}
   <div class="lbpane" id="lb-stat" hidden>
     <div class="gbox">
       <h3>데이터 넣기</h3>
-      <p class="note">엑셀이나 구글 시트에서 표를 복사해 붙여 넣어도 돼요. 첫 줄은 열 이름이에요. 쉼표나 탭으로 칸을 나눠요.</p>
+      <div class="subtabs lbmode" role="tablist" aria-label="입력 방식"><button type="button" data-lbm="grid" aria-selected="true">표로 만들기</button><button type="button" data-lbm="text">붙여 넣기</button></div>
+      <div id="lbgridwrap"><p class="note">맨 윗줄은 열 이름이에요. 칸을 눌러 바로 적고, Enter를 누르면 아래 칸으로 가요. 엑셀에서 여러 칸을 복사해 한 칸에 붙여 넣으면 표가 알아서 늘어나요.</p><div class="lbtw"><table class="lbg" id="lbgrid"></table></div><div class="tbtns"><button type="button" class="sbtn" id="lbaddr">+ 줄</button><button type="button" class="sbtn" id="lbaddc">+ 열</button><button type="button" class="sbtn" id="lbgclr">표 비우기</button></div></div>
+      <div id="lbtextwrap" hidden><p class="note">엑셀이나 구글 시트에서 표를 복사해 붙여 넣어도 돼요. 첫 줄은 열 이름이에요. 쉼표나 탭으로 칸을 나눠요.</p>
       <textarea id="lbdata" rows="7" spellcheck="false" aria-label="데이터" placeholder="온도,반응시간
 20,48
 30,31
 40,19
-50,26"></textarea>
+50,26"></textarea></div>
       <div class="tbtns"><button type="button" class="go" id="lbcalc" style="padding:0 16px">계산하기</button><button type="button" class="sbtn" id="lbex">예시 넣기</button><button type="button" class="sbtn" id="lbdcsv">CSV 받기</button></div>
       <p class="note" id="lbdmsg" aria-live="polite"></p>
     </div>
@@ -3947,7 +3949,7 @@ $('#lbr2s').addEventListener('click',()=>{const R=L.rec.filter(r=>r.v!==''&&isFi
   const conds=[...new Set(R.map(r=>r.c||'값'))];let txt;
   if(conds.length===1)txt='순서,'+conds[0]+'\n'+R.map((r,i)=>(i+1)+','+r.v).join('\n');
   else{const cols=conds.map(c=>R.filter(r=>(r.c||'값')===c).map(r=>r.v));const n=Math.max(...cols.map(c=>c.length));txt=conds.map(csvCell).join(',')+'\n'+Array.from({length:n},(_,i)=>cols.map(c=>c[i]??'').join(',')).join('\n')}
-  $('#lbdata').value=txt;L.data=txt;save();lbShow('stat')});
+  $('#lbdata').value=txt;L.data=txt;save();lbShow('stat');window.GORU_LABGRID&&GORU_LABGRID()});
 function alertMsg(t){const p=$('#lbrec');const n=document.createElement('p');n.className='note';n.textContent=t;p.appendChild(n);setTimeout(()=>n.remove(),3000)}
 drawRec();
 
@@ -4003,11 +4005,31 @@ $('#lbtt').addEventListener('click',()=>{const a=+$('#lbta').value,b=+$('#lbtb')
   if(sd(A)===0&&sd(B)===0){out.innerHTML='<p class="note">두 집단 모두 값이 전부 같아서 비교할 수 없어요.</p>';return}
   const R=welch(A,B);const sig=R.p<.05;out.innerHTML=`<p><b>${esc(TBL.h[a])}</b> 평균 ${r3(R.ma)} vs <b>${esc(TBL.h[b])}</b> 평균 ${r3(R.mb)}<br>t = ${r3(R.t)}, 자유도 = ${r3(R.df)}, <b>p = ${R.p<.001?'0.001 미만':r3(R.p)}</b></p><p class="note">${sig?'p가 0.05보다 작아서, 두 집단의 평균 차이가 우연이라고 보기 어려워요(통계적으로 유의해요).':'p가 0.05 이상이라서, 이 데이터만으로는 두 평균이 다르다고 말하기 어려워요. 표본을 늘리면 달라질 수 있어요.'} 표본이 작으면(집단마다 5개 미만) 결과를 조심해서 해석해요.</p>`});
 $('#lbcalc').addEventListener('click',()=>calc(false));
-$('#lbex').addEventListener('click',()=>{$('#lbdata').value='조건,대조군,실험군\n1,12.1,15.4\n2,11.8,16.2\n3,12.5,14.9\n4,11.2,15.8\n5,12.9,16.5';calc(false)});
+$('#lbex').addEventListener('click',()=>{$('#lbdata').value='조건,대조군,실험군\n1,12.1,15.4\n2,11.8,16.2\n3,12.5,14.9\n4,11.2,15.8\n5,12.9,16.5';calc(false);window.GORU_LABGRID&&GORU_LABGRID()});
 ['#lbgt','#lbgx','#lbgy'].forEach(s=>$(s).addEventListener('change',draw));
 $('#lbgpng').addEventListener('click',()=>$('#lbcv').toBlob(b=>b&&dl('그래프.png',b)));
 $('#lbdcsv').addEventListener('click',()=>{const t=$('#lbdata').value.trim();if(t)dl('데이터.csv',new Blob(['\ufeff'+t.replace(/\t/g,',')],{type:'text/csv'}))});
 $('#lbdata').value=L.data;
+/* 표 편집기 (textarea와 같은 데이터) */
+let G=null,gT=null;
+function g2txt(){return G.map(r=>r.map(csvCell).join(',')).join('\n')}
+function txt2g(t){const P=t.replace(/\r/g,'').split('\n').filter(l=>l.trim());if(!P.length)return [['조건','측정값'],['',''],['',''],['','']];const sep=P[0].includes('\t')?'\t':',';const sp=l=>{const o=[];let c='',q=false;for(const ch of l){if(ch==='"')q=!q;else if(ch===sep&&!q){o.push(c);c=''}else c+=ch}o.push(c);return o.map(x=>x.trim())};const R=P.map(sp);const w=Math.max(...R.map(r=>r.length));return R.map(r=>{while(r.length<w)r.push('');return r})}
+function gSync(){const t=g2txt();$('#lbdata').value=t;L.data=t;save();clearTimeout(gT);gT=setTimeout(()=>calc(true),350)}
+function drawGrid(){const w=G[0].length;$('#lbgrid').innerHTML=`<thead><tr><th></th>${G[0].map((h,j)=>`<th><input data-gr="0" data-gc="${j}" value="${esc(h)}" aria-label="열 이름 ${j+1}" maxlength="30"><button type="button" class="rm" data-gdc="${j}" aria-label="열 지우기" ${w<2?'disabled':''}>✕</button></th>`).join('')}</tr></thead><tbody>${G.slice(1).map((r,i)=>`<tr><th>${i+1}</th>${r.map((v,j)=>`<td><input data-gr="${i+1}" data-gc="${j}" value="${esc(v)}" aria-label="${i+1}줄 ${esc(G[0][j]||'')}" inputmode="decimal"></td>`).join('')}<td><button type="button" class="rm" data-gdr="${i+1}" aria-label="줄 지우기">✕</button></td></tr>`).join('')}</tbody>`}
+function gFocus(r,c){const el=$(`#lbgrid input[data-gr="${r}"][data-gc="${c}"]`);if(el){el.focus();el.select()}}
+$('#lbgrid').addEventListener('input',e=>{const t=e.target;if(!t.dataset.gr)return;G[+t.dataset.gr][+t.dataset.gc]=t.value;gSync()});
+$('#lbgrid').addEventListener('keydown',e=>{const t=e.target;if(!t.dataset||!t.dataset.gr||e.key!=='Enter')return;e.preventDefault();const r=+t.dataset.gr+(e.shiftKey?-1:1),c=+t.dataset.gc;if(r>=G.length){G.push(G[0].map(()=>''));drawGrid();gSync()}gFocus(Math.max(0,r),c)});
+$('#lbgrid').addEventListener('paste',e=>{const t=e.target;if(!t.dataset||!t.dataset.gr)return;const txt=(e.clipboardData||window.clipboardData).getData('text');if(!/[\t\n]/.test(txt.trim()))return;e.preventDefault();const rows=txt.replace(/\r/g,'').replace(/\n$/,'').split('\n').map(l=>l.split('\t'));const r0=+t.dataset.gr,c0=+t.dataset.gc;
+  rows.forEach((row,i)=>{const r=r0+i;while(G.length<=r)G.push(G[0].map(()=>''));row.forEach((v,j)=>{const c=c0+j;if(c>=G[0].length)G.forEach((rr,k)=>rr.push(k?'':'열'+(rr.length+1)));G[r][c]=v.trim()})});if(G.length>300)G.length=300;drawGrid();gSync()});
+$('#lbgrid').addEventListener('click',e=>{const dr=e.target.closest('[data-gdr]'),dc=e.target.closest('[data-gdc]');if(dr){G.splice(+dr.dataset.gdr,1);if(G.length<2)G.push(G[0].map(()=>''))}else if(dc){if(G[0].length<2)return;const j=+dc.dataset.gdc;G.forEach(r=>r.splice(j,1))}else return;drawGrid();gSync()});
+$('#lbaddr').addEventListener('click',()=>{G.push(G[0].map(()=>''));drawGrid();gSync();gFocus(G.length-1,0)});
+$('#lbaddc').addEventListener('click',()=>{if(G[0].length>=12)return;G.forEach((r,i)=>r.push(i?'':'열'+(r.length+1)));drawGrid();gSync();gFocus(0,G[0].length-1)});
+$('#lbgclr').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='정말 비울까요?';return}b.dataset.sure='';b.textContent='표 비우기';G=txt2g('');drawGrid();gSync()});
+function lbMode(m){document.querySelectorAll('[data-lbm]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.lbm===m)));$('#lbgridwrap').hidden=m!=='grid';$('#lbtextwrap').hidden=m!=='text';if(m==='grid'){G=txt2g($('#lbdata').value);drawGrid()}}
+document.querySelectorAll('[data-lbm]').forEach(b=>b.addEventListener('click',()=>lbMode(b.dataset.lbm)));
+window.GORU_LABGRID=()=>{if(!$('#lbgridwrap').hidden){G=txt2g($('#lbdata').value);drawGrid()}};
+G=txt2g(L.data);drawGrid();
+
 
 /* 설문지 */
 const QT={one:'객관식(하나)',many:'객관식(여러 개)',scale:'척도 1~5',text:'주관식'};
