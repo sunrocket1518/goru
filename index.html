@@ -820,7 +820,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
         <label>문제당 목표 <select id="swgoal"><option value="0">없음</option><option value="60">1분</option><option value="90">1분 30초</option><option value="120" selected>2분</option><option value="180">3분</option><option value="300">5분</option><option value="600">10분</option></select></label></div>
       <div class="swtime" id="swtime" aria-live="off">00:00.0</div>
       <div class="swlap" id="swcur">1번 푸는 중 · 00:00</div>
-      <div class="swbtns"><button type="button" class="go" id="swgo">시작</button><button type="button" class="sbtn swbig" id="swlapb" disabled>랩</button><button type="button" class="sbtn" id="swsave" disabled>기록 저장</button><button type="button" class="sbtn" id="swreset" disabled>초기화</button></div>
+      <div class="swbtns"><button type="button" class="go" id="swgo">시작</button><button type="button" class="sbtn swbig" id="swlapb" disabled>랩</button><button type="button" class="sbtn" id="swsave" disabled>기록 저장</button><button type="button" class="sbtn" id="swreset" disabled>초기화</button><button type="button" class="sbtn" data-fs="sw">⛶ 전체화면</button></div>
       <p class="note">문제를 하나 풀 때마다 "랩"을 누르면 그 문제에 걸린 시간이 남아요. 키보드는 스페이스 = 시작/멈춤, 엔터 = 랩. 다른 탭에 가거나 새로고침해도 시간은 계속 흘러요.</p>
       <label class="sw"><input type="checkbox" id="swwake"><span>재는 동안 화면 꺼짐 막기</span></label>
     </div>
@@ -830,7 +830,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
       <div class="seg" id="tmpre" role="group" aria-label="타이머 시간 고르기"><button type="button" data-tm="10">10분</button><button type="button" data-tm="25">25분</button><button type="button" data-tm="50">50분</button><button type="button" data-tm="80">국어 80분</button><button type="button" data-tm="100">수학 100분</button><button type="button" data-tm="70">영어 70분</button><button type="button" data-tm="30">탐구 30분</button></div>
       <div class="swtop" style="margin-top:8px"><label>직접 (분) <input id="tmmin" type="number" min="1" max="600" value="25" style="width:72px"></label><label class="sw"><input type="checkbox" id="tmsave" checked><span>끝나면 공부 시간에 기록 (위 과목·구분으로)</span></label></div>
       <div class="swtime" id="tmtime" aria-live="off">25:00</div>
-      <div class="swbtns"><button type="button" class="go" id="tmgo">시작</button><button type="button" class="sbtn" id="tmreset" disabled>초기화</button></div>
+      <div class="swbtns"><button type="button" class="go" id="tmgo">시작</button><button type="button" class="sbtn" id="tmreset" disabled>초기화</button><button type="button" class="sbtn" data-fs="tm">⛶ 전체화면</button></div>
       <p class="note" id="tmmsg" aria-live="polite">시간이 끝나면 소리와 진동으로 알려줘요. 다른 탭에 가도 계속 줄어들어요.</p>
     </div>
     <h3 style="margin-top:26px">공부하면서 음악 듣기</h3>
@@ -979,6 +979,9 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 .lbchk{list-style:none;padding-left:0;line-height:2}.lbqs{line-height:1.6;padding-left:22px}.lbqs li{margin:6px 0}
 .lbrep{display:grid;gap:8px}.lbrep label{display:flex;flex-direction:column;gap:4px;font-weight:600}.lbrep textarea{font-weight:400;width:100%}
 .lbprint{display:none}
+#fsov{position:fixed;inset:0;z-index:2147483000;background:#0b0d0e;color:#f4f6f6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5vh;padding:16px;width:100%;height:100%;outline:none}#fsov[hidden]{display:none}html.fson{overflow:hidden}
+#fsov .fsd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}#fsov p{margin:0;text-align:center}.fst{font-size:clamp(16px,2.6vmin,28px);color:#aab4b5}.fss{font-size:clamp(17px,3.4vmin,36px);min-height:1.5em;color:#cfd7d8}
+#fsov.over .fss{color:#ffb35c}#fsov.end .fsd,#fsov.end .fss{color:#ffcf5c}.fsb{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:2vh;transition:opacity .3s}.fsb button{min-width:104px;min-height:54px;padding:0 22px;border-radius:12px;border:1px solid #57646a;background:#1b2124;color:#f4f6f6;font:inherit;font-size:18px;font-weight:700;cursor:pointer}.fsb button[hidden]{display:none}#fsov #fsgo{background:#f4f6f6;color:#0b0d0e;border-color:#f4f6f6}.fsb button:disabled{opacity:.4}.fsb button:focus-visible{outline:3px solid #5cc8ff;outline-offset:2px}#fsov.idle{cursor:none}#fsov.idle .fsb{opacity:0;pointer-events:none}@media(prefers-reduced-motion:reduce){.fsb{transition:none}}
 @media print{body.lbprinting *{visibility:hidden!important}body.lbprinting #lbprint,body.lbprinting #lbprint *{visibility:visible!important}body.lbprinting #lbprint{display:block;position:absolute;left:0;top:0;width:100%;color:#000;background:#fff;font-size:12pt}#lbprint .pl{border-bottom:1px solid #000;height:24px;margin:6px 0}#lbprint li{margin-bottom:12px;break-inside:avoid}}
 .hnote{font-size:12.5px;line-height:1.6;color:var(--mute);border-top:1px solid var(--line);padding-top:8px;margin-top:6px}.hnote.hot{color:var(--ink);background:color-mix(in srgb,#e8a33d 18%,var(--paper));border:1px solid #e8a33d;border-radius:8px;padding:8px 10px}
 .tl{border-left:2px solid var(--line);margin:12px 0 0 8px;padding-left:14px}.tli{position:relative;display:grid;grid-template-columns:96px 1fr auto;gap:8px;align-items:start;margin:10px 0}.tli::before{content:"";position:absolute;left:-21px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent,#0d7680)}.tl-dream::before{background:#3a9a4a}.tl-win::before{background:#c98a10}.tl-look::before{background:#6b7fa8}.tld{font-size:13px;color:var(--mute)}
@@ -1272,7 +1275,7 @@ body.xmon{overflow:hidden}
         <h3>측정 스톱워치</h3>
         <p class="note">'기록'을 누를 때마다 그 시각이 아래 관찰 기록표에 한 줄씩 들어가요. 몇 초마다 측정할지 정하면 그때마다 삐 소리로 알려 줘요.</p>
         <div class="lbsw" id="lbswt" aria-live="off">00:00.0</div>
-        <div class="tbtns"><button type="button" class="go" id="lbsws" style="padding:0 16px">시작</button><button type="button" class="sbtn" id="lbswl">기록</button><button type="button" class="sbtn" id="lbswr">초기화</button><label>측정 알림<select id="lbswi"><option value="0">없음</option><option value="10">10초마다</option><option value="30">30초마다</option><option value="60">1분마다</option><option value="300">5분마다</option></select></label></div>
+        <div class="tbtns"><button type="button" class="go" id="lbsws" style="padding:0 16px">시작</button><button type="button" class="sbtn" id="lbswl">기록</button><button type="button" class="sbtn" id="lbswr">초기화</button><button type="button" class="sbtn" data-fs="ls">⛶ 전체화면</button><label>측정 알림<select id="lbswi"><option value="0">없음</option><option value="10">10초마다</option><option value="30">30초마다</option><option value="60">1분마다</option><option value="300">5분마다</option></select></label></div>
       </div>
     </div>
 
@@ -3929,7 +3932,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-rsgo]');if
 
 /* 실험 타이머 (여러 개) */
 const TM=[];let tmTick=null;
-function drawTimers(){const now=Date.now();$('#lbtimers').innerHTML=TM.map((t,i)=>{const left=t.run?Math.max(0,t.end-now):t.left;const s=Math.ceil(left/1000);return `<div class="lbtm${t.done?' done':''}"><b>${esc(t.name)}</b><span class="lbtmt">${pad(Math.floor(s/60))}:${pad(s%60)}</span><button type="button" class="sbtn" data-tmp="${i}">${t.done?'다시':t.run?'멈춤':'시작'}</button><button type="button" class="rm" data-tmx="${i}" aria-label="타이머 지우기">✕</button></div>`}).join('')||'<p class="empty2">조건마다 타이머를 하나씩 만들어 보세요.</p>'}
+function drawTimers(){const now=Date.now();$('#lbtimers').innerHTML=TM.map((t,i)=>{const left=t.run?Math.max(0,t.end-now):t.left;const s=Math.ceil(left/1000);return `<div class="lbtm${t.done?' done':''}"><b>${esc(t.name)}</b><span class="lbtmt">${pad(Math.floor(s/60))}:${pad(s%60)}</span><button type="button" class="sbtn" data-tmp="${i}">${t.done?'다시':t.run?'멈춤':'시작'}</button><button type="button" class="sbtn" data-fs="lt" data-fi="${i}" aria-label="${esc(t.name)} 전체화면">⛶</button><button type="button" class="rm" data-tmx="${i}" aria-label="타이머 지우기">✕</button></div>`}).join('')||'<p class="empty2">조건마다 타이머를 하나씩 만들어 보세요.</p>'}
 function tick(){const now=Date.now();let any=false;TM.forEach(t=>{if(t.run){any=true;if(now>=t.end){t.run=false;t.left=0;t.done=true;ding(3)}}});drawTimers();if(!any&&tmTick){clearInterval(tmTick);tmTick=null}}
 $('#lbtf').addEventListener('submit',e=>{e.preventDefault();const sec=(+$('#lbtm').value||0)*60+(+$('#lbts').value||0);if(sec<=0)return;TM.push({name:$('#lbtn').value.trim()||('타이머 '+(TM.length+1)),total:sec*1000,left:sec*1000,run:false,done:false});$('#lbtn').value='';drawTimers()});
 $('#lbtimers').addEventListener('click',e=>{const p=e.target.closest('[data-tmp]'),x=e.target.closest('[data-tmx]');
@@ -4244,6 +4247,36 @@ $('#epaif').addEventListener('submit',async e=>{e.preventDefault();const o=$('#e
 $('#epai').addEventListener('click',e=>{const b=e.target.closest('[data-epadd]');if(!b)return;const o=$('#epai'),x=o._A[+b.dataset.epadd];$('#shsub').value=o._s.slice(0,20);$('#shname').value=x.name;$('#shratio').value=x.ratio;$('#shcheck').value=x.checks.join('\n');$('#shmsg').textContent=`마감일을 고르고 '수행평가 추가'를 눌러 주세요.${x.when?' 문서에 적힌 시기: '+x.when:''}`;$('#shf').scrollIntoView({block:'center'});$('#shdue').focus({preventScroll:true})});
 addEventListener('hashchange',()=>{if(location.hash==='#school')schoolLine()});window.addEventListener('goru-sd-synced',schoolLine);$('#epbox').addEventListener('toggle',schoolLine);
 DB.all().then(a=>{LIST=(a||[]).sort((x,y)=>x.id<y.id?1:-1);drawList()}).catch(()=>drawList());
+})();
+
+/* ===== 타이머·스톱워치 전체화면: 원래 버튼을 그대로 눌러 주는 큰 화면 ===== */
+(function(){const $=s=>document.querySelector(s);const ov=document.createElement('div');ov.id='fsov';ov.hidden=true;ov.tabIndex=-1;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','전체화면 시계');
+ov.innerHTML='<p class="fst" id="fstit"></p><div class="fsd" id="fsdig" role="timer" aria-live="off"></div><p class="fss" id="fssub"></p><div class="fsb"><button type="button" id="fsgo"></button><button type="button" id="fslap"></button><button type="button" id="fsx">닫기</button></div>';document.body.appendChild(ov);
+let K=null,idx=0,iv=null,idle=null,back=null,lock=null,ended=false;const lb=()=>document.querySelectorAll('#lbtimers .lbtm')[idx];const sel=s=>{const e=$(s);return e&&e.selectedOptions[0]?e.selectedOptions[0].textContent:''};
+let ran=false;const tmEnd=()=>ran&&$('#tmgo').textContent!=='멈춤'&&/끝!/.test($('#tmmsg').textContent);
+const S={
+ sw:{t:()=>sel('#swsub')+' 스톱워치',d:()=>$('#swtime').textContent,s:()=>$('#swcur').textContent,go:()=>$('#swgo'),lap:()=>$('#swlapb'),ln:'랩',over:()=>$('#swcur').style.color!==''},
+ tm:{t:()=>sel('#swsub')+' 타이머',d:()=>tmEnd()?'00:00':$('#tmtime').textContent,s:()=>tmEnd()?$('#tmmsg').textContent:'',go:()=>$('#tmgo'),end:()=>tmEnd()},
+ lt:{t:()=>lb()?lb().querySelector('b').textContent:'',d:()=>lb()?lb().querySelector('.lbtmt').textContent:'',s:()=>lb()&&lb().classList.contains('done')?'끝!':'',go:()=>lb()&&lb().querySelector('[data-tmp]'),end:()=>!!lb()&&lb().classList.contains('done')},
+ ls:{t:()=>'측정 스톱워치',d:()=>$('#lbswt').textContent,s:()=>{const n=document.querySelectorAll('#lbrec tbody tr').length;return n?`기록 ${n}줄`:''},go:()=>$('#lbsws'),lap:()=>$('#lbswl'),ln:'기록'}};
+function put(id,t){const e=$(id);if(e.textContent!==t)e.textContent=t}
+function fit(){const n=Math.max(5,$('#fsdig').textContent.length);$('#fsdig').style.fontSize=Math.floor(Math.min(ov.clientWidth*.92/(n*.61),ov.clientHeight*.52))+'px'}
+const running=()=>{const g=S[K]&&S[K].go();return !!g&&g.textContent==='멈춤'};
+function paint(){if(!K)return;const o=S[K],g=o.go();if(!g){close();return}if(g.textContent==='멈춤')ran=true;const n=$('#fsdig').textContent.length;put('#fstit',o.t());put('#fsdig',o.d());put('#fssub',o.s());put('#fsgo',g.textContent);if(o.lap)$('#fslap').disabled=o.lap().disabled;ov.classList.toggle('over',!!(o.over&&o.over()));const e=!!(o.end&&o.end());ov.classList.toggle('end',e);if(e&&!ended)show();ended=e;if($('#fsdig').textContent.length!==n)fit()}
+function show(){ov.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>{if(K&&running())ov.classList.add('idle')},3500)}
+async function awake(){try{if(K&&navigator.wakeLock&&!lock){const l=await navigator.wakeLock.request('screen');if(!K){l.release();return}lock=l;l.addEventListener('release',()=>{if(lock===l)lock=null})}}catch(_){}}
+function open(k,i,from){K=k;idx=i||0;back=from;ended=ran=false;ov.hidden=false;document.documentElement.classList.add('fson');$('#fslap').hidden=!S[k].lap;$('#fslap').textContent=S[k].ln||'';paint();fit();show();clearInterval(iv);iv=setInterval(paint,100);ov.focus();awake();
+  /* 아이폰이나 앱 안 화면처럼 진짜 전체화면이 막힌 곳에서는 창을 가득 채우는 것으로 대신한다 */
+  try{const r=ov.requestFullscreen?ov.requestFullscreen():ov.webkitRequestFullscreen&&ov.webkitRequestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(_){}}
+function close(){if(!K)return;const k=K,i=idx;K=null;clearInterval(iv);clearTimeout(idle);ov.hidden=true;ov.className='';document.documentElement.classList.remove('fson');if(lock){lock.release().catch(()=>{});lock=null}try{if(document.fullscreenElement===ov)document.exitFullscreen().catch(()=>{});else if(document.webkitFullscreenElement===ov)document.webkitExitFullscreen()}catch(_){}
+  const b=back&&back.isConnected?back:document.querySelectorAll(`[data-fs="${k}"]`)[k==='lt'?i:0];if(b)setTimeout(()=>{if(!K)b.focus({preventScroll:true})},80)}
+const press=w=>{const b=w&&w();if(b&&!b.disabled)b.click();paint();show()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fs]');if(b)open(b.dataset.fs,+b.dataset.fi||0,b)});
+$('#fsgo').addEventListener('click',()=>press(S[K].go));$('#fslap').addEventListener('click',()=>press(S[K].lap));$('#fsx').addEventListener('click',close);
+['pointermove','pointerdown','focusin'].forEach(t=>ov.addEventListener(t,()=>K&&show()));
+ov.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();close();return}if(e.key==='Tab'){const B=[...ov.querySelectorAll('button')].filter(b=>!b.hidden&&!b.disabled),a=B.indexOf(document.activeElement);e.preventDefault();B[(a+(e.shiftKey?-1:1)+B.length)%B.length].focus();return}if(e.repeat)return;const on=e.target.tagName==='BUTTON';if(e.code==='Space'&&!on){e.preventDefault();press(S[K].go)}else if(e.key==='Enter'&&!on&&S[K].lap){e.preventDefault();press(S[K].lap)}});
+const fsch=()=>{const f=document.fullscreenElement||document.webkitFullscreenElement;if(f===ov)ov.dataset.f='1';else if(ov.dataset.f){delete ov.dataset.f;close()}if(K)setTimeout(fit,60)};
+document.addEventListener('fullscreenchange',fsch);document.addEventListener('webkitfullscreenchange',fsch);addEventListener('resize',()=>K&&fit());addEventListener('hashchange',close);document.addEventListener('visibilitychange',()=>{if(!document.hidden)awake()});
 })();
 
 /* ===== 메모장 ===== */
