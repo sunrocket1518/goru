@@ -84,7 +84,7 @@ details.more summary::-webkit-details-marker{display:none}details.more[open] sum
 </style>
 <header class="top"><div class="wrap">
   <a class="logo" href="#recommend" id="logo" aria-label="고루 홈으로">고루<span>정보를 골고루</span></a>
-  <nav class="tabs" aria-label="주요 메뉴"><a href="#today">오늘</a><a href="#dream">꿈 찾기</a><a href="#coach">코치</a><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로 가이드</a><a href="#strategy">입시 전략</a><a href="#study">공부 기록</a><a href="#interview">면접 준비</a><a href="#csat">수능 대비</a><a href="#box">내 보관함</a></nav>
+  <nav class="tabs" aria-label="주요 메뉴"><a href="#today">오늘</a><a href="#dream">꿈 찾기</a><a href="#coach">코치</a><a href="#lab">탐구 도구</a><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로 가이드</a><a href="#strategy">입시 전략</a><a href="#study">공부 기록</a><a href="#interview">면접 준비</a><a href="#csat">수능 대비</a><a href="#box">내 보관함</a></nav>
   <span class="curtab" id="curtab"></span>
   <button type="button" class="qfbtn" id="qfbtn" aria-label="빠른 찾기 (Ctrl+K)" title="빠른 찾기 (Ctrl+K)">🔍</button>
   <button type="button" class="burger" id="burger" aria-label="전체 메뉴" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -92,7 +92,7 @@ details.more summary::-webkit-details-marker{display:none}details.more[open] sum
 </div>
 <nav class="drawer" id="drawer" aria-label="전체 메뉴" hidden>
   <p class="dh">메뉴</p>
-  <div class="dlist" id="dlist"><a href="#today">오늘</a><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로별 시작 가이드</a><a href="#strategy">정시·수시 전략</a><a href="#study">스톱워치·타이머·음악</a><a href="#interview">면접 준비</a><a href="#record">세특 초안 도우미</a><a href="#csat">수능 대비</a><a href="#naesin">내신 대비</a><a href="#dream">꿈 찾기 (여정·관심·꿈 지도)</a><a href="#research">탐구·논문 (논문 찾기·탐구 프로젝트)</a><a href="#coach">고루 코치 (한마디·마음 이야기·타임라인)</a><a href="#school">학교 생활 (시간표·수행·급식)</a><a href="#recommend" data-gopick>AI 도구 고르기</a><a href="#policy">개인정보처리방침</a><a href="#grades">내신 성적·수시 추천</a><a href="#perfect">수능 만점자 공부법</a><a href="#memo">메모장</a>
+  <div class="dlist" id="dlist"><a href="#today">오늘</a><a href="#recommend">도구 추천</a><a href="#topics">주제 추천</a><a href="#roadmap">진로별 시작 가이드</a><a href="#strategy">정시·수시 전략</a><a href="#study">스톱워치·타이머·음악</a><a href="#interview">면접 준비</a><a href="#record">세특 초안 도우미</a><a href="#csat">수능 대비</a><a href="#naesin">내신 대비</a><a href="#dream">꿈 찾기 (여정·관심·꿈 지도)</a><a href="#research">탐구·논문 (논문 찾기·탐구 프로젝트)</a><a href="#lab">탐구 도구 (실험 타이머·카메라·통계·설문)</a><a href="#coach">고루 코치 (한마디·쉼표·타임라인)</a><a href="#school">학교 생활 (시간표·수행·급식)</a><a href="#recommend" data-gopick>AI 도구 고르기</a><a href="#policy">개인정보처리방침</a><a href="#grades">내신 성적·수시 추천</a><a href="#perfect">수능 만점자 공부법</a><a href="#memo">메모장</a>
   <hr><a href="#box">내 보관함</a><a href="#timeline">내 활동 기록</a><a href="#dday">D-day·마감 알림</a><a href="#browse">정보 목록</a><a href="#myinfo">내 학년·과목 설정·테마</a><a href="#" class="fbopen">의견 보내기 (베타)</a><a href="#how">업데이트 구조·신고</a><a href="#pricing">요금제·내 데이터</a><a href="#submit">정보 등록</a><hr><a href="#" id="installApp">홈 화면에 추가 (앱처럼 쓰기)</a></div>
   <div class="dacct" id="dacct"></div>
 </nav></header>
@@ -963,6 +963,19 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 .copane{margin-top:6px}.cobox{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent,#0d7680);border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.7}.cobox.slump{border-left-color:#c98a10}.cobox p{margin:4px 0}.cogoal{margin-top:10px!important;padding-top:8px;border-top:1px dashed var(--line)}
 .moods{display:flex;gap:8px;margin:8px 0}.moods button{font-size:28px;background:var(--paper);border:1px solid var(--line);border-radius:12px;width:54px;height:54px;cursor:pointer}.moods button[aria-pressed=true]{border-color:var(--accent,#0d7680);box-shadow:0 0 0 2px var(--accent,#0d7680)}
 #htxt{width:100%}.hchat{display:flex;flex-direction:column;gap:8px;margin:12px 0}.hm{max-width:80%;padding:9px 13px;border-radius:14px;line-height:1.6;font-size:15px;white-space:pre-wrap}.hm.me{align-self:flex-end;background:color-mix(in srgb,var(--accent,#0d7680) 14%,var(--paper));}.hm.ai{color:var(--ink);font-weight:400;align-self:flex-start;background:var(--paper);border:1px solid var(--line)}
+.lbpane{margin-top:6px}.lbgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.lbpane .tbtns label{display:inline-flex;gap:6px;align-items:center;margin-right:8px}.lbrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.lbrow input:not([type=checkbox]),.lbrow select,.lbrow textarea{flex:1 1 120px;min-width:0}
+.lbtm{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;flex-wrap:wrap}.lbtm b{flex:1 1 120px}.lbtmt{font:700 22px/1 ui-monospace,monospace;font-variant-numeric:tabular-nums}.lbtm.done{border-color:var(--accent,#0d7680);background:color-mix(in srgb,var(--accent,#0d7680) 12%,var(--paper))}
+.lbsw{font:700 44px/1.1 ui-monospace,monospace;font-variant-numeric:tabular-nums;margin:8px 0}
+#lbvid{width:100%;max-width:520px;border-radius:10px;background:#000;display:block;margin:8px 0}#lbvid[hidden]{display:none}
+.lbgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}.lbgal figure{margin:0;border:1px solid var(--line);border-radius:8px;padding:6px;position:relative}.lbgal img{width:100%;border-radius:6px;display:block}.lbgal figcaption{font-size:12px;margin:4px 0;word-break:break-all}.lbgal p{grid-column:1/-1}
+.lbtw{overflow-x:auto}.lbt{border-collapse:collapse;width:100%;font-size:14px}.lbt th,.lbt td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}.lbt td:nth-child(n+2){font-variant-numeric:tabular-nums}
+#lbdata{width:100%;font-family:ui-monospace,monospace}#lbcv{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin-top:8px;max-width:720px;display:block}
+.lbchk{list-style:none;padding-left:0;line-height:2}.lbqs{line-height:1.6;padding-left:22px}.lbqs li{margin:6px 0}
+.lbrep{display:grid;gap:8px}.lbrep label{display:flex;flex-direction:column;gap:4px;font-weight:600}.lbrep textarea{font-weight:400;width:100%}
+.lbprint{display:none}
+@media print{body.lbprinting *{visibility:hidden!important}body.lbprinting #lbprint,body.lbprinting #lbprint *{visibility:visible!important}body.lbprinting #lbprint{display:block;position:absolute;left:0;top:0;width:100%;color:#000;background:#fff;font-size:12pt}#lbprint .pl{border-bottom:1px solid #000;height:24px;margin:6px 0}#lbprint li{margin-bottom:12px;break-inside:avoid}}
+.hnote{font-size:12.5px;line-height:1.6;color:var(--mute);border-top:1px solid var(--line);padding-top:8px;margin-top:6px}.hnote.hot{color:var(--ink);background:color-mix(in srgb,#e8a33d 18%,var(--paper));border:1px solid #e8a33d;border-radius:8px;padding:8px 10px}
 .tl{border-left:2px solid var(--line);margin:12px 0 0 8px;padding-left:14px}.tli{position:relative;display:grid;grid-template-columns:96px 1fr auto;gap:8px;align-items:start;margin:10px 0}.tli::before{content:"";position:absolute;left:-21px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent,#0d7680)}.tl-dream::before{background:#3a9a4a}.tl-win::before{background:#c98a10}.tl-look::before{background:#6b7fa8}.tld{font-size:13px;color:var(--mute)}
 .tdcoach p{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px}
 .agegate{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}.agebox{background:var(--paper);color:var(--ink);border-radius:14px;padding:18px 20px;max-width:440px;box-shadow:0 10px 40px rgba(0,0,0,.3)}.agebox h3{margin-top:0}
@@ -1182,7 +1195,7 @@ body.xmon{overflow:hidden}
 <section class="band panel" id="tab-coach"><div class="wrap">
   <h2>고루 코치</h2>
   <p class="lead2">내 기록을 보고 잘한 건 칭찬하고, 미룬 건 솔직하게 말해 줘요. 힘든 날엔 이야기를 들어 줄게요.</p>
-  <div class="subtabs" role="tablist" aria-label="코치 메뉴"><button type="button" data-co="talk" aria-selected="true">이번 주 한마디</button><button type="button" data-co="heart">마음 이야기</button><button type="button" data-co="tl">성장 타임라인</button></div>
+  <div class="subtabs" role="tablist" aria-label="코치 메뉴"><button type="button" data-co="talk" aria-selected="true">이번 주 한마디</button><button type="button" data-co="heart">쉼표</button><button type="button" data-co="tl">성장 타임라인</button></div>
 
   <div class="copane" id="co-talk">
     <div class="tbtns"><label>말투<select id="cotone"><option value="soft">다정하게</option><option value="mid" selected>반반</option><option value="hard">직설적으로</option></select></label></div>
@@ -1190,10 +1203,11 @@ body.xmon{overflow:hidden}
   </div>
 
   <div class="copane" id="co-heart" hidden>
-    <p class="note">오늘 기분은 어때요? 하고 싶은 말을 편하게 적어도 돼요. 여기 적은 내용은 <b>이 기기에만</b> 저장되고, 내 AI를 연결했다면 답을 만들 때만 그 AI로 보내져요.</p>
+    <p class="note">잠깐 쉬어 가는 곳이에요. 오늘 기분은 어때요? 하고 싶은 말을 편하게 적어도 돼요. 여기 적은 내용은 <b>이 기기에만</b> 저장되고, 내 AI를 연결했다면 답을 만들 때만 그 AI로 보내져요.</p>
     <div class="moods" role="radiogroup" aria-label="오늘 기분"><button type="button" data-mood="5" aria-label="아주 좋아요">😄</button><button type="button" data-mood="4" aria-label="좋아요">🙂</button><button type="button" data-mood="3" aria-label="그냥 그래요">😐</button><button type="button" data-mood="2" aria-label="안 좋아요">😔</button><button type="button" data-mood="1" aria-label="많이 힘들어요">😢</button></div>
     <form id="hf"><textarea id="htxt" rows="3" maxlength="1000" placeholder="무슨 일이 있었는지, 어떤 마음인지 적어 보세요" aria-label="하고 싶은 말"></textarea><div class="tbtns"><button class="go" style="padding:0 18px">보내기</button><button type="button" class="sbtn" id="hclear">대화 지우기</button></div></form>
     <div id="hchat" class="hchat" aria-live="polite"></div>
+    <p class="hnote" id="hnote">고루 챗봇은 AI라서 틀린 말을 할 수 있고, 전문 상담을 대신하지 못해요. 진지하게 상담받고 싶다면 <b>청소년상담 1388</b>(전화·문자 1388, 카카오톡 '청소년상담1388', 24시간 무료)에서 전문 상담사와 이야기할 수 있어요. 너무 힘들어서 위험하다고 느껴지면 <b>자살예방상담 109</b>(24시간)로, 지금 바로 위험하다면 <b>112·119</b>로 연락해요.</p>
     <div id="hmoodweek"></div>
   </div>
 
@@ -1219,6 +1233,104 @@ body.xmon{overflow:hidden}
     <p class="note">과목 이름은 2022 개정 교육과정(2025년 고1부터) 기준이에요. 학교마다 열리는 과목이 다르고, 대학별 권장 과목은 대학 발표를 꼭 확인하세요.</p>
     <div id="drlist"></div>
   </div>
+</div></section>
+<section class="band panel" id="tab-lab"><div class="wrap">
+  <h2>탐구 도구</h2>
+  <p class="lead2">실험·관찰, 통계·그래프, 설문·보고서에 필요한 도구를 한곳에 모았어요. 사진과 기록은 서버로 보내지 않고 이 기기에서만 다뤄요.</p>
+  <div class="subtabs" role="tablist" aria-label="탐구 도구 메뉴"><button type="button" data-lb="exp" aria-selected="true">실험·관찰</button><button type="button" data-lb="stat">통계·그래프</button><button type="button" data-lb="doc">설문·보고서</button><button type="button" data-lb="links">외부 도구 모음</button></div>
+
+  <div class="lbpane" id="lb-exp">
+    <div class="lbgrid">
+      <div class="gbox">
+        <h3>실험 타이머</h3>
+        <p class="note">시간이 다 되면 소리와 진동으로 알려 줘요. 여러 개를 동시에 돌릴 수 있어요.</p>
+        <form id="lbtf" class="lbrow"><input id="lbtn" maxlength="30" placeholder="이름 (예: 37℃ 시험관)" aria-label="타이머 이름"><input id="lbtm" type="number" min="0" max="999" value="5" aria-label="분" style="width:70px"><span>분</span><input id="lbts" type="number" min="0" max="59" value="0" aria-label="초" style="width:64px"><span>초</span><button class="go" style="padding:0 14px">추가</button></form>
+        <div id="lbtimers"></div>
+      </div>
+      <div class="gbox">
+        <h3>측정 스톱워치</h3>
+        <p class="note">'기록'을 누를 때마다 그 시각이 아래 관찰 기록표에 한 줄씩 들어가요. 몇 초마다 측정할지 정하면 그때마다 삐 소리로 알려 줘요.</p>
+        <div class="lbsw" id="lbswt" aria-live="off">00:00.0</div>
+        <div class="tbtns"><button type="button" class="go" id="lbsws" style="padding:0 16px">시작</button><button type="button" class="sbtn" id="lbswl">기록</button><button type="button" class="sbtn" id="lbswr">초기화</button><label>측정 알림<select id="lbswi"><option value="0">없음</option><option value="10">10초마다</option><option value="30">30초마다</option><option value="60">1분마다</option><option value="300">5분마다</option></select></label></div>
+      </div>
+    </div>
+
+    <div class="gbox">
+      <h3>실험 카메라</h3>
+      <p class="note">찍은 사진에 시각과 메모가 같이 찍혀요. 일정한 간격으로 자동 촬영(타임랩스)도 할 수 있어요. 사진은 이 화면에만 있다가, 저장을 누르면 내 기기에 내려받아져요.</p>
+      <div class="tbtns"><button type="button" class="go" id="lbcam" style="padding:0 16px">카메라 켜기</button><button type="button" class="sbtn" id="lbflip" hidden>앞/뒤 바꾸기</button><button type="button" class="sbtn" id="lbshot" hidden>📸 찍기</button><label id="lbintl" hidden>자동 촬영<select id="lbint"><option value="0">끄기</option><option value="5">5초마다</option><option value="30">30초마다</option><option value="60">1분마다</option><option value="300">5분마다</option></select></label><button type="button" class="sbtn" id="lbcamoff" hidden>끄기</button></div>
+      <label class="lbrow">사진 메모<input id="lbcapt" maxlength="40" placeholder="예: 조건 B, 10분 후"></label>
+      <p class="note" id="lbcammsg" aria-live="polite"></p>
+      <video id="lbvid" playsinline muted hidden></video>
+      <div id="lbgal" class="lbgal"></div>
+    </div>
+
+    <div class="gbox">
+      <h3>관찰 기록표</h3>
+      <p class="note">실험하면서 바로 적어요. 다 적으면 CSV(엑셀)로 받거나 '통계로 보내기'로 평균·그래프를 바로 볼 수 있어요.</p>
+      <form id="lbrf" class="lbrow"><input id="lbrc" maxlength="30" placeholder="조건 (예: 40℃)" aria-label="조건"><input id="lbrv" maxlength="20" placeholder="측정값" aria-label="측정값" style="width:110px"><input id="lbrm" maxlength="60" placeholder="메모" aria-label="메모"><button class="go" style="padding:0 14px">추가</button></form>
+      <div id="lbrec"></div>
+      <div class="tbtns"><button type="button" class="sbtn" id="lbrcsv">CSV 받기</button><button type="button" class="sbtn" id="lbr2s">통계로 보내기</button><button type="button" class="sbtn" id="lbrclr">모두 지우기</button></div>
+    </div>
+    <details class="gbox"><summary><b>실험 전 안전 체크</b></summary><ul class="lbchk">
+      <li><label><input type="checkbox"> 선생님께 실험 계획과 시약을 확인받았어요</label></li>
+      <li><label><input type="checkbox"> 보안경·장갑·실험복을 챙겼어요</label></li>
+      <li><label><input type="checkbox"> 시약 이름표와 주의 문구(MSDS)를 읽었어요</label></li>
+      <li><label><input type="checkbox"> 불·열·전기를 쓸 때 주변을 치웠고 혼자 하지 않아요</label></li>
+      <li><label><input type="checkbox"> 폐액은 정해진 통에 버려요</label></li>
+    </ul></details>
+  </div>
+
+  <div class="lbpane" id="lb-stat" hidden>
+    <div class="gbox">
+      <h3>데이터 넣기</h3>
+      <p class="note">엑셀이나 구글 시트에서 표를 복사해 붙여 넣어도 돼요. 첫 줄은 열 이름이에요. 쉼표나 탭으로 칸을 나눠요.</p>
+      <textarea id="lbdata" rows="7" spellcheck="false" aria-label="데이터" placeholder="온도,반응시간
+20,48
+30,31
+40,19
+50,26"></textarea>
+      <div class="tbtns"><button type="button" class="go" id="lbcalc" style="padding:0 16px">계산하기</button><button type="button" class="sbtn" id="lbex">예시 넣기</button><button type="button" class="sbtn" id="lbdcsv">CSV 받기</button></div>
+      <p class="note" id="lbdmsg" aria-live="polite"></p>
+    </div>
+    <div id="lbdesc"></div>
+    <div class="gbox">
+      <h3>그래프</h3>
+      <div class="tbtns"><label>모양<select id="lbgt"><option value="line">꺾은선</option><option value="bar">막대 (평균)</option><option value="scatter">산점도 + 추세선</option></select></label><label>가로축<select id="lbgx"></select></label><label>세로축<select id="lbgy"></select></label><button type="button" class="sbtn" id="lbgpng">그림으로 받기</button></div>
+      <canvas id="lbcv" width="720" height="380" role="img" aria-label="그래프"></canvas>
+      <p class="note" id="lbreg" aria-live="polite"></p>
+    </div>
+    <div class="gbox">
+      <h3>두 집단 비교 (t-검정)</h3>
+      <p class="note">두 열의 평균 차이가 우연인지 알아봐요. 실험군과 대조군처럼 서로 다른 집단일 때 써요(웰치 t-검정).</p>
+      <div class="tbtns"><label>집단 A<select id="lbta"></select></label><label>집단 B<select id="lbtb"></select></label><button type="button" class="go" id="lbtt" style="padding:0 16px">비교하기</button></div>
+      <div id="lbtout" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="lbpane" id="lb-doc" hidden>
+    <div class="gbox">
+      <h3>설문지 만들기</h3>
+      <p class="note">질문을 만들고 인쇄하거나, 글로 복사해서 구글 설문지·네이버 폼에 옮겨요. 이 기기에 자동 저장돼요.</p>
+      <label class="lbrow">설문 제목<input id="lbsvt" maxlength="60" placeholder="예: 고등학생 수면 시간과 집중도 조사"></label>
+      <label class="lbrow">안내 글<textarea id="lbsvd" rows="2" maxlength="300" placeholder="예: ○○고 2학년 탐구 과제용 설문입니다. 이름은 묻지 않아요. 3분 정도 걸려요."></textarea></label>
+      <label class="lbrow"><input type="checkbox" id="lbsvc"> 개인정보 안내 문구 넣기 (응답은 탐구 목적으로만 쓰고 끝나면 지운다는 내용)</label>
+      <form id="lbqf" class="lbrow"><select id="lbqt" aria-label="질문 종류"><option value="one">객관식(하나)</option><option value="many">객관식(여러 개)</option><option value="scale">척도(1~5)</option><option value="text">주관식</option></select><input id="lbqq" maxlength="120" placeholder="질문" aria-label="질문" required><input id="lbqo" maxlength="200" placeholder="보기 (쉼표로 구분)" aria-label="보기"><button class="go" style="padding:0 14px">추가</button></form>
+      <ol id="lbqs" class="lbqs"></ol>
+      <div class="tbtns"><button type="button" class="sbtn" id="lbsvcopy">글로 복사</button><button type="button" class="sbtn" id="lbsvprint">인쇄하기</button><a class="sbtn" href="https://docs.google.com/forms/" target="_blank" rel="noopener">구글 설문지 열기 ↗</a><a class="sbtn" href="https://form.naver.com/" target="_blank" rel="noopener">네이버 폼 열기 ↗</a></div>
+      <details><summary class="note">좋은 설문 질문 만드는 법</summary><ul class="lkl"><li>질문 하나에 하나만 물어요. ("수면과 식사가 규칙적인가요?"처럼 묻지 않기)</li><li>답을 유도하는 말은 빼요. ("스마트폰이 해롭다고 생각하나요?" 대신 "스마트폰 사용이 수면에 어떤 영향을 준다고 생각하나요?")</li><li>객관식 보기는 겹치지 않게, 빠짐없이 만들어요. 필요하면 '기타'를 넣어요.</li><li>통계를 낼 질문은 숫자나 척도로 받으면 평균과 그래프를 만들기 쉬워요.</li><li>친구 몇 명에게 먼저 풀어 보게 하고 헷갈리는 질문을 고쳐요.</li></ul></details>
+    </div>
+    <div class="gbox">
+      <h3>실험·탐구 보고서 틀</h3>
+      <p class="note">칸을 채우면 보고서 뼈대가 돼요. 복사해서 문서 프로그램에 붙여 넣거나 탐구 프로젝트로 보내요.</p>
+      <div id="lbrep" class="lbrep"></div>
+      <div class="tbtns"><button type="button" class="sbtn" id="lbrepcopy">전체 복사</button><a class="sbtn" href="#research" data-rsgo="proj">탐구 프로젝트로 가기</a></div>
+      <p class="note" id="lbrepmsg" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="lbpane" id="lb-links" hidden><div id="lblinks"></div></div>
+  <div id="lbprint" class="lbprint" aria-hidden="true"></div>
 </div></section>
 <section class="band panel" id="tab-research"><div class="wrap">
   <h2>탐구·논문</h2>
@@ -1497,8 +1609,8 @@ footer{padding:24px max(5vw,16px);font-size:13px;color:var(--mute)}
 <script>
 {
 /* ---------- 탭 ---------- */
-const TABS=['research','dream','coach','policy','school','grades','memo','perfect','today','pricing','recommend','topics','roadmap','strategy','study','interview','record','timeline','csat','naesin','box','dday','browse','myinfo','how','submit'];
-const TABNAME={research:'탐구·논문',dream:'꿈 찾기',coach:'고루 코치',policy:'개인정보처리방침',school:'학교 생활',grades:'내신 성적·수시',memo:'메모장',perfect:'만점자 공부법',today:'오늘',pricing:'요금제',fun:'시험 끝나고',record:'세특 도우미',timeline:'내 활동 기록',roadmap:'진로 가이드',strategy:'입시 전략',study:'공부 기록',box:'내 보관함',dday:'D-day·마감',stats:'이용 통계',recommend:'도구 추천',topics:'주제 추천',interview:'면접 준비',csat:'수능 대비',browse:'정보 목록',myinfo:'내 학년·과목',how:'업데이트 구조',submit:'정보 등록'};
+const TABS=['lab','research','dream','coach','policy','school','grades','memo','perfect','today','pricing','recommend','topics','roadmap','strategy','study','interview','record','timeline','csat','naesin','box','dday','browse','myinfo','how','submit'];
+const TABNAME={lab:'탐구 도구',research:'탐구·논문',dream:'꿈 찾기',coach:'고루 코치',policy:'개인정보처리방침',school:'학교 생활',grades:'내신 성적·수시',memo:'메모장',perfect:'만점자 공부법',today:'오늘',pricing:'요금제',fun:'시험 끝나고',record:'세특 도우미',timeline:'내 활동 기록',roadmap:'진로 가이드',strategy:'입시 전략',study:'공부 기록',box:'내 보관함',dday:'D-day·마감',stats:'이용 통계',recommend:'도구 추천',topics:'주제 추천',interview:'면접 준비',csat:'수능 대비',browse:'정보 목록',myinfo:'내 학년·과목',how:'업데이트 구조',submit:'정보 등록'};
 function showTab(){const h=(location.hash||'').slice(1).split('?')[0];const def=(()=>{try{const s=JSON.parse(localStorage.getItem('goru-study-v1')||'{}'),d=JSON.parse(localStorage.getItem('goru-dday-v1')||'[]');return ((s.sess||[]).length||(s.plans||[]).length||(s.decks||[]).length||d.length)?'today':'recommend'}catch(_){return 'recommend'}})();const id=TABS.includes(h)?h:def;
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='tab-'+id));
   document.querySelectorAll('.tabs a,.drawer a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -3592,11 +3704,11 @@ function drawTalk(){$('#cotone').value=SD.coach.tone||'mid';const c=coach();
 $('#cotone').addEventListener('change',e=>{SD.coach.tone=e.target.value;sdSave();drawTalk()});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-cogo]');if(g){location.hash='#coach';setTimeout(()=>coShow(g.dataset.cogo),40)}});
 
-/* 마음 이야기 (이 기기에만 저장) */
+/* 쉼표 (이 기기에만 저장) */
 const HK='goru-heart-v1',MK='goru-mood-v1';const lsg=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(_){return d}},lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
 let mood=0;
 const RISK=/죽고\s*싶|자살|자해|죽을\s*래|죽어\s*버리|사라지고\s*싶|살기\s*싫|살고\s*싶지\s*않|목숨|뛰어내리|손목/;
-function crisisReply(){return '그렇게까지 힘든 마음을 꺼내 줘서 고마워. 혼자 얼마나 버거웠을지 생각하면 마음이 아파. 지금 너는 안전한 곳에 있어? 이 마음은 혼자 견디지 않아도 돼. 지금 바로 이야기 나눌 사람이 필요하면 <b>109</b>(자살예방상담전화, 24시간)나 <b>1388</b>(청소년상담, 전화·문자·카카오톡)에 연락하면 너를 도와줄 사람이 바로 받아 줘. 곁에 믿을 만한 어른이 있다면 그 사람에게도 꼭 말해 줘. 나도 여기서 계속 들을게.'}
+function crisisReply(){return '그렇게까지 힘든 마음을 꺼내 줘서 고마워. 혼자 얼마나 버거웠을지 생각하면 마음이 아파. 지금 너는 안전한 곳에 있어? 이 마음은 혼자 견디지 않아도 돼. 지금 당장 누군가와 이야기하고 싶으면 아래에 적힌 곳에 연락해 줘. 바로 받아 줄 사람이 있어. 곁에 믿을 만한 어른이 있다면 그 사람에게도 꼭 말해 줘. 나도 여기서 계속 들을게.'}
 const POOL={exam:['시험이나 성적 때문에 많이 속상했겠다. 그만큼 잘하고 싶었다는 뜻이야. 결과가 네 가치를 정하지는 않아.','점수가 기대만큼 안 나오면 진짜 허탈하지. 오늘은 마음부터 추스르고, 내일 어디서 틀렸는지 하나만 같이 보자.'],
  friend:['친구 일로 마음이 쓰이는구나. 사람 사이 일은 정답이 없어서 더 지치지. 네 마음이 상한 건 당연해.','관계 때문에 속상할 땐 마음이 계속 그쪽으로 가지. 지금 느끼는 감정을 그대로 적어 본 것만으로도 잘한 거야.'],
  home:['집에서 있었던 일 때문에 힘들구나. 가장 편해야 할 곳에서 마음이 무거우면 정말 지치지.','가족한테 서운한 마음이 드는 건 이상한 게 아니야. 그만큼 가까운 사람이라 더 아픈 거야.'],
@@ -3604,8 +3716,8 @@ const POOL={exam:['시험이나 성적 때문에 많이 속상했겠다. 그만�
  good:['기분 좋은 날이구나! 그 마음 오래 기억해 두자. 오늘 같은 날 해낸 걸 타임라인에 한 줄 남겨 보는 건 어때?','좋은 하루였다니 나도 기뻐. 이 기운으로 오늘 할 일 하나만 가볍게 끝내 볼까?'],
  low:['오늘 마음이 무겁구나. 무슨 일이 있었는지 더 이야기하고 싶으면 편하게 적어 줘. 들을게.','그런 날이 있지. 꼭 이유가 없어도 괜찮아. 오늘은 너한테 조금 너그러워져도 돼.']};
 function ruleReply(t,m){if(RISK.test(t))return crisisReply();const k=/시험|성적|점수|등급|모의|내신|수능/.test(t)?'exam':/친구|반 애|따돌|싸웠|서운/.test(t)?'friend':/엄마|아빠|부모|집에|가족|형|누나|언니|오빠|동생/.test(t)?'home':/피곤|지쳤|지친|힘들|졸려|잠|번아웃|하기 싫/.test(t)?'tired':(m>=4?'good':'low');const L=POOL[k];return esc(L[Math.floor(Math.random()*L.length)])+(m&&m<=2?' 그리고 힘든 마음이 오래가면 믿을 만한 사람과도 나눠 봐. 혼자 다 짊어지지 않아도 돼.':'')}
-const SYS='너는 학습 사이트 "고루"의 따뜻한 코치야. 상대는 한국 중고등학생이야. 규칙: 1) 먼저 감정을 그대로 알아주고 공감해. 판단·훈계·비교·진단은 하지 마. 2) 3~5문장으로 짧고 다정하게, 친근한 말투(반말 섞어도 됨)로. 3) 해결책은 학생이 원할 때만, 아주 작은 한 걸음으로 제안해. 4) 너는 AI라서 사람의 도움을 대신할 수 없어. 가끔 자연스럽게 믿을 만한 사람(친구·가족·선생님)과도 나눠 보길 권해. 5) 자해·자살·학대·폭력 같은 위험 신호가 보이면, 따뜻하게 걱정을 표현하고 지금 안전한지 물어본 뒤, 혼자 견디지 않도록 자살예방상담전화 109(24시간)와 청소년상담 1388(전화·문자·카카오톡)에 바로 연락할 수 있다고 부드럽게 알려 줘. 위험한 방법이나 정보는 절대 주지 마. 6) 의학적 진단이나 약 이야기는 하지 마.';
-function drawHeart(){const H=lsg(HK,[]);$('#hchat').innerHTML=H.slice(-20).map(x=>`<div class="hm ${x.r==='go'?'ai':'me'}">${x.r==='go'?x.t:esc(x.t)}</div>`).join('');
+const SYS='너는 학습 사이트 "고루"의 따뜻한 코치야. 상대는 한국 중고등학생이야. 규칙: 1) 먼저 감정을 그대로 알아주고 공감해. 판단·훈계·비교·진단은 하지 마. 2) 3~5문장으로 짧고 다정하게, 친근한 말투(반말 섞어도 됨)로. 3) 해결책은 학생이 원할 때만, 아주 작은 한 걸음으로 제안해. 4) 너는 AI라서 사람의 도움을 대신할 수 없어. 가끔 자연스럽게 믿을 만한 사람(친구·가족·선생님)과도 나눠 보길 권해. 5) 상담 전화번호는 답에 쓰지 마. 화면 아래에 따로 안내돼 있어. 자해·자살·학대·폭력 같은 위험 신호가 보이면, 따뜻하게 걱정을 표현하고 지금 안전한지 물어본 뒤, 혼자 견디지 말고 믿을 만한 어른이나 화면 아래 상담 창구에 연락해 보라고 부드럽게 권해. 위험한 방법이나 정보는 절대 주지 마. 6) 의학적 진단이나 약 이야기는 하지 마.';
+function drawHeart(){const H=lsg(HK,[]);{const n=$('#hnote');if(n)n.classList.toggle('hot',H.slice(-6).some(x=>x.r==='me'&&RISK.test(x.t)))}$('#hchat').innerHTML=H.slice(-20).map(x=>`<div class="hm ${x.r==='go'?'ai':'me'}">${x.r==='go'?x.t:esc(x.t)}</div>`).join('');
   const M=lsg(MK,{}),T=todayS();const days=Array.from({length:7},(_,i)=>addD(T,i-6));const E=['','😢','😔','😐','🙂','😄'];
   $('#hmoodweek').innerHTML=Object.keys(M).length?`<p class="note">최근 7일 기분: ${days.map(d=>`<span title="${d}">${E[M[d]]||'·'}</span>`).join(' ')}</p>`:'';
   document.querySelectorAll('[data-mood]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.mood===(M[T]||0))))}
@@ -3768,6 +3880,162 @@ function draw(){const T=window.GORU_TRENDS;const r=document.getElementById('tren
   const f=document.getElementById('trendfld');if(f)f.innerHTML=`<details class="gbox"><summary><b>요즘 분야별 흐름</b> <small class="note">(${esc(T.updated)} 기준)</small></summary>${Object.entries(T.fields||{}).filter(e=>e[1].length).map(e=>`<h4>${esc(e[0])}</h4><ul class="trl">${e[1].map(item).join('')}</ul>`).join('')}<p class="note">${esc(T.note||'')}</p></details>`;
   try{window.GORU_DRAWMAP&&GORU_DRAWMAP()}catch(_){}}
 draw();(async()=>{try{const r=await fetch('trends.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.updated&&j.fields&&Array.isArray(j.record)&&j.updated>=FB.updated){window.GORU_TRENDS=j;draw()}}catch(_){}})();
+})();
+
+
+/* ===== 탐구 도구: 실험·관찰 / 통계·그래프 / 설문·보고서 / 외부 도구 ===== */
+(function(){const $=s=>document.querySelector(s);if(!$('#tab-lab'))return;
+const LK='goru-lab-v1';const L=(()=>{try{return JSON.parse(localStorage.getItem(LK)||'null')||{}}catch(_){return {}}})();
+L.rec=L.rec||[];L.sv=L.sv||{t:'',d:'',c:false,q:[]};L.rep=L.rep||{};L.data=L.data||'';
+const save=()=>{try{localStorage.setItem(LK,JSON.stringify(L))}catch(_){}};
+const pad=n=>String(n).padStart(2,'0');const hms=d=>`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+function ding(n){try{const A=new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<n;i++){const t=i*.35,o=A.createOscillator(),g=A.createGain();o.frequency.value=n>1?880:660;o.connect(g);g.connect(A.destination);g.gain.setValueAtTime(.25,A.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+t+.28);o.start(A.currentTime+t);o.stop(A.currentTime+t+.3)}setTimeout(()=>A.close(),n*400+300)}catch(_){}try{n>1&&navigator.vibrate&&navigator.vibrate([300,150,300])}catch(_){}}
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const csvCell=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+function copy(t,msgEl){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{if(msgEl)msgEl.textContent='복사했어요.'},()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');if(msgEl)msgEl.textContent='복사했어요.'}catch(_){}ta.remove()})}
+
+/* 탭 전환 */
+function lbShow(k){document.querySelectorAll('[data-lb]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.lb===k)));document.querySelectorAll('.lbpane').forEach(p=>p.hidden=p.id!=='lb-'+k);if(k==='stat')calc(true)}
+document.querySelectorAll('[data-lb]').forEach(b=>b.addEventListener('click',()=>lbShow(b.dataset.lb)));window.GORU_LABSHOW=lbShow;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-rsgo]');if(a)setTimeout(()=>{const b=document.querySelector('[data-rs="'+a.dataset.rsgo+'"]');b&&b.click()},60)});
+
+/* 실험 타이머 (여러 개) */
+const TM=[];let tmTick=null;
+function drawTimers(){const now=Date.now();$('#lbtimers').innerHTML=TM.map((t,i)=>{const left=t.run?Math.max(0,t.end-now):t.left;const s=Math.ceil(left/1000);return `<div class="lbtm${t.done?' done':''}"><b>${esc(t.name)}</b><span class="lbtmt">${pad(Math.floor(s/60))}:${pad(s%60)}</span><button type="button" class="sbtn" data-tmp="${i}">${t.done?'다시':t.run?'멈춤':'시작'}</button><button type="button" class="rm" data-tmx="${i}" aria-label="타이머 지우기">✕</button></div>`}).join('')||'<p class="empty2">조건마다 타이머를 하나씩 만들어 보세요.</p>'}
+function tick(){const now=Date.now();let any=false;TM.forEach(t=>{if(t.run){any=true;if(now>=t.end){t.run=false;t.left=0;t.done=true;ding(3)}}});drawTimers();if(!any&&tmTick){clearInterval(tmTick);tmTick=null}}
+$('#lbtf').addEventListener('submit',e=>{e.preventDefault();const sec=(+$('#lbtm').value||0)*60+(+$('#lbts').value||0);if(sec<=0)return;TM.push({name:$('#lbtn').value.trim()||('타이머 '+(TM.length+1)),total:sec*1000,left:sec*1000,run:false,done:false});$('#lbtn').value='';drawTimers()});
+$('#lbtimers').addEventListener('click',e=>{const p=e.target.closest('[data-tmp]'),x=e.target.closest('[data-tmx]');
+  if(x){TM.splice(+x.dataset.tmx,1);drawTimers();return}
+  if(!p)return;const t=TM[+p.dataset.tmp];if(t.done){t.done=false;t.left=t.total}
+  if(t.run){t.left=Math.max(0,t.end-Date.now());t.run=false}else{t.end=Date.now()+t.left;t.run=true;if(!tmTick)tmTick=setInterval(tick,250)}drawTimers()});
+drawTimers();
+
+/* 측정 스톱워치 */
+let swStart=0,swAcc=0,swOn=false,swT=null,swLastBeep=0;
+const swNow=()=>swAcc+(swOn?Date.now()-swStart:0);
+const fmt=ms=>{const s=ms/1000;return `${pad(Math.floor(s/60))}:${pad(Math.floor(s%60))}.${Math.floor((ms%1000)/100)}`};
+function swDraw(){const ms=swNow();$('#lbswt').textContent=fmt(ms);const iv=+$('#lbswi').value;if(swOn&&iv){const k=Math.floor(ms/1000/iv);if(k>swLastBeep){swLastBeep=k;ding(1)}}}
+$('#lbsws').addEventListener('click',e=>{if(swOn){swAcc=swNow();swOn=false;clearInterval(swT);e.currentTarget.textContent='계속'}else{swStart=Date.now();swOn=true;swT=setInterval(swDraw,100);e.currentTarget.textContent='멈춤'}swDraw()});
+$('#lbswr').addEventListener('click',()=>{swOn=false;clearInterval(swT);swAcc=0;swLastBeep=0;$('#lbsws').textContent='시작';swDraw()});
+$('#lbswl').addEventListener('click',()=>{const ms=swNow();L.rec.push({at:hms(new Date()),el:fmt(ms),c:$('#lbrc').value.trim(),v:$('#lbrv').value.trim(),m:$('#lbrm').value.trim()||'스톱워치 기록'});$('#lbrv').value='';save();drawRec()});
+
+/* 실험 카메라 */
+let stream=null,facing='environment',autoT=null;const shots=[];
+async function camOn(){const msg=$('#lbcammsg');if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg.textContent='이 브라우저에서는 카메라를 쓸 수 없어요. 폰 기본 카메라로 찍어도 돼요.';return}
+  try{if(stream)stream.getTracks().forEach(t=>t.stop());stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});const v=$('#lbvid');v.srcObject=stream;v.hidden=false;await v.play().catch(()=>{});
+    ['#lbflip','#lbshot','#lbintl','#lbcamoff'].forEach(s=>$(s).hidden=false);$('#lbcam').hidden=true;msg.textContent=''}
+  catch(err){msg.textContent=(err&&err.name==='NotAllowedError')?'카메라 권한이 막혀 있어요. 주소창 옆 자물쇠에서 카메라를 허용해 주세요.':'카메라를 켜지 못했어요. 다른 앱이 카메라를 쓰고 있는지 확인해 주세요.'}}
+function camOff(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;clearInterval(autoT);autoT=null;$('#lbint').value='0';$('#lbvid').hidden=true;['#lbflip','#lbshot','#lbintl','#lbcamoff'].forEach(s=>$(s).hidden=true);$('#lbcam').hidden=false}
+function shoot(){const v=$('#lbvid');if(!stream||!v.videoWidth)return;const W=Math.min(1280,v.videoWidth),H=Math.round(W*v.videoHeight/v.videoWidth);const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(v,0,0,W,H);
+  const d=new Date(),label=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${hms(d)}`+($('#lbcapt').value.trim()?'  '+$('#lbcapt').value.trim():'');const fs=Math.max(16,Math.round(W/40));x.font=`bold ${fs}px sans-serif`;const tw=x.measureText(label).width;x.fillStyle='rgba(0,0,0,.6)';x.fillRect(0,H-fs*1.8,tw+fs,fs*1.8);x.fillStyle='#fff';x.fillText(label,fs/2,H-fs*.6);
+  c.toBlob(b=>{if(!b)return;shots.unshift({url:URL.createObjectURL(b),blob:b,name:`실험_${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}.jpg`,label});if(shots.length>40){const o=shots.pop();URL.revokeObjectURL(o.url)}drawGal()},'image/jpeg',.9)}
+function drawGal(){$('#lbgal').innerHTML=shots.map((s,i)=>`<figure><img src="${s.url}" alt="${esc(s.label)}"><figcaption>${esc(s.label)}</figcaption><button type="button" class="sbtn" data-gsave="${i}">저장</button><button type="button" class="rm" data-gdel="${i}" aria-label="사진 지우기">✕</button></figure>`).join('')+(shots.length>1?`<p><button type="button" class="sbtn" id="lbgall">사진 ${shots.length}장 모두 저장</button></p>`:'')}
+$('#lbcam').addEventListener('click',camOn);$('#lbcamoff').addEventListener('click',camOff);
+$('#lbflip').addEventListener('click',()=>{facing=facing==='environment'?'user':'environment';camOn()});
+$('#lbshot').addEventListener('click',shoot);
+$('#lbint').addEventListener('change',e=>{clearInterval(autoT);autoT=null;const s=+e.target.value;if(s){shoot();autoT=setInterval(shoot,s*1000);$('#lbcammsg').textContent=`${s}초마다 자동으로 찍고 있어요. 이 화면을 켜 둬야 계속 찍혀요.`}else $('#lbcammsg').textContent=''});
+$('#lbgal').addEventListener('click',e=>{const s=e.target.closest('[data-gsave]'),d=e.target.closest('[data-gdel]');if(s){const o=shots[+s.dataset.gsave];dl(o.name,o.blob)}if(d){const o=shots.splice(+d.dataset.gdel,1)[0];URL.revokeObjectURL(o.url);drawGal()}if(e.target.id==='lbgall')shots.forEach((o,i)=>setTimeout(()=>dl(o.name,o.blob),i*300))});
+addEventListener('hashchange',()=>{if(location.hash!=='#lab'&&stream)camOff()});
+
+/* 관찰 기록표 */
+function drawRec(){$('#lbrec').innerHTML=L.rec.length?`<div class="lbtw"><table class="lbt"><thead><tr><th>시각</th><th>경과</th><th>조건</th><th>측정값</th><th>메모</th><th></th></tr></thead><tbody>${L.rec.map((r,i)=>`<tr><td>${esc(r.at)}</td><td>${esc(r.el||'')}</td><td>${esc(r.c)}</td><td>${esc(r.v)}</td><td>${esc(r.m)}</td><td><button type="button" class="rm" data-rdel="${i}" aria-label="줄 지우기">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty2">아직 기록이 없어요.</p>'}
+$('#lbrf').addEventListener('submit',e=>{e.preventDefault();const v=$('#lbrv').value.trim(),c=$('#lbrc').value.trim(),m=$('#lbrm').value.trim();if(!v&&!m)return;L.rec.push({at:hms(new Date()),el:swAcc||swOn?fmt(swNow()):'',c,v,m});$('#lbrv').value='';$('#lbrm').value='';save();drawRec();$('#lbrv').focus()});
+$('#lbrec').addEventListener('click',e=>{const b=e.target.closest('[data-rdel]');if(b){L.rec.splice(+b.dataset.rdel,1);save();drawRec()}});
+$('#lbrcsv').addEventListener('click',()=>{if(!L.rec.length)return;const t='\ufeff시각,경과,조건,측정값,메모\n'+L.rec.map(r=>[r.at,r.el,r.c,r.v,r.m].map(csvCell).join(',')).join('\n');dl('관찰기록.csv',new Blob([t],{type:'text/csv'}))});
+$('#lbrclr').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='정말 지울까요?';return}L.rec=[];save();drawRec();b.dataset.sure='';b.textContent='모두 지우기'});
+$('#lbr2s').addEventListener('click',()=>{const R=L.rec.filter(r=>r.v!==''&&isFinite(+r.v));if(!R.length){alertMsg('숫자로 된 측정값이 있어야 보낼 수 있어요.');return}
+  const conds=[...new Set(R.map(r=>r.c||'값'))];let txt;
+  if(conds.length===1)txt='순서,'+conds[0]+'\n'+R.map((r,i)=>(i+1)+','+r.v).join('\n');
+  else{const cols=conds.map(c=>R.filter(r=>(r.c||'값')===c).map(r=>r.v));const n=Math.max(...cols.map(c=>c.length));txt=conds.map(csvCell).join(',')+'\n'+Array.from({length:n},(_,i)=>cols.map(c=>c[i]??'').join(',')).join('\n')}
+  $('#lbdata').value=txt;L.data=txt;save();lbShow('stat')});
+function alertMsg(t){const p=$('#lbrec');const n=document.createElement('p');n.className='note';n.textContent=t;p.appendChild(n);setTimeout(()=>n.remove(),3000)}
+drawRec();
+
+/* 통계 */
+let TBL={h:[],c:[]};
+function parse(t){const lines=t.replace(/\r/g,'').split('\n').filter(l=>l.trim());if(lines.length<2)return null;const sep=lines[0].includes('\t')?'\t':',';
+  const split=l=>{const out=[];let cur='',q=false;for(const ch of l){if(ch==='"'){q=!q}else if(ch===sep&&!q){out.push(cur);cur=''}else cur+=ch}out.push(cur);return out.map(s=>s.trim())};
+  const h=split(lines[0]);const rows=lines.slice(1).map(split);const c=h.map((_,j)=>rows.map(r=>r[j]===undefined||r[j]===''?null:(isFinite(+r[j])?+r[j]:r[j])));return {h,c,n:rows.length}}
+const nums=a=>a.filter(v=>typeof v==='number');
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const sd=a=>{if(a.length<2)return 0;const m=mean(a);return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1))};
+const median=a=>{const b=a.slice().sort((x,y)=>x-y),k=b.length>>1;return b.length%2?b[k]:(b[k-1]+b[k])/2};
+const r3=v=>isFinite(v)?(Math.round(v*1000)/1000).toString():'-';
+function calc(quiet){const t=$('#lbdata').value;L.data=t;save();const P=parse(t);const msg=$('#lbdmsg');
+  if(!P){if(!quiet)msg.textContent='열 이름 한 줄과 데이터 한 줄 이상이 필요해요.';$('#lbdesc').innerHTML='';TBL={h:[],c:[]};fillSel();draw();return}
+  TBL=P;msg.textContent=`${P.h.length}개 열, ${P.n}줄을 읽었어요.`;
+  const numCols=P.h.map((h,j)=>({h,a:nums(P.c[j])})).filter(o=>o.a.length);
+  $('#lbdesc').innerHTML=numCols.length?`<div class="gbox"><h3>기본 통계</h3><div class="lbtw"><table class="lbt"><thead><tr><th>열</th><th>개수</th><th>평균</th><th>표준편차</th><th>표준오차</th><th>중앙값</th><th>최솟값</th><th>최댓값</th></tr></thead><tbody>${numCols.map(o=>`<tr><td>${esc(o.h)}</td><td>${o.a.length}</td><td>${r3(mean(o.a))}</td><td>${r3(sd(o.a))}</td><td>${r3(sd(o.a)/Math.sqrt(o.a.length))}</td><td>${r3(median(o.a))}</td><td>${r3(Math.min(...o.a))}</td><td>${r3(Math.max(...o.a))}</td></tr>`).join('')}</tbody></table></div><p class="note">표준편차는 값이 평균에서 얼마나 퍼져 있는지, 표준오차는 평균이 얼마나 믿을 만한지 보여 줘요(작을수록 믿을 만해요). 보고서에는 "평균 ± 표준편차"로 많이 써요.</p></div>`:'';
+  fillSel();draw()}
+function fillSel(){const opts=TBL.h.map((h,j)=>`<option value="${j}">${esc(h)}</option>`).join('');['#lbgx','#lbgy','#lbta','#lbtb'].forEach((s,i)=>{const el=$(s),old=el.value;el.innerHTML=opts;if(old!==''&&+old<TBL.h.length)el.value=old;else el.value=String(Math.min(i===0||i===2?0:1,Math.max(0,TBL.h.length-1)))});
+  if(TBL.h.length>2&&$('#lbta').value===$('#lbtb').value)$('#lbtb').value='1'}
+function linreg(xs,ys){const n=xs.length,mx=mean(xs),my=mean(ys);let sxy=0,sxx=0,syy=0;for(let i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)**2;syy+=(ys[i]-my)**2}const a=sxy/sxx,b=my-a*mx;return {a,b,r2:sxx&&syy?(sxy*sxy)/(sxx*syy):0,r:sxx&&syy?sxy/Math.sqrt(sxx*syy):0}}
+function draw(){const cv=$('#lbcv'),x=cv.getContext('2d');const col=(v,d)=>{const sp=document.createElement('span');sp.style.color=d;sp.style.color='var('+v+')';sp.style.display='none';document.body.appendChild(sp);const c=getComputedStyle(sp).color;sp.remove();return c||d};const ink=col('--ink','#222'),line=col('--line','#ccc'),paper=col('--paper','#fff');let acc=col('--accent','#0d7680');if(acc===ink)acc='#0d7680';
+  const W=cv.width,H=cv.height;x.fillStyle=paper;x.fillRect(0,0,W,H);$('#lbreg').textContent='';if(!TBL.h.length){x.fillStyle=ink;x.font='15px sans-serif';x.fillText('데이터를 넣고 계산하기를 눌러 보세요.',24,40);return}
+  const type=$('#lbgt').value,jx=+$('#lbgx').value,jy=+$('#lbgy').value;const m={l:62,r:20,t:24,b:52};const pw=W-m.l-m.r,ph=H-m.t-m.b;x.font='13px sans-serif';
+  let pts=[],cats=null,vals=null,errs=null;
+  if(type==='bar'){const numJ=TBL.h.map((_,j)=>j).filter(j=>nums(TBL.c[j]).length);const xIsCat=TBL.c[jx].some(v=>typeof v==='string');
+    if(xIsCat){const g={};TBL.c[jx].forEach((k,i)=>{const v=TBL.c[jy][i];if(k!==null&&typeof v==='number')(g[k]=g[k]||[]).push(v)});cats=Object.keys(g);vals=cats.map(k=>mean(g[k]));errs=cats.map(k=>sd(g[k]))}
+    else{const nj=numJ.filter(j=>j!==jx);if(nj.length)numJ.splice(0,numJ.length,...nj);cats=numJ.map(j=>TBL.h[j]);vals=numJ.map(j=>mean(nums(TBL.c[j])));errs=numJ.map(j=>sd(nums(TBL.c[j])))}}
+  else{for(let i=0;i<TBL.n;i++){const a=TBL.c[jx][i],b=TBL.c[jy][i];if(typeof a==='number'&&typeof b==='number')pts.push([a,b])}if(type==='line')pts.sort((p,q)=>p[0]-q[0]);
+    if(!pts.length){x.fillStyle=ink;x.fillText('두 축 모두 숫자인 열을 골라 주세요. 글자로 된 조건은 막대 그래프로 볼 수 있어요.',24,40);return}}
+  let y0,y1;if(type==='bar'){y0=Math.min(0,...vals.map((v,i)=>v-errs[i]));y1=Math.max(...vals.map((v,i)=>v+errs[i]),0)}else{y0=Math.min(...pts.map(p=>p[1]));y1=Math.max(...pts.map(p=>p[1]))}
+  if(y0===y1){y0-=1;y1+=1}const pad2=(y1-y0)*.08;if(!(type==='bar'&&y0===0))y0-=pad2;y1+=pad2;
+  const nice=(lo,hi)=>{const r=(hi-lo)/5,p=Math.pow(10,Math.floor(Math.log10(r))),f=r/p,st=(f<1.5?1:f<3?2:f<7?5:10)*p;return {a:Math.floor(lo/st)*st,b:Math.ceil(hi/st)*st,st}};{const N=nice(y0,y1);y0=N.a;y1=N.b;var yst=N.st}
+  const Y=v=>m.t+ph-(v-y0)/(y1-y0)*ph;const fx=v=>String(+v.toPrecision(6));
+  x.strokeStyle=line;x.fillStyle=ink;x.lineWidth=1;for(let v=y0;v<=y1+yst/2;v+=yst){const yy=Y(v);x.beginPath();x.moveTo(m.l,yy);x.lineTo(W-m.r,yy);x.stroke();x.textAlign='right';x.fillText(fx(v),m.l-6,yy+4)}
+  x.textAlign='center';x.save();x.translate(16,m.t+ph/2);x.rotate(-Math.PI/2);x.fillText(type==='bar'&&!TBL.c[jx].some(v=>typeof v==='string')?'평균':TBL.h[jy],0,0);x.restore();
+  if(type==='bar'){const n=cats.length,bw=pw/n*.6;cats.forEach((c,i)=>{const cx=m.l+pw*(i+.5)/n;x.fillStyle=acc;const top=Y(Math.max(vals[i],0)),bot=Y(Math.min(vals[i],0));x.fillRect(cx-bw/2,top,bw,bot-top);x.strokeStyle=ink;x.beginPath();x.moveTo(cx,Y(vals[i]-errs[i]));x.lineTo(cx,Y(vals[i]+errs[i]));x.moveTo(cx-6,Y(vals[i]+errs[i]));x.lineTo(cx+6,Y(vals[i]+errs[i]));x.moveTo(cx-6,Y(vals[i]-errs[i]));x.lineTo(cx+6,Y(vals[i]-errs[i]));x.stroke();x.fillStyle=ink;x.fillText(String(c).slice(0,12),cx,H-m.b+18)});$('#lbreg').textContent='막대는 평균, 세로 선은 ± 표준편차예요.';return}
+  let x0=Math.min(...pts.map(p=>p[0])),x1=Math.max(...pts.map(p=>p[0]));if(x0===x1){x0-=1;x1+=1}const NX=nice(x0,x1);x0=NX.a;x1=NX.b;const X=v=>m.l+(v-x0)/(x1-x0)*pw;
+  for(let v=x0;v<=x1+NX.st/2;v+=NX.st){x.fillStyle=ink;x.fillText(fx(v),X(v),H-m.b+18)}x.fillText(TBL.h[jx],m.l+pw/2,H-10);
+  x.strokeStyle=acc;x.fillStyle=acc;x.lineWidth=2;if(type==='line'){x.beginPath();pts.forEach((p,i)=>i?x.lineTo(X(p[0]),Y(p[1])):x.moveTo(X(p[0]),Y(p[1])));x.stroke()}
+  pts.forEach(p=>{x.beginPath();x.arc(X(p[0]),Y(p[1]),4,0,7);x.fill()});
+  if(type==='scatter'&&pts.length>=3){const R=linreg(pts.map(p=>p[0]),pts.map(p=>p[1]));if(isFinite(R.a)){x.strokeStyle=ink;x.setLineDash([6,4]);x.lineWidth=1.5;x.beginPath();x.moveTo(X(x0),Y(R.a*x0+R.b));x.lineTo(X(x1),Y(R.a*x1+R.b));x.stroke();x.setLineDash([]);
+    const s=Math.abs(R.r);$('#lbreg').textContent=`추세선: y = ${r3(R.a)}x ${R.b<0?'−':'+'} ${r3(Math.abs(R.b))}, 결정계수 R² = ${r3(R.r2)}, 상관계수 r = ${r3(R.r)}. ${s>=.7?'강한':s>=.4?'어느 정도의':'약한'} ${R.r>=0?'양(같이 커지는)':'음(한쪽이 커지면 다른 쪽이 작아지는)'}의 관계예요. 상관이 있어도 원인과 결과라는 뜻은 아니에요.`}}}
+/* 웰치 t-검정: p값은 정규화 불완전 베타함수로 계산 */
+function lgam(z){const g=[676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let a=.99999999999980993;const t=z+7.5;for(let i=0;i<8;i++)a+=g[i]/(z+i+1);return .5*Math.log(2*Math.PI)+(z+.5)*Math.log(t)-t+Math.log(a)}
+function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-30)d=1e-30;d=1/d;let h=d;for(let m=1;m<=200;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<3e-12)break}return h}
+function ibeta(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b}
+function welch(A,B){const ma=mean(A),mb=mean(B),va=sd(A)**2/A.length,vb=sd(B)**2/B.length;const t=(ma-mb)/Math.sqrt(va+vb);const df=(va+vb)**2/(va*va/(A.length-1)+vb*vb/(B.length-1));const p=ibeta(df/2,.5,df/(df+t*t));return {t,df,p,ma,mb}}
+window.GORU_WELCH=welch;
+$('#lbtt').addEventListener('click',()=>{const a=+$('#lbta').value,b=+$('#lbtb').value,out=$('#lbtout');if(!TBL.h.length){out.innerHTML='<p class="note">먼저 데이터를 넣고 계산하기를 눌러 주세요.</p>';return}
+  const A=nums(TBL.c[a]||[]),B=nums(TBL.c[b]||[]);if(a===b){out.innerHTML='<p class="note">서로 다른 두 열을 골라 주세요.</p>';return}if(A.length<2||B.length<2){out.innerHTML='<p class="note">두 열 모두 숫자가 2개 이상 있어야 해요.</p>';return}
+  if(sd(A)===0&&sd(B)===0){out.innerHTML='<p class="note">두 집단 모두 값이 전부 같아서 비교할 수 없어요.</p>';return}
+  const R=welch(A,B);const sig=R.p<.05;out.innerHTML=`<p><b>${esc(TBL.h[a])}</b> 평균 ${r3(R.ma)} vs <b>${esc(TBL.h[b])}</b> 평균 ${r3(R.mb)}<br>t = ${r3(R.t)}, 자유도 = ${r3(R.df)}, <b>p = ${R.p<.001?'0.001 미만':r3(R.p)}</b></p><p class="note">${sig?'p가 0.05보다 작아서, 두 집단의 평균 차이가 우연이라고 보기 어려워요(통계적으로 유의해요).':'p가 0.05 이상이라서, 이 데이터만으로는 두 평균이 다르다고 말하기 어려워요. 표본을 늘리면 달라질 수 있어요.'} 표본이 작으면(집단마다 5개 미만) 결과를 조심해서 해석해요.</p>`});
+$('#lbcalc').addEventListener('click',()=>calc(false));
+$('#lbex').addEventListener('click',()=>{$('#lbdata').value='조건,대조군,실험군\n1,12.1,15.4\n2,11.8,16.2\n3,12.5,14.9\n4,11.2,15.8\n5,12.9,16.5';calc(false)});
+['#lbgt','#lbgx','#lbgy'].forEach(s=>$(s).addEventListener('change',draw));
+$('#lbgpng').addEventListener('click',()=>$('#lbcv').toBlob(b=>b&&dl('그래프.png',b)));
+$('#lbdcsv').addEventListener('click',()=>{const t=$('#lbdata').value.trim();if(t)dl('데이터.csv',new Blob(['\ufeff'+t.replace(/\t/g,',')],{type:'text/csv'}))});
+$('#lbdata').value=L.data;
+
+/* 설문지 */
+const QT={one:'객관식(하나)',many:'객관식(여러 개)',scale:'척도 1~5',text:'주관식'};
+const CONSENT='※ 이 설문은 학교 탐구 과제를 위한 것이에요. 이름 등 누구인지 알 수 있는 정보는 묻지 않고, 응답은 탐구에만 쓰며 과제가 끝나면 지워요. 원하지 않으면 응답하지 않아도 돼요.';
+function drawSv(){$('#lbsvt').value=L.sv.t;$('#lbsvd').value=L.sv.d;$('#lbsvc').checked=!!L.sv.c;
+  $('#lbqs').innerHTML=L.sv.q.map((q,i)=>`<li><b>${esc(q.q)}</b> <small class="note">[${QT[q.t]}]</small>${q.o&&q.o.length?`<br><small>${q.o.map(esc).join(' / ')}</small>`:''} <button type="button" class="rm" data-qup="${i}" aria-label="위로">↑</button><button type="button" class="rm" data-qdel="${i}" aria-label="질문 지우기">✕</button></li>`).join('')||'<p class="empty2">질문을 추가해 보세요.</p>'}
+['#lbsvt','#lbsvd'].forEach((s,i)=>$(s).addEventListener('input',e=>{L.sv[i?'d':'t']=e.target.value;save()}));$('#lbsvc').addEventListener('change',e=>{L.sv.c=e.target.checked;save()});
+$('#lbqt').addEventListener('change',e=>{$('#lbqo').hidden=!(e.target.value==='one'||e.target.value==='many')});
+$('#lbqf').addEventListener('submit',e=>{e.preventDefault();const t=$('#lbqt').value,q=$('#lbqq').value.trim();if(!q)return;const o=(t==='one'||t==='many')?$('#lbqo').value.split(',').map(s=>s.trim()).filter(Boolean):t==='scale'?['1 전혀 아니다','2','3 보통','4','5 매우 그렇다']:[];L.sv.q.push({t,q,o});$('#lbqq').value='';$('#lbqo').value='';save();drawSv();$('#lbqq').focus()});
+$('#lbqs').addEventListener('click',e=>{const d=e.target.closest('[data-qdel]'),u=e.target.closest('[data-qup]');if(d)L.sv.q.splice(+d.dataset.qdel,1);if(u){const i=+u.dataset.qup;if(i>0)[L.sv.q[i-1],L.sv.q[i]]=[L.sv.q[i],L.sv.q[i-1]]}if(d||u){save();drawSv()}});
+function svText(){let s=(L.sv.t||'설문')+'\n'+(L.sv.d?L.sv.d+'\n':'')+(L.sv.c?CONSENT+'\n':'')+'\n';L.sv.q.forEach((q,i)=>{s+=`${i+1}. ${q.q} (${QT[q.t]})\n`;if(q.o.length)s+=q.o.map(o=>'   □ '+o).join('\n')+'\n';else if(q.t==='text')s+='   ____________________\n';s+='\n'});return s}
+$('#lbsvcopy').addEventListener('click',()=>{if(!L.sv.q.length)return;copy(svText(),null);$('#lbsvcopy').textContent='복사했어요';setTimeout(()=>$('#lbsvcopy').textContent='글로 복사',1500)});
+function printHTML(h){const p=$('#lbprint');p.innerHTML=h;document.body.classList.add('lbprinting');const done=()=>{document.body.classList.remove('lbprinting');p.innerHTML='';removeEventListener('afterprint',done)};addEventListener('afterprint',done);window.print();setTimeout(done,1500)}
+$('#lbsvprint').addEventListener('click',()=>{if(!L.sv.q.length)return;printHTML(`<h1>${esc(L.sv.t||'설문')}</h1>${L.sv.d?`<p>${esc(L.sv.d)}</p>`:''}${L.sv.c?`<p><small>${esc(CONSENT)}</small></p>`:''}<ol>${L.sv.q.map(q=>`<li><p><b>${esc(q.q)}</b></p>${q.t==='text'?'<div class="pl"></div><div class="pl"></div>':q.t==='scale'?'<p>① 전혀 아니다 &nbsp; ② &nbsp; ③ 보통 &nbsp; ④ &nbsp; ⑤ 매우 그렇다</p>':`<p>${q.o.map(o=>'□ '+esc(o)).join(' &nbsp; ')}${q.t==='many'?' <small>(여러 개 골라도 돼요)</small>':''}</p>`}</li>`).join('')}</ol>`)});
+drawSv();
+
+/* 보고서 틀 */
+const REP=[['title','탐구 제목','예: 온도에 따른 아밀레이스의 녹말 분해 속도'],['why','탐구 동기','왜 궁금했는지, 수업·책·생활의 어떤 경험에서 시작했는지'],['goal','목적','이 실험으로 무엇을 알아보려는지 한 문장'],['hypo','가설','예: 온도가 37℃에 가까울수록 분해 속도가 빠를 것이다'],['iv','독립 변인 (내가 바꾸는 것)','예: 온도 (20, 30, 37, 50℃)'],['dv','종속 변인 (측정하는 것)','예: 아이오딘 반응이 사라지는 시간'],['cv','통제 변인 (똑같이 맞추는 것)','예: 효소 농도, 녹말 양, pH'],['mat','준비물','기구와 시약, 양'],['how','실험 방법','순서대로 번호를 붙여서, 다른 사람이 따라 할 수 있게'],['res','결과','표와 그래프, 평균 ± 표준편차. 숫자만 쓰고 해석은 다음 칸에'],['ana','분석·고찰','가설과 맞는지, 왜 그런 결과가 나왔는지 배운 개념으로 설명'],['lim','한계와 더 해 볼 것','오차 원인, 바꿔 보고 싶은 조건, 후속 탐구'],['ref','참고 자료','책·논문·사이트 (탐구·논문 탭의 인용 만들기 활용)']];
+$('#lbrep').innerHTML=REP.map(([k,l,p])=>`<label>${l}<textarea data-rep="${k}" rows="${['how','res','ana'].includes(k)?4:2}" maxlength="3000" placeholder="${esc(p)}"></textarea></label>`).join('');
+document.querySelectorAll('[data-rep]').forEach(t=>{t.value=L.rep[t.dataset.rep]||'';t.addEventListener('input',()=>{L.rep[t.dataset.rep]=t.value;save()})});
+$('#lbrepcopy').addEventListener('click',()=>{const s=REP.map(([k,l])=>`■ ${l}\n${(L.rep[k]||'').trim()}`).join('\n\n');copy(s,$('#lbrepmsg'))});
+
+/* 외부 도구 모음 */
+const LINKS=[['실험·측정',[['phyphox','폰 센서(가속도·소리·빛·자기장)로 측정하고 그래프·CSV로 받는 무료 앱','https://phyphox.org/'],['PhET 시뮬레이션','콜로라도대학교 무료 물리·화학·생명 가상 실험','https://phet.colorado.edu/ko/'],['Tinkercad','회로·아두이노·3D 설계를 웹에서 시뮬레이션','https://www.tinkercad.com/'],['아두이노','센서로 직접 측정 장치를 만들 때','https://www.arduino.cc/']]],
+ ['통계·그래프',[['구글 시트','무료 표 계산, 친구와 같이 편집','https://sheets.google.com/'],['엑셀 웹','마이크로소프트 계정으로 무료로 쓰는 웹 엑셀','https://www.office.com/launch/excel'],['Desmos','함수·데이터 그래프, 회귀선','https://www.desmos.com/calculator?lang=ko'],['GeoGebra','그래프·통계·기하 계산기','https://www.geogebra.org/calculator'],['jamovi','엑셀보다 깊은 통계(분산분석 등)를 무료로','https://www.jamovi.org/']]],
+ ['설문·문서',[['구글 설문지','응답을 시트로 자동 정리','https://docs.google.com/forms/'],['네이버 폼','한국어 설문, 모바일 응답 편함','https://form.naver.com/'],['구글 문서','보고서 공동 작성','https://docs.google.com/'],['Canva','포스터·발표 자료 디자인','https://www.canva.com/ko_kr/']]],
+ ['자료 찾기',[['국가통계포털 KOSIS','공식 통계 자료','https://kosis.kr/'],['공공데이터포털','정부가 공개한 데이터 파일','https://www.data.go.kr/'],['탐구·논문 탭','논문 검색어 만들기와 탐구 프로젝트 관리','#research']]]];
+$('#lblinks').innerHTML=LINKS.map(([g,a])=>`<div class="gbox"><h3>${g}</h3><ul class="lkl">${a.map(([n,d,u])=>`<li><a href="${u}"${u[0]==='#'?'':' target="_blank" rel="noopener"'}><b>${n}</b>${u[0]==='#'?'':' ↗'}</a> · ${d}</li>`).join('')}</ul></div>`).join('')+'<p class="note">외부 사이트는 고루와 관계없는 곳이에요. 가입할 때는 약관과 나이 조건을 확인해요.</p>';
 })();
 
 /* ===== 메모장 ===== */
@@ -4629,7 +4897,7 @@ $('#pickf').addEventListener('submit',e=>{e.preventDefault();const k=$('#pickwha
 })();
 
 /* ===== 빠른 찾기 (Ctrl+K) ===== */
-(function(){const F=[['오늘','#today','할 일 오늘 요약'],['꿈 찾기','#dream','꿈 진로 직업 학과 과목 선택 관심 검사'],['탐구·논문','#research','논문 검색어 초록 참고문헌 탐구 프로젝트 보고서'],['고루 코치','#coach','코치 칭찬 쓴소리 위로 마음 기분 타임라인 목표'],['도구 추천','#recommend','AI 앱 사이트 추천 채팅'],['AI 도구 고르기','#recommend','무슨 도구 써야 고르기','pickbox'],['주제 추천','#topics','탐구 주제 세특'],['진로 가이드','#roadmap','진로 꿈 로드맵'],['입시 전략','#strategy','정시 수시'],['공부 기록 · 스톱워치','#study','스톱워치 타이머 음악','sw'],['오답 노트','#study','오답 틀린 문제 복습','wrong'],['시험 계획','#study','시험 계획 범위','plan'],['암기 카드','#study','암기 단어 카드','deck'],['하루 계획','#study','시간 계획 실제','day'],['인강','#study','인강 강좌 진도','lec'],['친구','#study','친구 그룹 같이 공부','friend'],['모의고사 성적','#study','모의고사 등급','mock'],['수능 대비','#csat','실모 기출 문제지 실전 모드'],['내신 대비','#naesin','내신 시험지 분석'],['내 보관함','#box','저장 백업 개인정보'],['학교 생활','#school','시간표 수업 기록 수행평가 급식 학사일정'],['내신 성적·수시 추천','#grades','성적 예측 수시 전형 학과'],['메모장','#memo','메모'],['수능 만점자 공부법','#perfect','만점자 공부법'],['면접 준비','#interview','면접'],['세특 도우미','#record','세특 생기부'],['D-day','#dday','디데이 일정'],['테마','#skin','테마 눈 밝기'],['개인정보처리방침','#policy','개인정보 약관 14세']];
+(function(){const F=[['오늘','#today','할 일 오늘 요약'],['꿈 찾기','#dream','꿈 진로 직업 학과 과목 선택 관심 검사'],['탐구·논문','#research','논문 검색어 초록 참고문헌 탐구 프로젝트 보고서'],['탐구 도구','#lab','실험 타이머 카메라 사진 관찰 기록 통계 평균 표준편차 그래프 t검정 엑셀 설문지 보고서'],['고루 코치','#coach','코치 칭찬 쓴소리 위로 마음 쉼표 기분 타임라인 목표'],['도구 추천','#recommend','AI 앱 사이트 추천 채팅'],['AI 도구 고르기','#recommend','무슨 도구 써야 고르기','pickbox'],['주제 추천','#topics','탐구 주제 세특'],['진로 가이드','#roadmap','진로 꿈 로드맵'],['입시 전략','#strategy','정시 수시'],['공부 기록 · 스톱워치','#study','스톱워치 타이머 음악','sw'],['오답 노트','#study','오답 틀린 문제 복습','wrong'],['시험 계획','#study','시험 계획 범위','plan'],['암기 카드','#study','암기 단어 카드','deck'],['하루 계획','#study','시간 계획 실제','day'],['인강','#study','인강 강좌 진도','lec'],['친구','#study','친구 그룹 같이 공부','friend'],['모의고사 성적','#study','모의고사 등급','mock'],['수능 대비','#csat','실모 기출 문제지 실전 모드'],['내신 대비','#naesin','내신 시험지 분석'],['내 보관함','#box','저장 백업 개인정보'],['학교 생활','#school','시간표 수업 기록 수행평가 급식 학사일정'],['내신 성적·수시 추천','#grades','성적 예측 수시 전형 학과'],['메모장','#memo','메모'],['수능 만점자 공부법','#perfect','만점자 공부법'],['면접 준비','#interview','면접'],['세특 도우미','#record','세특 생기부'],['D-day','#dday','디데이 일정'],['테마','#skin','테마 눈 밝기'],['개인정보처리방침','#policy','개인정보 약관 14세']];
 const ov=document.createElement('div');ov.id='qfind';ov.className='qfind';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','빠른 찾기');
 ov.innerHTML=`<div class="qfbox"><input id="qfin" placeholder="어디로 갈까요? 예: 오답, 급식, 논문" autocomplete="off" aria-label="찾을 기능" role="combobox" aria-controls="qfl" aria-expanded="true"><ul id="qfl" role="listbox"></ul><p class="note">↑↓로 고르고 Enter · Esc로 닫기</p></div>`;document.body.appendChild(ov);
 let sel=0,res=[];const inp=ov.querySelector('#qfin'),ul=ov.querySelector('#qfl');
